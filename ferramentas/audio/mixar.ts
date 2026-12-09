@@ -18,7 +18,7 @@ export const LUFS_ALVO = -14;
 export const TETO_DBFS = -1;
 // --- Ajuste do ducking e da trilha ------------------------------------------------------------------
 // Afinado para a voz de RASCUNHO (SAPI); reafinar com a voz real (ElevenLabs/voz própria).
-// EP000 com SAPI (59,6 s): queda 2,44 dB, -14,23 LUFS, pico -1,00 dBFS; voz 4,3 dB acima da música onde há voz.
+// EP000 com SAPI (59,6 s): queda 2,51 dB, -14,23 LUFS, pico -1,00 dBFS; voz 4,6 dB acima da música onde há voz.
 const NIVEL_TRILHA_DB = -16; // RMS da trilha (dBFS) antes da soma, ganho 1,0
 const MUSICA_LIVRE = 1.0; // ganho da música sem voz (intervalos e pausas)
 const MUSICA_SOB_FALA = 0.3; // ganho da música com voz ativa
@@ -78,12 +78,13 @@ export function ganhoDaMusicaPelaVoz(voz: Float32Array, sr: number, abaixar = MU
     ativa[i] = env > limiar ? 1 : 0;
   }
   const R = Math.max(1, Math.round(RAMPA * sr));
-  // alvo[i] = há voz ativa em [i, i+R] (a rampa de descida antecipa a fala)
+  // alvo[i] = há voz ativa em [i, i+R+J]: a rampa de descida antecipa a fala, e J compensa o atraso da
+  // detecção (janela RMS para trás + ataque), para a música já estar abaixada quando a voz começa
   const alvo = new Uint8Array(n);
   let proxima = Infinity;
   for (let i = n - 1; i >= 0; i--) {
     if (ativa[i]) proxima = i;
-    alvo[i] = proxima - i <= R ? 1 : 0;
+    alvo[i] = proxima - i <= R + J ? 1 : 0;
   }
   const g = new Float32Array(n);
   let d = 0; // 0 = livre, 1 = abaixada
