@@ -1,0 +1,791 @@
+{
+  "falas": [
+    {
+      "id": "n1",
+      "quem": "narrador",
+      "texto": "Na minha cidade, quem joga videogame vira personagem do jogo.",
+      "emocao": "misterioso",
+      "arquivo": "episodios/EP000/voz/n1.wav",
+      "inicio": 0.15,
+      "duracao": 3.15,
+      "palavras": [
+        {
+          "texto": "Na",
+          "inicio": 0
+        },
+        {
+          "texto": "minha",
+          "inicio": 0.3
+        },
+        {
+          "texto": "cidade,",
+          "inicio": 0.6
+        },
+        {
+          "texto": "quem",
+          "inicio": 0.9
+        },
+        {
+          "texto": "joga",
+          "inicio": 1.2
+        },
+        {
+          "texto": "videogame",
+          "inicio": 1.5
+        },
+        {
+          "texto": "vira",
+          "inicio": 1.8
+        },
+        {
+          "texto": "personagem",
+          "inicio": 2.1
+        },
+        {
+          "texto": "do",
+          "inicio": 2.4
+        },
+        {
+          "texto": "jogo.",
+          "inicio": 2.7
+        }
+      ]
+    },
+    {
+      "id": "f1",
+      "quem": "filho",
+      "texto": "Mãe, só mais uma partida!",
+      "emocao": "pidão",
+      "arquivo": "episodios/EP000/voz/f1.wav",
+      "inicio": 3.42,
+      "duracao": 1.5,
+      "palavras": [
+        {
+          "texto": "Mãe,",
+          "inicio": 0
+        },
+        {
+          "texto": "só",
+          "inicio": 0.27
+        },
+        {
+          "texto": "mais",
+          "inicio": 0.54
+        },
+        {
+          "texto": "uma",
+          "inicio": 0.81
+        },
+        {
+          "texto": "partida!",
+          "inicio": 1.08
+        }
+      ]
+    },
+    {
+      "id": "m1",
+      "quem": "mae",
+      "texto": "Me dá esse controle, deixa eu ver esse negócio.",
+      "emocao": "curiosa",
+      "arquivo": "episodios/EP000/voz/m1.wav",
+      "inicio": 5.04,
+      "duracao": 2.67,
+      "palavras": [
+        {
+          "texto": "Me",
+          "inicio": 0
+        },
+        {
+          "texto": "dá",
+          "inicio": 0.28
+        },
+        {
+          "texto": "esse",
+          "inicio": 0.56
+        },
+        {
+          "texto": "controle,",
+          "inicio": 0.84
+        },
+        {
+          "texto": "deixa",
+          "inicio": 1.12
+        },
+        {
+          "texto": "eu",
+          "inicio": 1.4
+        },
+        {
+          "texto": "ver",
+          "inicio": 1.68
+        },
+        {
+          "texto": "esse",
+          "inicio": 1.96
+        },
+        {
+          "texto": "negócio.",
+          "inicio": 2.24
+        }
+      ]
+    },
+    {
+      "id": "n2",
+      "quem": "narrador",
+      "texto": "Dia um: ela aperta um botão e fica toda colorida.",
+      "emocao": "animado",
+      "arquivo": "episodios/EP000/voz/n2.wav",
+      "inicio": 7.83,
+      "duracao": 3.15,
+      "palavras": [
+        {
+          "texto": "Dia",
+          "inicio": 0
+        },
+        {
+          "texto": "um:",
+          "inicio": 0.3
+        },
+        {
+          "texto": "ela",
+          "inicio": 0.6
+        },
+        {
+          "texto": "aperta",
+          "inicio": 0.9
+        },
+        {
+          "texto": "um",
+          "inicio": 1.2
+        },
+        {
+          "texto": "botão",
+          "inicio": 1.5
+        },
+        {
+          "texto": "e",
+          "inicio": 1.8
+        },
+        {
+          "texto": "fica",
+          "inicio": 2.1
+        },
+        {
+          "texto": "toda",
+          "inicio": 2.4
+        },
+        {
+          "texto": "colorida.",
+          "inicio": 2.7
+        }
+      ]
+    },
+    {
+      "id": "m2",
+      "quem": "mae",
+      "texto": "Ninguém me avisou que esse jogo pintava a gente!",
+      "emocao": "indignada",
+      "arquivo": "episodios/EP000/voz/m2.wav",
+      "inicio": 11.1,
+      "duracao": 2.67,
+      "palavras": [
+        {
+          "texto": "Ninguém",
+          "inicio": 0
+        },
+        {
+          "texto": "me",
+          "inicio": 0.28
+        },
+        {
+          "texto": "avisou",
+          "inicio": 0.56
+        },
+        {
+          "texto": "que",
+          "inicio": 0.84
+        },
+        {
+          "texto": "esse",
+          "inicio": 1.12
+        },
+        {
+          "texto": "jogo",
+          "inicio": 1.4
+        },
+        {
+          "texto": "pintava",
+          "inicio": 1.68
+        },
+        {
+          "texto": "a",
+          "inicio": 1.96
+        },
+        {
+          "texto": "gente!",
+          "inicio": 2.24
+        }
+      ]
+    },
+    {
+      "id": "n3",
+      "quem": "narrador",
+      "texto": "Dia dois: ela pula em tudo que vê.",
+      "emocao": "animado",
+      "arquivo": "episodios/EP000/voz/n3.wav",
+      "inicio": 13.89,
+      "duracao": 2.55,
+      "palavras": [
+        {
+          "texto": "Dia",
+          "inicio": 0
+        },
+        {
+          "texto": "dois:",
+          "inicio": 0.3
+        },
+        {
+          "texto": "ela",
+          "inicio": 0.6
+        },
+        {
+          "texto": "pula",
+          "inicio": 0.9
+        },
+        {
+          "texto": "em",
+          "inicio": 1.2
+        },
+        {
+          "texto": "tudo",
+          "inicio": 1.5
+        },
+        {
+          "texto": "que",
+          "inicio": 1.8
+        },
+        {
+          "texto": "vê.",
+          "inicio": 2.1
+        }
+      ]
+    },
+    {
+      "id": "m3",
+      "quem": "mae",
+      "texto": "Já pulei no sofá, na mesa e no portão!",
+      "emocao": "eufórica",
+      "arquivo": "episodios/EP000/voz/m3.wav",
+      "inicio": 16.56,
+      "duracao": 2.67,
+      "palavras": [
+        {
+          "texto": "Já",
+          "inicio": 0
+        },
+        {
+          "texto": "pulei",
+          "inicio": 0.28
+        },
+        {
+          "texto": "no",
+          "inicio": 0.56
+        },
+        {
+          "texto": "sofá,",
+          "inicio": 0.84
+        },
+        {
+          "texto": "na",
+          "inicio": 1.12
+        },
+        {
+          "texto": "mesa",
+          "inicio": 1.4
+        },
+        {
+          "texto": "e",
+          "inicio": 1.68
+        },
+        {
+          "texto": "no",
+          "inicio": 1.96
+        },
+        {
+          "texto": "portão!",
+          "inicio": 2.24
+        }
+      ]
+    },
+    {
+      "id": "n4",
+      "quem": "narrador",
+      "texto": "Dia três: o pai resolve jogar também.",
+      "emocao": "irônico",
+      "arquivo": "episodios/EP000/voz/n4.wav",
+      "inicio": 19.35,
+      "duracao": 2.25,
+      "palavras": [
+        {
+          "texto": "Dia",
+          "inicio": 0
+        },
+        {
+          "texto": "três:",
+          "inicio": 0.3
+        },
+        {
+          "texto": "o",
+          "inicio": 0.6
+        },
+        {
+          "texto": "pai",
+          "inicio": 0.9
+        },
+        {
+          "texto": "resolve",
+          "inicio": 1.2
+        },
+        {
+          "texto": "jogar",
+          "inicio": 1.5
+        },
+        {
+          "texto": "também.",
+          "inicio": 1.8
+        }
+      ]
+    },
+    {
+      "id": "p1",
+      "quem": "pai",
+      "texto": "Deixa comigo, eu era fera na minha época.",
+      "emocao": "convencido",
+      "arquivo": "episodios/EP000/voz/p1.wav",
+      "inicio": 21.72,
+      "duracao": 2.71,
+      "palavras": [
+        {
+          "texto": "Deixa",
+          "inicio": 0
+        },
+        {
+          "texto": "comigo,",
+          "inicio": 0.32
+        },
+        {
+          "texto": "eu",
+          "inicio": 0.64
+        },
+        {
+          "texto": "era",
+          "inicio": 0.96
+        },
+        {
+          "texto": "fera",
+          "inicio": 1.28
+        },
+        {
+          "texto": "na",
+          "inicio": 1.6
+        },
+        {
+          "texto": "minha",
+          "inicio": 1.92
+        },
+        {
+          "texto": "época.",
+          "inicio": 2.24
+        }
+      ]
+    },
+    {
+      "id": "n5",
+      "quem": "narrador",
+      "texto": "Ele vira gigante e não cabe mais na rua.",
+      "emocao": "animado",
+      "arquivo": "episodios/EP000/voz/n5.wav",
+      "inicio": 24.55,
+      "duracao": 2.85,
+      "palavras": [
+        {
+          "texto": "Ele",
+          "inicio": 0
+        },
+        {
+          "texto": "vira",
+          "inicio": 0.3
+        },
+        {
+          "texto": "gigante",
+          "inicio": 0.6
+        },
+        {
+          "texto": "e",
+          "inicio": 0.9
+        },
+        {
+          "texto": "não",
+          "inicio": 1.2
+        },
+        {
+          "texto": "cabe",
+          "inicio": 1.5
+        },
+        {
+          "texto": "mais",
+          "inicio": 1.8
+        },
+        {
+          "texto": "na",
+          "inicio": 2.1
+        },
+        {
+          "texto": "rua.",
+          "inicio": 2.4
+        }
+      ]
+    },
+    {
+      "id": "n6",
+      "quem": "narrador",
+      "texto": "Dia quatro: a vó descobre o modo difícil.",
+      "emocao": "misterioso",
+      "arquivo": "episodios/EP000/voz/n6.wav",
+      "inicio": 27.52,
+      "duracao": 2.55,
+      "palavras": [
+        {
+          "texto": "Dia",
+          "inicio": 0
+        },
+        {
+          "texto": "quatro:",
+          "inicio": 0.3
+        },
+        {
+          "texto": "a",
+          "inicio": 0.6
+        },
+        {
+          "texto": "vó",
+          "inicio": 0.9
+        },
+        {
+          "texto": "descobre",
+          "inicio": 1.2
+        },
+        {
+          "texto": "o",
+          "inicio": 1.5
+        },
+        {
+          "texto": "modo",
+          "inicio": 1.8
+        },
+        {
+          "texto": "difícil.",
+          "inicio": 2.1
+        }
+      ]
+    },
+    {
+      "id": "v1",
+      "quem": "vo",
+      "texto": "Modo difícil é criar três filhos, meu bem.",
+      "emocao": "tranquila",
+      "arquivo": "episodios/EP000/voz/v1.wav",
+      "inicio": 30.19,
+      "duracao": 2.87,
+      "palavras": [
+        {
+          "texto": "Modo",
+          "inicio": 0
+        },
+        {
+          "texto": "difícil",
+          "inicio": 0.34
+        },
+        {
+          "texto": "é",
+          "inicio": 0.68
+        },
+        {
+          "texto": "criar",
+          "inicio": 1.02
+        },
+        {
+          "texto": "três",
+          "inicio": 1.36
+        },
+        {
+          "texto": "filhos,",
+          "inicio": 1.7
+        },
+        {
+          "texto": "meu",
+          "inicio": 2.04
+        },
+        {
+          "texto": "bem.",
+          "inicio": 2.38
+        }
+      ]
+    },
+    {
+      "id": "n7",
+      "quem": "narrador",
+      "texto": "E congela o pai só com o olhar.",
+      "emocao": "impressionado",
+      "arquivo": "episodios/EP000/voz/n7.wav",
+      "inicio": 33.18,
+      "duracao": 2.55,
+      "palavras": [
+        {
+          "texto": "E",
+          "inicio": 0
+        },
+        {
+          "texto": "congela",
+          "inicio": 0.3
+        },
+        {
+          "texto": "o",
+          "inicio": 0.6
+        },
+        {
+          "texto": "pai",
+          "inicio": 0.9
+        },
+        {
+          "texto": "só",
+          "inicio": 1.2
+        },
+        {
+          "texto": "com",
+          "inicio": 1.5
+        },
+        {
+          "texto": "o",
+          "inicio": 1.8
+        },
+        {
+          "texto": "olhar.",
+          "inicio": 2.1
+        }
+      ]
+    },
+    {
+      "id": "n8",
+      "quem": "narrador",
+      "texto": "Dia cinco: três da manhã, ninguém larga o controle.",
+      "emocao": "cansado",
+      "arquivo": "episodios/EP000/voz/n8.wav",
+      "inicio": 35.85,
+      "duracao": 2.85,
+      "palavras": [
+        {
+          "texto": "Dia",
+          "inicio": 0
+        },
+        {
+          "texto": "cinco:",
+          "inicio": 0.3
+        },
+        {
+          "texto": "três",
+          "inicio": 0.6
+        },
+        {
+          "texto": "da",
+          "inicio": 0.9
+        },
+        {
+          "texto": "manhã,",
+          "inicio": 1.2
+        },
+        {
+          "texto": "ninguém",
+          "inicio": 1.5
+        },
+        {
+          "texto": "larga",
+          "inicio": 1.8
+        },
+        {
+          "texto": "o",
+          "inicio": 2.1
+        },
+        {
+          "texto": "controle.",
+          "inicio": 2.4
+        }
+      ]
+    },
+    {
+      "id": "f2",
+      "quem": "filho",
+      "texto": "Mãe, vai dormir, amanhã você trabalha!",
+      "emocao": "bravo",
+      "arquivo": "episodios/EP000/voz/f2.wav",
+      "inicio": 38.82,
+      "duracao": 1.77,
+      "palavras": [
+        {
+          "texto": "Mãe,",
+          "inicio": 0
+        },
+        {
+          "texto": "vai",
+          "inicio": 0.27
+        },
+        {
+          "texto": "dormir,",
+          "inicio": 0.54
+        },
+        {
+          "texto": "amanhã",
+          "inicio": 0.81
+        },
+        {
+          "texto": "você",
+          "inicio": 1.08
+        },
+        {
+          "texto": "trabalha!",
+          "inicio": 1.35
+        }
+      ]
+    },
+    {
+      "id": "m4",
+      "quem": "mae",
+      "texto": "Só mais uma partida, filho.",
+      "emocao": "vidrada",
+      "arquivo": "episodios/EP000/voz/m4.wav",
+      "inicio": 40.71,
+      "duracao": 1.55,
+      "palavras": [
+        {
+          "texto": "Só",
+          "inicio": 0
+        },
+        {
+          "texto": "mais",
+          "inicio": 0.28
+        },
+        {
+          "texto": "uma",
+          "inicio": 0.56
+        },
+        {
+          "texto": "partida,",
+          "inicio": 0.84
+        },
+        {
+          "texto": "filho.",
+          "inicio": 1.12
+        }
+      ]
+    },
+    {
+      "id": "f3",
+      "quem": "filho",
+      "texto": "Se inscreve, antes que a vó vire o chefão final!",
+      "emocao": "assustado",
+      "arquivo": "episodios/EP000/voz/f3.wav",
+      "inicio": 42.38,
+      "duracao": 2.85,
+      "palavras": [
+        {
+          "texto": "Se",
+          "inicio": 0
+        },
+        {
+          "texto": "inscreve,",
+          "inicio": 0.27
+        },
+        {
+          "texto": "antes",
+          "inicio": 0.54
+        },
+        {
+          "texto": "que",
+          "inicio": 0.81
+        },
+        {
+          "texto": "a",
+          "inicio": 1.08
+        },
+        {
+          "texto": "vó",
+          "inicio": 1.35
+        },
+        {
+          "texto": "vire",
+          "inicio": 1.62
+        },
+        {
+          "texto": "o",
+          "inicio": 1.89
+        },
+        {
+          "texto": "chefão",
+          "inicio": 2.16
+        },
+        {
+          "texto": "final!",
+          "inicio": 2.43
+        }
+      ]
+    },
+    {
+      "id": "f4",
+      "quem": "filho",
+      "texto": "Comenta CONTROLE se na sua casa também é assim!",
+      "emocao": "animado",
+      "arquivo": "episodios/EP000/voz/f4.wav",
+      "inicio": 45.35,
+      "duracao": 2.58,
+      "palavras": [
+        {
+          "texto": "Comenta",
+          "inicio": 0
+        },
+        {
+          "texto": "CONTROLE",
+          "inicio": 0.27
+        },
+        {
+          "texto": "se",
+          "inicio": 0.54
+        },
+        {
+          "texto": "na",
+          "inicio": 0.81
+        },
+        {
+          "texto": "sua",
+          "inicio": 1.08
+        },
+        {
+          "texto": "casa",
+          "inicio": 1.35
+        },
+        {
+          "texto": "também",
+          "inicio": 1.62
+        },
+        {
+          "texto": "é",
+          "inicio": 1.89
+        },
+        {
+          "texto": "assim!",
+          "inicio": 2.16
+        }
+      ]
+    }
+  ],
+  "total": 48.53
+}

@@ -7,7 +7,8 @@
     "test": "vitest run",
     "studio": "remotion studio src/index.ts",
     "episodio": "tsx ferramentas/episodio.ts",
-    "verificar": "tsx ferramentas/verificar.ts"
+    "verificar": "tsx ferramentas/verificar.ts",
+    "indexar": "tsx ferramentas/indexar.ts"
   },
   "dependencies": {
     "@remotion/cli": "4.0.290",
@@ -16,6 +17,7 @@
     "remotion": "4.0.290"
   },
   "devDependencies": {
+    "@types/node": "^26.6.11",
     "@types/react": "18.3.12",
     "@types/react-dom": "^18.3.1",
     "tsx": "^4.19.2",
