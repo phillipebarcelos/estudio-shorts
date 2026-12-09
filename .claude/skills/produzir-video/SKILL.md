@@ -23,7 +23,7 @@ description: Produz o vídeo final de um episódio (voz, validação, mixagem no
    - queda de volume, LUFS, pico → não se corrige no episódio: são da mixagem (`ferramentas/audio/mixar.ts`). Pare e relate ao dono com os números do boletim.
    - erro de estrutura (expressão, objeto ou cenário inexistente) → skill `ampliar-biblioteca`.
    Depois rode `produzir` de novo. Repita até sair com código 0.
-3. Para conferir só o som sem renderizar: `npm run episodio -- mix EPxxx` e `npm run verificar -- EPxxx --video`. Para renderizar de novo sem refazer o resto: `npm run episodio -- render EPxxx`. Situação geral: `npm run episodio -- status EPxxx`.
+3. Para conferir só o som sem renderizar: `npm run episodio -- mix EPxxx` e `npm run verificar -- EPxxx --video`. Para renderizar de novo: `npm run episodio -- render EPxxx`; ele recusa um mix.wav mais antigo que linha.json, planos.json ou os wav da voz, então depois de mexer em planos ou voz rode antes `npm run episodio -- mix EPxxx` (o `verificar --video` também recusa mix desatualizado). Situação geral: `npm run episodio -- status EPxxx`.
 4. Confira `status: "produzido"` em `episodio.json` e que `boletim.md` diz "Todos os critérios medidos passaram." **Nunca mostre como pronto um vídeo com boletim reprovado.**
 5. ⏸ **Aprovação do dono.** Diga onde está o MP4 (`saida/EPxxx.mp4`, caminho absoluto), o tempo de render e o resumo do boletim. Se der, mostre alguns quadros (`npx remotion still src/index.ts EPxxx saida/stills/EPxxx-0.png --frame=0`). O dono assiste e responde. Só grave `status: "aprovado"` quando ele aprovar no chat. Pedido de ajuste: corrija os dados, rode `produzir` de novo e peça a aprovação outra vez.
 

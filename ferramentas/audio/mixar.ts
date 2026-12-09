@@ -1,8 +1,8 @@
 // Premixagem do episódio numa faixa só (o Remotion atenua ao somar muitas faixas): voz + efeitos + música
 // com ducking; depois normaliza para -14 LUFS e limita o pico em -1 dBFS.
 // Uso: npm run mix -- EP000 [--raiz <pasta>]  → public/episodios/<n>/mix.wav
-import { existsSync } from "node:fs";
-import { join } from "node:path";
+import { existsSync, readdirSync, statSync } from "node:fs";
+import { join, relative } from "node:path";
 import { pathToFileURL } from "node:url";
 import { carregarEpisodio } from "../carregar";
 import { derivarEfeitos } from "../../src/motor/efeitos";
@@ -214,6 +214,24 @@ export function medirSom(amostras: Float32Array, sr: number): MedicaoSom {
 
 export function caminhoDoMix(numero: string, raiz = process.cwd()): string {
   return join(raiz, "public", "episodios", numero, "mix.wav");
+}
+
+// O mix.wav existe e é mais novo que tudo de que depende (linha.json, planos.json, voz/*.wav)?
+// Devolve o problema (com o comando que resolve) ou undefined se está em dia.
+export function problemaDoMix(numero: string, raiz = process.cwd()): string | undefined {
+  const mix = caminhoDoMix(numero, raiz);
+  const rodar = `rode npm run episodio -- mix ${numero}`;
+  if (!existsSync(mix)) return `public/episodios/${numero}/mix.wav não encontrado: ${rodar}`;
+  const pub = join(raiz, "public", "episodios", numero);
+  const dirVoz = join(pub, "voz");
+  const fontes = [join(pub, "linha.json"), join(raiz, "episodios", numero, "planos.json"),
+    ...(existsSync(dirVoz) ? readdirSync(dirVoz).filter((f) => f.endsWith(".wav")).map((f) => join(dirVoz, f)) : [])];
+  const tMix = statSync(mix).mtimeMs;
+  const novos = fontes.filter((c) => existsSync(c) && statSync(c).mtimeMs > tMix)
+    .map((c) => relative(raiz, c).replace(/\\/g, "/"));
+  if (!novos.length) return undefined;
+  const lista = novos.length > 3 ? `${novos.slice(0, 3).join(", ")} e mais ${novos.length - 3}` : novos.join(", ");
+  return `public/episodios/${numero}/mix.wav desatualizado (mais antigo que ${lista}): ${rodar}`;
 }
 
 // Mede o mix.wav do episódio (o render não altera o áudio: medir o mix equivale a medir o vídeo).

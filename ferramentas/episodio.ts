@@ -7,6 +7,7 @@ import { arquivosDoEpisodio, carregarEpisodio } from "./carregar";
 import { indexarEpisodios } from "./indexar";
 import { boletimEmMarkdown } from "./verificar";
 import { gerarBoletim } from "../src/verificacao/boletim";
+import { problemaDoMix } from "./audio/mixar";
 import { validarEpisodio } from "../src/motor/validar";
 import type { EpisodioMeta } from "../src/motor/tipos";
 
@@ -143,9 +144,12 @@ export function criarRunner(raiz: string): Runner {
         writeFileSync(join(raiz, "src", "episodios.gerado.ts"), indexarEpisodios(raiz));
         return 0;
       case "checarMix":
-        if (existsSync(join(raiz, "public", "episodios", numero, "mix.wav"))) return 0;
-        console.error(`public/episodios/${numero}/mix.wav não encontrado: rode antes npm run episodio -- mix ${numero}`);
+      {
+        const problema = problemaDoMix(numero, raiz);
+        if (!problema) return 0;
+        console.error(problema);
         return 1;
+      }
       case "marcarProduzido": {
         const caminho = arquivosDoEpisodio(numero, raiz).meta;
         writeFileSync(caminho, JSON.stringify({ ...lerMeta(numero, raiz), status: "produzido" }, null, 2) + "\n");
