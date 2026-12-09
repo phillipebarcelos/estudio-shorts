@@ -4,7 +4,7 @@ import { isDeepStrictEqual } from "node:util";
 import { BIBLIOTECA } from "../biblioteca/registro";
 import { camera } from "../motor/camera";
 import { mudancasNaTela } from "../motor/efeitos";
-import { estadoDoElenco } from "../motor/elenco";
+import { estadoDoElenco, objetosVisiveis } from "../motor/elenco";
 import { FPS, duracaoEmQuadros, resolverAcoes, resolverPlanos } from "../motor/linhaDoTempo";
 import type { Episodio, Personagem } from "../motor/tipos";
 
@@ -31,7 +31,8 @@ const NOME: Record<string, string> = { mae: "Dona Neide", filho: "Caio", pai: "S
 
 const semAcento = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 const PEDE_INSCRICAO = /se inscreve|se inscrev|inscreva|inscrever|inscrito/;
-const ULTIMA_FALA = /^Comenta\s+[A-ZÁÉÍÓÚÂÊÔÃÕÇ]+/;
+const ULTIMA_FALA = /^Comenta\s+[A-ZÁÉÍÓÚÂÊÔÃÕÇ]{2,}(?![a-zà-ú])/;
+const PREMISSA = /^(Na minha cidade|Nessa cidade)/;
 
 function item(criterio: string, valor: string, alvo: string, ok: boolean, dica?: string): Item {
   return { criterio, valor, alvo, situacao: ok ? "ok" : "falhou", dica };
@@ -69,9 +70,9 @@ export function gerarBoletim(ep: Episodio, som?: MedicaoSom): Item[] {
     close < ALVOS.closeMin ? "Trocar planos abertos por close nas falas dos personagens." : "Abrir alguns planos para mostrar a ação."));
 
   // 4. Rosto no 1º quadro
-  const p0 = planos[0];
+  const p0 = planos[0] as (typeof planos)[number] | undefined;
   let rosto0 = 0;
-  if (p0.cam.alvo.startsWith("rosto:")) {
+  if (p0?.cam.alvo.startsWith("rosto:")) {
     const quem = p0.cam.alvo.split(":")[1] as Personagem;
     const el = estadoDoElenco(p0, acoes, 0)[quem];
     if (el) rosto0 = ((BIBLIOTECA.personagens[quem].alturaCabeca * el.escala * camera(p0, estadoDoElenco(p0, acoes, 0), 0).z) / ALTURA_TELA) * 100;
@@ -79,16 +80,22 @@ export function gerarBoletim(ep: Episodio, som?: MedicaoSom): Item[] {
   itens.push(item("Rosto no primeiro quadro (altura da tela)", `${rosto0.toFixed(0)}%`, `≥ ${ALVOS.rostoMin}%`, rosto0 >= ALVOS.rostoMin,
     "Abrir o primeiro plano em close no rosto, com zoom maior."));
 
-  // 5. Loop
+  // 5. Loop: o último plano repete o primeiro (tudo menos a âncora), sem ações, e os objetos na tela no
+  // último quadro são os mesmos do primeiro.
   const pu = planos[planos.length - 1];
-  const loop = isDeepStrictEqual(pu.cam, p0.cam) && isDeepStrictEqual(pu.elenco, p0.elenco);
+  const CAMPOS_LOOP = ["cenario", "cam", "elenco", "semEmpurrao", "tremor", "carimbo"] as const;
+  const ids = (q: number) => objetosVisiveis(ep.planos, linha, q).map((o) => o.id).sort();
+  const loop = !!p0 && !!pu && CAMPOS_LOOP.every((c) => isDeepStrictEqual(pu[c], p0[c])) &&
+    !(pu.acoes ?? []).length && isDeepStrictEqual(ids(Math.max(0, fim - 1)), ids(0));
   itens.push(item("Loop (último plano = primeiro)", loop ? "sim" : "não", "sim", loop,
-    "Último plano com a mesma câmera e o mesmo elenco do primeiro."));
+    "Último plano igual ao primeiro (cenário, câmera, elenco, empurrão, tremor, carimbo), sem ações, e os mesmos objetos na tela do primeiro quadro."));
 
-  // 6. Premissa
+  // 6. Premissa: é a 1ª fala, dita pelo narrador
   const premissa = roteiro.premissa;
-  itens.push(item("Premissa", `"${premissa}"`, 'começa com "Na minha cidade" ou "Nessa cidade"',
-    /^(Na minha cidade|Nessa cidade)/.test(premissa), 'Reescrever a premissa começando com "Na minha cidade" ou "Nessa cidade".'));
+  const f0 = linha.falas[0];
+  const premOk = PREMISSA.test(premissa) && !!f0 && f0.quem === "narrador" && PREMISSA.test(f0.texto) && f0.texto.startsWith(premissa);
+  itens.push(item("Premissa", `"${premissa}"`, '1ª fala, do narrador, = premissa, começando com "Na minha cidade" ou "Nessa cidade"', premOk,
+    'A 1ª fala é do narrador e repete a premissa, que começa com "Na minha cidade" ou "Nessa cidade".'));
 
   // 7. Escalada: 5 carimbos de etapa em ordem (carimbos repetidos em planos seguidos contam uma vez)
   const carimbos = planos.map((p) => p.carimbo).filter((c): c is string => !!c)

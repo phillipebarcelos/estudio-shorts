@@ -43,9 +43,9 @@ describe("boletim", () => {
 
   it("premissa que não começa com 'Na minha cidade'/'Nessa cidade' falha", () => {
     const ep = ep0();
-    ep.roteiro.premissa = "Na casa da vó tudo vira jogo.";
+    ep.roteiro.premissa = ep.linha.falas[0].texto = "Na casa da vó tudo vira jogo.";
     expect(item(gerarBoletim(ep), "Premissa").situacao).toBe("falhou");
-    ep.roteiro.premissa = "Nessa cidade tudo vira jogo.";
+    ep.roteiro.premissa = ep.linha.falas[0].texto = "Nessa cidade tudo vira jogo.";
     expect(item(gerarBoletim(ep), "Premissa").situacao).toBe("ok");
   });
 

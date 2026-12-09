@@ -5,6 +5,7 @@ export function validarEpisodio(ep: Episodio): string[] {
   const erros: string[] = [];
   const falas = new Map(ep.linha.falas.map((f) => [f.id, f]));
   const personagens = BIBLIOTECA.personagens;
+  if (!ep.planos.planos.length) erros.push("planos.json sem planos");
 
   const checaAncora = (a: Ancora | undefined, onde: string) => {
     if (!a) return;
