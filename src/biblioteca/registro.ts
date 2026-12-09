@@ -16,11 +16,11 @@ export const BIBLIOTECA: {
   objetos: string[];
 } = {
   personagens: {
-    mae: ficha(240, 535),
-    // provisório — Task 6 mede
-    filho: ficha(192, 428), // ~0.8x
-    pai: ficha(252, 562), // ~1.05x
-    vo: ficha(228, 508), // ~0.95x
+    // medidas do desenho (src/personagens/<quem>.ts), pés em y=0; test/biblioteca.test.tsx confere
+    mae: ficha(240, 606),
+    filho: ficha(202, 476),
+    pai: ficha(206, 610),
+    vo: ficha(208, 542),
   },
   cenarios: ["casa", "rua", "praca"],
   objetos: ["celular", "controle", "bolo", "placa", "relogio"],
