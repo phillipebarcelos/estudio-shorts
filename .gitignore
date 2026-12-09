@@ -5,3 +5,4 @@ public/episodios/*/voz/
 public/episodios/*/mix.wav
 public/sons/
 out/
+.env*
