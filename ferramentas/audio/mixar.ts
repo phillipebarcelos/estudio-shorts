@@ -19,12 +19,16 @@ export const TETO_DBFS = -1;
 const MUSICA_LIVRE = 1.0; // ganho da música nos intervalos
 const MUSICA_SOB_FALA = 0.35; // ganho da música sob as falas
 const RAMPA = 0.08; // s
+const JANELA_ENV = 0.02; // s, RMS da envoltória da voz
+const ATAQUE_ENV = 0.01; // s
+const SOLTURA_ENV = 0.15; // s
+const LIMIAR_VOZ_DB = -40; // dBFS na faixa de voz antes da normalização
 const LOOKAHEAD = 0.005; // s
 const SOLTURA = 0.05; // s, constante de tempo da volta do ganho do limitador
 const TOLERANCIA_LU = 0.3;
 const ITERACOES = 3;
 
-export interface OpcoesMix { sr?: number; raiz?: string; sons?: string }
+export interface OpcoesMix { sr?: number; raiz?: string; sons?: string; abaixar?: number }
 
 // Onde está o wav da fala. A voz grava "voz/<id>.wav" (relativo a public/episodios/<n>/);
 // linhas antigas trazem "episodios/<n>/voz/<id>.wav" (relativo a public/).
@@ -51,19 +55,38 @@ function somar(destino: Float32Array, fonte: Float32Array, inicio: number, ganho
   for (let i = Math.max(0, -inicio); i < fonte.length && inicio + i < destino.length; i++) destino[inicio + i] += fonte[i] * ganho;
 }
 
-// Ganho da música no tempo: 1,0 nos intervalos, 0,35 sob as falas; rampa de 80 ms que termina quando a fala
-// começa e começa quando ela termina.
-export function ganhoDaMusica(ep: Episodio, n: number, sr: number): Float32Array {
-  const abaixa = new Float32Array(n); // 0 = livre, 1 = sob fala
-  const r = RAMPA * sr;
-  for (const f of ep.linha.falas) {
-    const ini = f.inicio * sr, fim = (f.inicio + f.duracao) * sr;
-    for (let i = Math.max(0, Math.floor(ini - r)); i < Math.min(n, Math.ceil(fim + r)); i++) {
-      const d = i < ini ? 1 - (ini - i) / r : i > fim ? 1 - (i - fim) / r : 1;
-      if (d > abaixa[i]) abaixa[i] = d;
-    }
+// Ducking pela voz (sidechain): envoltória da faixa de voz somada (RMS em 20 ms, ataque 10 ms, soltura 150 ms);
+// com voz ativa (envoltória > -40 dBFS, antes da normalização) a música vai ao nível de ducking. Rampas de 80 ms:
+// a descida termina quando a voz começa (olha adiante) e a subida começa quando a envoltória cai. Pausas dentro
+// da fala devolvem a música a 1,0.
+export function ganhoDaMusicaPelaVoz(voz: Float32Array, sr: number, abaixar = MUSICA_SOB_FALA): Float32Array {
+  const n = voz.length;
+  const J = Math.max(1, Math.round(JANELA_ENV * sr));
+  const aA = 1 - Math.exp(-1 / (ATAQUE_ENV * sr)), aR = 1 - Math.exp(-1 / (SOLTURA_ENV * sr));
+  const limiar = 10 ** (LIMIAR_VOZ_DB / 20);
+  const ativa = new Uint8Array(n);
+  let soma = 0, env = 0;
+  for (let i = 0; i < n; i++) {
+    soma += voz[i] * voz[i] - (i >= J ? voz[i - J] * voz[i - J] : 0);
+    const rms = Math.sqrt(Math.max(0, soma) / J);
+    env += (rms - env) * (rms > env ? aA : aR);
+    ativa[i] = env > limiar ? 1 : 0;
   }
-  return abaixa.map((d) => MUSICA_LIVRE + (MUSICA_SOB_FALA - MUSICA_LIVRE) * d);
+  const R = Math.max(1, Math.round(RAMPA * sr));
+  // alvo[i] = há voz ativa em [i, i+R] (a rampa de descida antecipa a fala)
+  const alvo = new Uint8Array(n);
+  let proxima = Infinity;
+  for (let i = n - 1; i >= 0; i--) {
+    if (ativa[i]) proxima = i;
+    alvo[i] = proxima - i <= R ? 1 : 0;
+  }
+  const g = new Float32Array(n);
+  let d = 0; // 0 = livre, 1 = abaixada
+  for (let i = 0; i < n; i++) {
+    d = alvo[i] ? Math.min(1, d + 1 / R) : Math.max(0, d - 1 / R);
+    g[i] = MUSICA_LIVRE + (abaixar - MUSICA_LIVRE) * d;
+  }
+  return g;
 }
 
 // Limitador com look-ahead: o ganho de cada amostra é o mínimo exigido nos próximos 5 ms, suavizado por
@@ -141,14 +164,17 @@ export function mixar(ep: Episodio, opcoes: OpcoesMix = {}): Float32Array {
   };
 
   // Falas (ganho 1,0). Wav ausente vira silêncio, com aviso.
+  const voz = new Float32Array(n);
   const faltando: string[] = [];
   for (const f of ep.linha.falas) {
     const c = caminhoDaVoz(ep, f, raiz);
     if (!existsSync(c)) { faltando.push(f.id); continue; }
     const w = lerWav(c);
-    somar(mix, reamostrar(w.amostras, w.sr, sr), Math.round(f.inicio * sr), 1);
+    somar(voz, reamostrar(w.amostras, w.sr, sr), Math.round(f.inicio * sr), 1);
   }
   if (faltando.length) console.warn(`AVISO: ${ep.meta.numero}: sem wav de voz para ${faltando.join(", ")} (silêncio no lugar).`);
+
+  mix.set(voz);
 
   // Efeitos com o volume de derivarEfeitos.
   const planos = resolverPlanos(ep.planos, ep.linha);
@@ -156,9 +182,9 @@ export function mixar(ep: Episodio, opcoes: OpcoesMix = {}): Float32Array {
     somar(mix, som(e.som), Math.round((e.de / FPS) * sr), e.volume);
   }
 
-  // Música em loop pela duração inteira, com ducking.
+  // Música em loop pela duração inteira, com ducking pela voz.
   const musica = som("musica");
-  const ganho = ganhoDaMusica(ep, n, sr);
+  const ganho = ganhoDaMusicaPelaVoz(voz, sr, opcoes.abaixar ?? MUSICA_SOB_FALA);
   for (let i = 0; i < n; i++) mix[i] += musica[i % musica.length] * ganho[i];
 
   return masterizar(mix, sr);

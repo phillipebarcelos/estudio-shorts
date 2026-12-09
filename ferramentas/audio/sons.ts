@@ -7,6 +7,7 @@ import { escreverWav } from "./wav";
 
 export const SR_SONS = 48000;
 export const DURACAO_TRILHA = 40; // s; a mixagem põe em loop
+export const RMS_TRILHA_DB = -12; // nível da trilha antes do tanh (-16 no spike, onde a voz entrava a 0,5); -12 deixa a queda ≤ 2,7 dB com voz real
 export const SONS = ["pop", "whoosh", "boing", "impacto", "splash", "musica", "puf", "passos", "giro"] as const;
 export type NomeSom = (typeof SONS)[number];
 
@@ -24,7 +25,7 @@ const gerar = (seg: number, fn: (t: number, i: number) => number) => {
   return out;
 };
 
-export function sintetizar(nome: NomeSom): Float32Array {
+export function sintetizar(nome: NomeSom, rmsTrilhaDb = RMS_TRILHA_DB): Float32Array {
   const ruido = criarRuido();
   const SR = SR_SONS;
   switch (nome) {
@@ -101,13 +102,13 @@ export function sintetizar(nome: NomeSom): Float32Array {
         return (((fase / (2 * Math.PI)) % 1) < 0.5 ? 1 : -1) * 0.18 * env + Math.sin(fase) * 0.15 * env;
       });
     }
-    case "musica": return trilha(ruido);
+    case "musica": return trilha(ruido, rmsTrilhaDb);
   }
 }
 
 // Trilha 8-bit em loop: 120 BPM, Dó–Lá menor–Fá–Sol, onda quadrada + baixo triangular + chimbal + bumbo.
-// "Cheia": ganho para RMS de ~-16 dBFS com limitador suave (tanh), para não haver buraco entre as falas.
-function trilha(ruido: () => number): Float32Array {
+// "Cheia": ganho para o RMS pedido com limitador suave (tanh), para não haver buraco entre as falas.
+function trilha(ruido: () => number, rmsDb: number): Float32Array {
   const batida = 60 / 120;
   const nota = (n: number) => 440 * 2 ** ((n - 69) / 12);
   const acordes = [[60, 64, 67], [57, 60, 64], [53, 57, 60], [55, 59, 62]];
@@ -127,7 +128,7 @@ function trilha(ruido: () => number): Float32Array {
   });
   let soma = 0;
   for (const v of bruta) soma += v * v;
-  const ganho = 10 ** (-16 / 20) / Math.sqrt(soma / bruta.length);
+  const ganho = 10 ** (rmsDb / 20) / Math.sqrt(soma / bruta.length);
   return bruta.map((v) => Math.tanh(v * ganho) * 0.95);
 }
 
