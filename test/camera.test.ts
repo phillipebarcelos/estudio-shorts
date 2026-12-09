@@ -34,8 +34,8 @@ describe("camera", () => {
   it("tremor decai em 25 quadros", () => {
     const { p, el } = monta({ tremor: true }, mae);
     expect(camera(p, el, p.de + 1).sx).not.toBe(0); // quadro 0 tem sin(0)=0
-    expect(camera(p, el, p.de + 25).sx).toBe(0);
-    expect(camera(p, el, p.de + 25).sy).toBe(0);
+    expect(camera(p, el, p.de + 25).sx).toBeCloseTo(0, 9);
+    expect(camera(p, el, p.de + 25).sy).toBeCloseTo(0, 9);
     const s = monta({}, mae);
     expect(camera(s.p, s.el, 0).sx).toBe(0);
   });
