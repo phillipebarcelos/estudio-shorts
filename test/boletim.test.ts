@@ -1,0 +1,130 @@
+import { describe, expect, it } from "vitest";
+import { carregarEpisodio } from "../ferramentas/carregar";
+import { gerarBoletim, type Item } from "../src/verificacao/boletim";
+import type { Episodio } from "../src/motor/tipos";
+
+const ep0 = (): Episodio => structuredClone(carregarEpisodio("EP000"));
+const item = (itens: Item[], nome: string) => {
+  const i = itens.find((x) => x.criterio.startsWith(nome));
+  if (!i) throw new Error(`critério ${nome} ausente`);
+  return i;
+};
+const SOM_OK = { quedaDb: 2.5, lufs: -14.3, picoDbfs: -1.2 };
+
+// Reescreve uma fala sem mexer nos tempos (as âncoras dos planos dependem deles).
+// No EP000: n4 fala a ~40% do vídeo, f2 a ~80%, m4 a ~84%, f3 a ~87%.
+function pedido(ep: Episodio, id: string, quem: "narrador" | "filho", texto = "Se inscreve, por favor!") {
+  const f = ep.linha.falas.find((x) => x.id === id)!;
+  f.quem = quem;
+  f.texto = texto;
+}
+const limpaF3 = (ep: Episodio) => pedido(ep, "f3", "filho", "Antes que a vó vire o chefão final!");
+
+describe("boletim", () => {
+  it("EP000 válido: nenhum falhou sem som; som fica como não medido", () => {
+    const itens = gerarBoletim(ep0());
+    expect(itens.filter((i) => i.situacao === "falhou")).toEqual([]);
+    expect(item(itens, "Queda").valor).toBe("não medido");
+    expect(item(itens, "Queda").situacao).toBe("aviso");
+    expect(itens.filter((i) => i.valor === "não medido")).toHaveLength(3);
+  });
+
+  it("remover metade dos planos derruba o Ritmo", () => {
+    const ep = ep0();
+    ep.planos.planos = ep.planos.planos.filter((_, i) => i % 2 === 0);
+    ep.planos.planos.forEach((p) => delete p.acoes);
+    ep.planos.objetos = [];
+    ep.linha.falas = ep.linha.falas.filter((_, i) => i % 3 === 0);
+    ep.planos.planos = ep.planos.planos.filter((p, i) => i === 0 || ep.linha.falas.some((f) => f.id === p.em.fala));
+    const r = item(gerarBoletim(ep), "Ritmo");
+    expect(r.situacao).toBe("falhou");
+    expect(r.dica).toContain("planos ancorados em palavras");
+  });
+
+  it("premissa que não começa com 'Na minha cidade'/'Nessa cidade' falha", () => {
+    const ep = ep0();
+    ep.roteiro.premissa = "Na casa da vó tudo vira jogo.";
+    expect(item(gerarBoletim(ep), "Premissa").situacao).toBe("falhou");
+    ep.roteiro.premissa = "Nessa cidade tudo vira jogo.";
+    expect(item(gerarBoletim(ep), "Premissa").situacao).toBe("ok");
+  });
+
+  it("Escalada: 4 carimbos ou fora de ordem falha", () => {
+    const ep = ep0();
+    const com = ep.planos.planos.filter((p) => p.carimbo);
+    const ultimo = com[com.length - 1];
+    const guardado = ultimo.carimbo;
+    delete ultimo.carimbo;
+    expect(item(gerarBoletim(ep), "Escalada").situacao).toBe("falhou");
+    ultimo.carimbo = guardado;
+    expect(item(gerarBoletim(ep), "Escalada").situacao).toBe("ok");
+    const a = com[0], b = com[com.length - 1];
+    [a.carimbo, b.carimbo] = [b.carimbo, a.carimbo];
+    expect(item(gerarBoletim(ep), "Escalada").situacao).toBe("falhou");
+  });
+
+  it("Inscrição: narrador falha; Caio a 40% falha; Caio a 80% ok; dois pedidos falha", () => {
+    let ep = ep0();
+    expect(item(gerarBoletim(ep), "Inscrição").situacao).toBe("ok");
+    expect(item(gerarBoletim(ep), "Inscrição").valor).toContain("Caio");
+    pedido(ep, "f3", "narrador");
+    expect(item(gerarBoletim(ep), "Inscrição").situacao).toBe("falhou");
+    ep = ep0();
+    limpaF3(ep);
+    pedido(ep, "n4", "filho");
+    expect(item(gerarBoletim(ep), "Inscrição").situacao).toBe("falhou");
+    ep = ep0();
+    limpaF3(ep);
+    pedido(ep, "f2", "filho");
+    expect(item(gerarBoletim(ep), "Inscrição").situacao).toBe("ok");
+    pedido(ep, "m4", "filho", "Mãe, você vai se inscrever também?");
+    expect(item(gerarBoletim(ep), "Inscrição").situacao).toBe("falhou");
+  });
+
+  it("detector ignora acento e caixa", () => {
+    const ep = ep0();
+    pedido(ep, "f3", "filho", "INSCREVA-SE já");
+    expect(item(gerarBoletim(ep), "Inscrição").valor).toContain("Caio");
+    pedido(ep, "f3", "filho", "Já sou inscrito");
+    expect(item(gerarBoletim(ep), "Inscrição").valor).toContain("Caio");
+    pedido(ep, "f3", "filho", "Nada disso");
+    expect(item(gerarBoletim(ep), "Inscrição").valor).toBe("nenhum pedido");
+  });
+
+  it("Duração fora de 45–55 s falha", () => {
+    const ep = ep0();
+    ep.linha.total = 30;
+    expect(item(gerarBoletim(ep), "Duração").situacao).toBe("falhou");
+  });
+
+  it("última fala precisa ser 'Comenta PALAVRA'", () => {
+    const ep = ep0();
+    ep.linha.falas[ep.linha.falas.length - 1].texto = "Valeu, até mais!";
+    expect(item(gerarBoletim(ep), "Final").situacao).toBe("falhou");
+  });
+
+  it("close e rosto no 1º quadro", () => {
+    const ep = ep0();
+    ep.planos.planos[0].cam = { alvo: "corpo:filho", z: 4 };
+    expect(item(gerarBoletim(ep), "Rosto").situacao).toBe("falhou");
+    const ep2 = ep0();
+    ep2.planos.planos.forEach((p) => (p.cam.alvo = "grupo"));
+    expect(item(gerarBoletim(ep2), "Close").situacao).toBe("falhou");
+  });
+
+  it("loop: último plano diferente do primeiro falha", () => {
+    const ep = ep0();
+    ep.planos.planos[ep.planos.planos.length - 1].cam.z += 1;
+    expect(item(gerarBoletim(ep), "Loop").situacao).toBe("falhou");
+  });
+
+  it("som: três ok; lufs -16 falha; pico -0,5 falha", () => {
+    const ep = ep0();
+    const itens = gerarBoletim(ep, SOM_OK);
+    expect(itens.filter((i) => i.situacao === "falhou")).toEqual([]);
+    expect(itens.filter((i) => ["Queda", "Volume", "Pico"].some((n) => i.criterio.startsWith(n)) && i.situacao === "ok")).toHaveLength(3);
+    expect(item(gerarBoletim(ep, { ...SOM_OK, lufs: -16 }), "Volume").situacao).toBe("falhou");
+    expect(item(gerarBoletim(ep, { ...SOM_OK, picoDbfs: -0.5 }), "Pico").situacao).toBe("falhou");
+    expect(item(gerarBoletim(ep, { ...SOM_OK, quedaDb: 3.5 }), "Queda").situacao).toBe("falhou");
+  });
+});

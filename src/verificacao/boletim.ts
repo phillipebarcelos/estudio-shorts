@@ -1,0 +1,135 @@
+// Boletim do episódio: mede roteiro + planos + linha do tempo contra os alvos do canal.
+// Tudo é calculado dos DADOS (sem renderizar); o som vem de fora (MedicaoSom, Task 10).
+import { isDeepStrictEqual } from "node:util";
+import { BIBLIOTECA } from "../biblioteca/registro";
+import { camera } from "../motor/camera";
+import { mudancasNaTela } from "../motor/efeitos";
+import { estadoDoElenco } from "../motor/elenco";
+import { FPS, duracaoEmQuadros, resolverAcoes, resolverPlanos } from "../motor/linhaDoTempo";
+import type { Episodio, Personagem } from "../motor/tipos";
+
+export interface MedicaoSom { quedaDb: number; lufs: number; picoDbfs: number }
+export interface Item { criterio: string; valor: string; alvo: string; situacao: "ok" | "falhou" | "aviso"; dica?: string }
+
+export const ALVOS = {
+  ritmoMin: 13, // mudanças na tela a cada 10 s
+  maiorParadoMax: 1.2, // s
+  closeMin: 35, // % da duração
+  closeMax: 60,
+  rostoMin: 40, // % da altura da tela
+  duracaoMin: 45, // s
+  duracaoMax: 55,
+  carimbos: 5,
+  quedaMax: 3, // dB
+  lufsAlvo: -14,
+  lufsTolerancia: 1,
+  picoMax: -1, // dBFS
+};
+
+const ALTURA_TELA = 1920;
+const NOME: Record<string, string> = { mae: "Dona Neide", filho: "Caio", pai: "Seu Zé", vo: "Vó Dita", narrador: "narrador" };
+
+const semAcento = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const PEDE_INSCRICAO = /se inscreve|se inscrev|inscreva|inscrever|inscrito/;
+const ULTIMA_FALA = /^Comenta\s+[A-ZÁÉÍÓÚÂÊÔÃÕÇ]+/;
+
+function item(criterio: string, valor: string, alvo: string, ok: boolean, dica?: string): Item {
+  return { criterio, valor, alvo, situacao: ok ? "ok" : "falhou", dica };
+}
+
+export function gerarBoletim(ep: Episodio, som?: MedicaoSom): Item[] {
+  const itens: Item[] = [];
+  const { linha, roteiro } = ep;
+  const planos = resolverPlanos(ep.planos, linha);
+  const acoes = resolverAcoes(planos, linha);
+  const fim = duracaoEmQuadros(linha);
+  const duracao = fim / FPS;
+
+  // 1. Ritmo
+  const mudancas = mudancasNaTela(planos, acoes, ep.planos.objetos ?? [], linha, fim);
+  const ritmo = (mudancas.length / duracao) * 10;
+  itens.push(item("Ritmo (mudanças a cada 10 s)", ritmo.toFixed(1), `≥ ${ALVOS.ritmoMin}`, ritmo >= ALVOS.ritmoMin,
+    "Adicionar planos ancorados em palavras: zoom repentino, troca de expressão, reação."));
+
+  // 2. Maior trecho parado
+  const pontos = [0, ...mudancas, fim];
+  let maior = 0, maiorEm = 0;
+  for (let i = 1; i < pontos.length; i++) {
+    const d = (pontos[i] - pontos[i - 1]) / FPS;
+    if (d > maior) { maior = d; maiorEm = pontos[i - 1] / FPS; }
+  }
+  itens.push(item("Maior trecho sem mudança", `${maior.toFixed(2)} s (a partir de ${maiorEm.toFixed(2)} s)`, `≤ ${ALVOS.maiorParadoMax} s`,
+    maior <= ALVOS.maiorParadoMax, "Quebrar esse trecho com um plano novo numa palavra do meio."));
+
+  // 3. Close
+  const quadrosClose = planos.filter((p) => p.cam.alvo.startsWith("rosto:")).reduce((s, p) => s + (p.fim - p.de), 0);
+  const close = (quadrosClose / fim) * 100;
+  itens.push(item("Close no rosto (% do tempo)", `${close.toFixed(0)}%`, `${ALVOS.closeMin}–${ALVOS.closeMax}%`,
+    close >= ALVOS.closeMin && close <= ALVOS.closeMax,
+    close < ALVOS.closeMin ? "Trocar planos abertos por close nas falas dos personagens." : "Abrir alguns planos para mostrar a ação."));
+
+  // 4. Rosto no 1º quadro
+  const p0 = planos[0];
+  let rosto0 = 0;
+  if (p0.cam.alvo.startsWith("rosto:")) {
+    const quem = p0.cam.alvo.split(":")[1] as Personagem;
+    const el = estadoDoElenco(p0, acoes, 0)[quem];
+    if (el) rosto0 = ((BIBLIOTECA.personagens[quem].alturaCabeca * el.escala * camera(p0, estadoDoElenco(p0, acoes, 0), 0).z) / ALTURA_TELA) * 100;
+  }
+  itens.push(item("Rosto no primeiro quadro (altura da tela)", `${rosto0.toFixed(0)}%`, `≥ ${ALVOS.rostoMin}%`, rosto0 >= ALVOS.rostoMin,
+    "Abrir o primeiro plano em close no rosto, com zoom maior."));
+
+  // 5. Loop
+  const pu = planos[planos.length - 1];
+  const loop = isDeepStrictEqual(pu.cam, p0.cam) && isDeepStrictEqual(pu.elenco, p0.elenco);
+  itens.push(item("Loop (último plano = primeiro)", loop ? "sim" : "não", "sim", loop,
+    "Último plano com a mesma câmera e o mesmo elenco do primeiro."));
+
+  // 6. Premissa
+  const premissa = roteiro.premissa;
+  itens.push(item("Premissa", `"${premissa}"`, 'começa com "Na minha cidade" ou "Nessa cidade"',
+    /^(Na minha cidade|Nessa cidade)/.test(premissa), 'Reescrever a premissa começando com "Na minha cidade" ou "Nessa cidade".'));
+
+  // 7. Escalada: 5 carimbos de etapa em ordem (carimbos repetidos em planos seguidos contam uma vez)
+  const carimbos = planos.map((p) => p.carimbo).filter((c): c is string => !!c)
+    .filter((c, i, a) => i === 0 || c !== a[i - 1]);
+  const dias = carimbos.map((c) => Number(/(\d+)/.exec(c)?.[1] ?? NaN));
+  const escOk = carimbos.length === ALVOS.carimbos && dias.every((d, i) => d === i + 1);
+  itens.push(item("Escalada (carimbos de etapa)", carimbos.length ? carimbos.join(" > ") : "nenhum", `${ALVOS.carimbos} carimbos em ordem (DIA 1 a DIA 5)`, escOk,
+    "Ter exatamente 5 carimbos de etapa, DIA 1 a DIA 5, na ordem do tempo."));
+
+  // 8. Final
+  const ultima = linha.falas[linha.falas.length - 1];
+  const finalOk = !!ultima && ULTIMA_FALA.test(ultima.texto);
+  itens.push(item("Final pede comentário", ultima ? `"${ultima.texto}"` : "sem falas", '"Comenta <PALAVRA>…"', finalOk,
+    "A última fala deve começar com 'Comenta' seguido de uma PALAVRA em maiúsculas."));
+
+  // 9. Inscrição: no máximo 1, por personagem, no último quarto
+  const pedidos = linha.falas.filter((f) => PEDE_INSCRICAO.test(semAcento(f.texto)));
+  const noFim = (f: { inicio: number }) => f.inicio / linha.total >= 0.75;
+  const inscOk = pedidos.length <= 1 && pedidos.every((f) => f.quem !== "narrador" && noFim(f));
+  itens.push(item("Inscrição", pedidos.length ? pedidos.map((f) => `${NOME[f.quem]} em ${((f.inicio / linha.total) * 100).toFixed(0)}%`).join("; ") : "nenhum pedido",
+    "no máximo 1, por personagem, no último quarto", inscOk,
+    "Deixar no máximo um pedido, dito por um personagem (nunca pelo narrador) no último quarto do vídeo."));
+
+  // 10. Duração
+  itens.push(item("Duração", `${duracao.toFixed(1)} s`, `${ALVOS.duracaoMin}–${ALVOS.duracaoMax} s`,
+    duracao >= ALVOS.duracaoMin && duracao <= ALVOS.duracaoMax, "Ajustar o roteiro para ficar entre 45 e 55 segundos."));
+
+  // 11-13. Som (precisa do mix medido)
+  const naoMedido = (criterio: string, alvo: string): Item =>
+    ({ criterio, valor: "não medido", alvo, situacao: "aviso", dica: "Rodar com o vídeo renderizado (--video)." });
+  if (!som) {
+    itens.push(naoMedido("Queda de volume entre falas", `≤ ${ALVOS.quedaMax} dB`),
+      naoMedido("Volume integrado (LUFS)", `${ALVOS.lufsAlvo} ± ${ALVOS.lufsTolerancia}`),
+      naoMedido("Pico", `≤ ${ALVOS.picoMax} dBFS`));
+  } else {
+    itens.push(
+      item("Queda de volume entre falas", `${som.quedaDb.toFixed(1)} dB`, `≤ ${ALVOS.quedaMax} dB`, som.quedaDb <= ALVOS.quedaMax, "Subir a música nos intervalos ou nivelar as falas."),
+      item("Volume integrado (LUFS)", `${som.lufs.toFixed(1)} LUFS`, `${ALVOS.lufsAlvo} ± ${ALVOS.lufsTolerancia}`,
+        Math.abs(som.lufs - ALVOS.lufsAlvo) <= ALVOS.lufsTolerancia, "Normalizar o mix para -14 LUFS."),
+      item("Pico", `${som.picoDbfs.toFixed(1)} dBFS`, `≤ ${ALVOS.picoMax} dBFS`, som.picoDbfs <= ALVOS.picoMax, "Baixar o ganho ou limitar o pico."),
+    );
+  }
+  return itens;
+}
