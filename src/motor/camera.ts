@@ -1,0 +1,59 @@
+import { BIBLIOTECA } from "../biblioteca/registro";
+import type { Personagem } from "./tipos";
+import type { EstadoPersonagem } from "./elenco";
+import type { PlanoResolvido } from "./linhaDoTempo";
+
+export interface Quadro { x: number; y: number; z: number; sx: number; sy: number }
+
+const LARGURA = 1080;
+const ALTURA = 1920;
+const MARGEM = 1.15;
+const EMPURRAO = 0.05;
+const QUADROS_TREMOR = 25;
+
+export function camera(
+  plano: PlanoResolvido, elenco: Partial<Record<Personagem, EstadoPersonagem>>, quadro: number,
+): Quadro {
+  const { alvo } = plano.cam;
+  let x = plano.cam.x ?? LARGURA / 2;
+  let y = plano.cam.y ?? ALTURA / 2;
+  let z = plano.cam.z;
+
+  if (alvo === "grupo") {
+    let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+    for (const p of Object.keys(elenco) as Personagem[]) {
+      const e = elenco[p]!;
+      if (!e.visivel) continue;
+      x0 = Math.min(x0, e.x - 100 * e.escala);
+      x1 = Math.max(x1, e.x + 100 * e.escala);
+      y0 = Math.min(y0, e.y - BIBLIOTECA.personagens[p].alturaCorpo * e.escala);
+      y1 = Math.max(y1, e.y);
+    }
+    if (x0 !== Infinity) {
+      x = (x0 + x1) / 2;
+      y = (y0 + y1) / 2;
+      z = Math.min(LARGURA / ((x1 - x0) * MARGEM), ALTURA / ((y1 - y0) * MARGEM));
+    }
+  } else if (alvo !== "fixo") {
+    const [tipo, quem] = alvo.split(":") as ["rosto" | "corpo", Personagem];
+    const e = elenco[quem];
+    if (e) {
+      x = e.x;
+      y = tipo === "rosto" ? e.y - BIBLIOTECA.personagens[quem].alturaCabeca * e.escala * 1.46 : e.y - 180 * e.escala;
+    }
+  }
+
+  if (!plano.semEmpurrao) {
+    const dur = Math.max(1, plano.fim - plano.de);
+    const t = Math.min(1, Math.max(0, (quadro - plano.de) / dur));
+    z *= 1 + EMPURRAO * t;
+  }
+
+  let sx = 0, sy = 0;
+  if (plano.tremor) {
+    const d = Math.max(0, 1 - (quadro - plano.de) / QUADROS_TREMOR);
+    sx = Math.sin(quadro * 1.7) * 22 * d;
+    sy = Math.cos(quadro * 2.3) * 16 * d;
+  }
+  return { x, y, z, sx, sy };
+}
