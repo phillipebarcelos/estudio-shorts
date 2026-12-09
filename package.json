@@ -5,7 +5,7 @@
   "description": "Estudio de shorts animados em codigo com Remotion",
   "scripts": {
     "test": "vitest run",
-    "studio": "remotion studio src/index.ts",
+    "studio": "tsx ferramentas/indexar.ts && remotion studio src/index.ts",
     "episodio": "tsx ferramentas/episodio.ts",
     "verificar": "tsx ferramentas/verificar.ts",
     "indexar": "tsx ferramentas/indexar.ts",
