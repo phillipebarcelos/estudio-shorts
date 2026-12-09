@@ -51,7 +51,7 @@ $perfis = @{
     mae      = @{ pitch = 'high';   rate = 'fast' }
     filho    = @{ pitch = 'x-high'; rate = 'fast' }
     pai      = @{ pitch = 'low';    rate = 'medium' }
-    vo       = @{ pitch = 'medium'; rate = 'slow' }
+    vo       = @{ pitch = 'x-low';  rate = 'medium' }
 }
 
 $roteiro = Join-Path $Raiz "episodios\$Episodio\roteiro.json"
