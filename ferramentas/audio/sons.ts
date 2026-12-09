@@ -7,7 +7,7 @@ import { escreverWav } from "./wav";
 
 export const SR_SONS = 48000;
 export const DURACAO_TRILHA = 40; // s; a mixagem põe em loop
-export const RMS_TRILHA_DB = -12; // nível da trilha antes do tanh (-16 no spike, onde a voz entrava a 0,5); -12 deixa a queda ≤ 2,7 dB com voz real
+export const RMS_TRILHA_DB = -16; // nível em que a trilha é gerada (como no spike); o nível na mixagem é ajustado em mixar.ts
 export const SONS = ["pop", "whoosh", "boing", "impacto", "splash", "musica", "puf", "passos", "giro"] as const;
 export type NomeSom = (typeof SONS)[number];
 

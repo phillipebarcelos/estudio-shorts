@@ -16,13 +16,18 @@ import { escreverWav, lerWav } from "./wav";
 export const SR_MIX = 48000;
 export const LUFS_ALVO = -14;
 export const TETO_DBFS = -1;
-const MUSICA_LIVRE = 1.0; // ganho da música nos intervalos
-const MUSICA_SOB_FALA = 0.35; // ganho da música sob as falas
-const RAMPA = 0.08; // s
+// --- Ajuste do ducking e da trilha ------------------------------------------------------------------
+// Afinado para a voz de RASCUNHO (SAPI); reafinar com a voz real (ElevenLabs/voz própria).
+// EP000 com SAPI (59,6 s): queda 2,44 dB, -14,23 LUFS, pico -1,00 dBFS; voz 4,3 dB acima da música onde há voz.
+const NIVEL_TRILHA_DB = -16; // RMS da trilha (dBFS) antes da soma, ganho 1,0
+const MUSICA_LIVRE = 1.0; // ganho da música sem voz (intervalos e pausas)
+const MUSICA_SOB_FALA = 0.3; // ganho da música com voz ativa
+const RAMPA = 0.08; // s, rampas de descida e subida da música
 const JANELA_ENV = 0.02; // s, RMS da envoltória da voz
 const ATAQUE_ENV = 0.01; // s
-const SOLTURA_ENV = 0.15; // s
-const LIMIAR_VOZ_DB = -40; // dBFS na faixa de voz antes da normalização
+const SOLTURA_ENV = 0.05; // s
+const LIMIAR_VOZ_DB = -30; // dBFS na faixa de voz antes da normalização: acima disso a voz está ativa
+// ------------------------------------------------------------------------------------------------------
 const LOOKAHEAD = 0.005; // s
 const SOLTURA = 0.05; // s, constante de tempo da volta do ganho do limitador
 const TOLERANCIA_LU = 0.3;
@@ -128,6 +133,14 @@ export function limitar(x: Float32Array, sr: number, tetoDbfs = TETO_DBFS): Floa
 
 const ganhoDb = (db: number) => 10 ** (db / 20);
 
+// Ajusta o RMS do sinal para o nível pedido (dBFS).
+function noNivel(x: Float32Array, db: number): Float32Array {
+  let soma = 0;
+  for (const v of x) soma += v * v;
+  const rms = Math.sqrt(soma / x.length);
+  return rms > 0 ? x.map((v) => (v * ganhoDb(db)) / rms) : x;
+}
+
 // Normaliza para -14 LUFS e limita; se o limitador mexer mais de 0,3 LU na loudness, corrige o ganho e limita
 // de novo (no máximo 3 vezes).
 export function masterizar(x: Float32Array, sr: number): Float32Array {
@@ -183,7 +196,7 @@ export function mixar(ep: Episodio, opcoes: OpcoesMix = {}): Float32Array {
   }
 
   // Música em loop pela duração inteira, com ducking pela voz.
-  const musica = som("musica");
+  const musica = noNivel(som("musica"), NIVEL_TRILHA_DB);
   const ganho = ganhoDaMusicaPelaVoz(voz, sr, opcoes.abaixar ?? MUSICA_SOB_FALA);
   for (let i = 0; i < n; i++) mix[i] += musica[i % musica.length] * ganho[i];
 
