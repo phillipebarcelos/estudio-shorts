@@ -15,7 +15,7 @@ description: Escreve o roteiro.json de um episódio do canal "Na minha cidade" a
 - `episodios/EPxxx/episodio.json`: `status` = `"roteiro"` ao terminar de escrever; `"roteiro-aprovado"` só depois do dono aprovar.
 
 ## Passos
-1. Leia a `regra` em `episodio.json` e escreva o `roteiro.json` seguindo `regras-de-escrita.md`: premissa = 1ª fala do `narrador`, 5 etapas que escalam, ≥ 1 fala de mãe brasileira, humor em duas camadas, no máximo 1 pedido de inscrição falado por personagem no último quarto, última fala "Comenta <PALAVRA>…", nada de marcas de terceiros.
+1. Leia a `regra` em `episodio.json` e escreva o `roteiro.json` seguindo `regras-de-escrita.md`: premissa = 1ª fala do `narrador`, 5 etapas que escalam, ≥ 1 fala de mãe brasileira, humor em duas camadas, pedido de inscrição se houver (no máximo 1, falado por personagem, no último quarto), última fala "Comenta <PALAVRA>…", nada de marcas de terceiros.
 2. Conte as palavras (comando em `regras-de-escrita.md`). Meta: **115–128, alvo 123, nunca mais de 130**. Ajuste antes de gerar a voz.
 3. Gere a voz e meça:
    - `npm run episodio -- voz EPxxx`

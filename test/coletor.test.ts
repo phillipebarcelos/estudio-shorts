@@ -7,26 +7,31 @@ import { createContext, runInContext } from "node:vm";
 const CODIGO = readFileSync(join(process.cwd(), ".claude", "skills", "pesquisar-formato", "coletor.js"), "utf8");
 
 type Coletor = {
-  iniciar(op: object): string; resumo(): Record<string, unknown>; tabela(): Record<string, unknown>[]; markdown(): string;
+  iniciar(op: object): string; parar(): string; resumo(): Record<string, unknown>; tabela(): Record<string, unknown>[]; markdown(): string;
   numero(t: unknown): number | null; extrairJson(html: string, nome: string): unknown;
+  FILTRO_SHORTS: string; FILTRO_RESERVA: string;
   lerBusca(d: unknown): { id: string; titulo: string; viewsBusca: number | null }[]; lerShort(html: string): Record<string, unknown>; lerCanal(html: string): number | null;
 };
 
-function carregar(paginas: Record<string, string> = {}, logado?: boolean) {
+type Resposta = { ok: boolean; status: number; redirected?: boolean; url?: string; type?: string; text: () => Promise<string> };
+function carregar(paginas: Record<string, string | Resposta> = {}, logado?: boolean) {
   const pedidos: string[] = [];
+  const opcoesFetch: { redirect?: string }[] = [];
   const ctx: Record<string, unknown> = {
     setTimeout, Promise, URL, Date, JSON, Math, Object, Array, String, Number, Set, RegExp, Error,
-    fetch: async (url: string) => {
+    fetch: async (url: string, op: { redirect?: string }) => {
       pedidos.push(url);
+      opcoesFetch.push(op);
       const corpo = paginas[url];
-      return { ok: corpo !== undefined, status: corpo === undefined ? 404 : 200, text: async () => corpo ?? "" };
+      if (corpo !== undefined && typeof corpo !== "string") return corpo;
+      return { ok: corpo !== undefined, status: corpo === undefined ? 404 : 200, url, text: async () => corpo ?? "" };
     },
   };
   if (logado !== undefined) ctx.ytcfg = { get: (k: string) => (k === "LOGGED_IN" ? logado : undefined) };
   ctx.window = ctx;
   createContext(ctx);
   runInContext(CODIGO, ctx);
-  return { c: ctx.__coletor as Coletor, ctx, pedidos };
+  return { c: ctx.__coletor as Coletor, ctx, pedidos, opcoesFetch };
 }
 
 const pagina = (vars: Record<string, unknown>) =>
@@ -37,7 +42,10 @@ const diasAtras = (d: number) => new Date(Date.now() - d * 86400000).toISOString
 const BUSCA = pagina({
   ytInitialData: {
     contents: { sectionListRenderer: { contents: [{ itemSectionRenderer: { contents: [
-      { videoRenderer: { videoId: "aaa", title: { runs: [{ text: "Na minha cidade, quem {pisca} some" }] }, viewCountText: { simpleText: "922 mil visualizações" } } },
+      { videoRenderer: { videoId: "aaa", title: { runs: [{ text: "Na minha cidade, quem {pisca} some" }] }, viewCountText: { simpleText: "922 mil visualizações" },
+        navigationEndpoint: { commandMetadata: { webCommandMetadata: { url: "/shorts/aaa" } }, reelWatchEndpoint: { videoId: "aaa" } } } },
+      { videoRenderer: { videoId: "lll", title: { runs: [{ text: "Vídeo longo" }] }, viewCountText: { simpleText: "5 milhões de visualizações" },
+        navigationEndpoint: { commandMetadata: { webCommandMetadata: { url: "/watch?v=lll" } }, watchEndpoint: { videoId: "lll" } } } },
       { reelItemRenderer: { videoId: "bbb", headline: { simpleText: "Nessa cidade o chão vira lava" }, viewCountText: { simpleText: "154 mil visualizações" } } },
       { shortsLockupViewModel: { onTap: { innertubeCommand: { reelWatchEndpoint: { videoId: "ccc" } } },
         overlayMetadata: { primaryText: { content: "Vídeo pequeno" }, secondaryText: { content: "1,2 mil visualizações" } } } },
@@ -72,9 +80,18 @@ describe("leitura", () => {
     expect(c.numero("125 inscritos")).toBe(125);
     expect(c.numero("1.234 visualizações")).toBe(1234);
     expect(c.numero("Sem visualizações")).toBeNull();
+    expect(c.numero("5 milhões")).toBe(5000000);
+    expect(c.numero("1 milhão de visualizações")).toBe(1000000);
+    expect(c.numero("1,5 milhão de inscritos")).toBe(1500000);
+    expect(c.numero("2 mil")).toBe(2000);
   });
 
-  test("ytInitialData com chaves dentro de textos", () => {
+  test("filtro de tipo Shorts (EgIQCQ==) com o de duração (EgIYAQ==) só como reserva", () => {
+    expect(c.FILTRO_SHORTS).toBe("EgIQCQ%253D%253D");
+    expect(c.FILTRO_RESERVA).toBe("EgIYAQ%253D%253D");
+  });
+
+  test("ytInitialData com chaves dentro de textos; videoRenderer de vídeo longo (/watch) é descartado", () => {
     const d = c.extrairJson(BUSCA, "ytInitialData") as object;
     expect(d).toBeTruthy();
     expect(c.lerBusca(d).map((v) => v.id)).toEqual(["aaa", "bbb", "ccc", "ddd"]);
@@ -93,7 +110,7 @@ describe("leitura", () => {
 });
 
 describe("coleta em segundo plano", () => {
-  const sp = "&sp=EgIYAQ%253D%253D";
+  const sp = "&sp=EgIQCQ%253D%253D";
   const paginas = {
     [`/results?search_query=na%20minha%20cidade${sp}`]: BUSCA,
     "/shorts/aaa": short("aaa", "Canal A", "http://www.youtube.com/@canala", "922000", diasAtras(4)),
@@ -104,7 +121,7 @@ describe("coleta em segundo plano", () => {
   };
 
   test("busca com filtro de Shorts, /shorts e canal; múltiplo = views ÷ inscritos; nunca /watch", async () => {
-    const { c, ctx, pedidos } = carregar(paginas, true);
+    const { c, ctx, pedidos, opcoesFetch } = carregar(paginas, true);
     expect(c.iniciar({ buscas: ["na minha cidade"], pausaMs: 0 })).toMatch(/iniciada/);
     expect((ctx.__pesq as { estado: string }).estado).toBe("rodando");
     for (let i = 0; i < 100 && c.resumo().estado === "rodando"; i++) await new Promise((r) => setTimeout(r, 5));
@@ -120,6 +137,8 @@ describe("coleta em segundo plano", () => {
     expect(pedidos).not.toContain("/@canald");
     expect(pedidos.some((p) => p.includes("/watch"))).toBe(false);
     expect(pedidos[0]).toContain(sp);
+    expect(pedidos).not.toContain("/shorts/lll"); // vídeo longo nem entra na lista
+    expect(opcoesFetch.every((o) => o.redirect === "manual")).toBe(true);
 
     const md = c.markdown();
     expect(md).toContain("| Views | Idade | Canal (inscritos) | Múltiplo |");
@@ -134,5 +153,46 @@ describe("coleta em segundo plano", () => {
     r.c.iniciar({ buscas: ["x"], pausaMs: 0 });
     for (let i = 0; i < 100 && r.c.resumo().estado === "rodando"; i++) await new Promise((res) => setTimeout(res, 5));
     expect(r.c.resumo().logado).toBe(false);
+  });
+
+  const esperarFim = async (c: Coletor) => { for (let i = 0; i < 200 && c.resumo().estado === "rodando"; i++) await new Promise((r) => setTimeout(r, 5)); };
+
+  test("/shorts que redireciona para /watch é rejeitado como \"não é Short\"", async () => {
+    const paraWatch = (id: string): Resposta => ({ ok: true, status: 200, redirected: true, url: `https://www.youtube.com/watch?v=${id}`, text: async () => "" });
+    const opaco: Resposta = { ok: false, status: 0, type: "opaqueredirect", url: "", text: async () => "" };
+    const { c, ctx } = carregar({ ...paginas, "/shorts/aaa": paraWatch("aaa"), "/shorts/bbb": opaco });
+    c.iniciar({ buscas: ["na minha cidade"], pausaMs: 0 });
+    await esperarFim(c);
+    const videos = (ctx.__pesq as { videos: Record<string, { descartado?: string }> }).videos;
+    expect(videos.aaa.descartado).toBe("não é Short");
+    expect(videos.bbb.descartado).toBe("não é Short");
+    expect(c.tabela()).toEqual([]);
+  });
+
+  test("para sozinha com HTTP 429", async () => {
+    const r429: Resposta = { ok: false, status: 429, url: "", text: async () => "" };
+    const { c, pedidos } = carregar({ ...paginas, "/shorts/aaa": r429 });
+    c.iniciar({ buscas: ["na minha cidade"], pausaMs: 0 });
+    await esperarFim(c);
+    expect(c.resumo()).toMatchObject({ estado: "parado", motivoParada: "HTTP 429 (muitas requisições)" });
+    expect(pedidos).not.toContain("/shorts/bbb");
+  });
+
+  test("para sozinha após 5 erros HTTP seguidos", async () => {
+    const buscas = ["a", "b", "c", "d", "e", "f", "g"];
+    const { c, pedidos } = carregar({}); // tudo 404
+    c.iniciar({ buscas, pausaMs: 0 });
+    await esperarFim(c);
+    expect(c.resumo()).toMatchObject({ estado: "parado", motivoParada: "5 erros HTTP seguidos" });
+    expect(pedidos).toHaveLength(5);
+  });
+
+  test("parar() interrompe a coleta", async () => {
+    const { c } = carregar(paginas);
+    c.iniciar({ buscas: ["na minha cidade"], pausaMs: 20 });
+    expect(c.parar()).toMatch(/parando/);
+    await esperarFim(c);
+    expect(c.resumo()).toMatchObject({ estado: "parado", motivoParada: "parado pelo usuário" });
+    expect(c.parar()).toBe("nada rodando");
   });
 });

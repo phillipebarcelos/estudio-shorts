@@ -30,7 +30,8 @@ Expressões, poses e variantes valem para os 4 personagens. Personagem novo muda
 3. **Teste:** `npm test`. O `test/biblioteca.test.tsx` renderiza toda combinação de expressão × pose × variante e todo objeto e cenário do registro; precisa passar inteiro. Rode também `npx tsc`.
 4. **Catálogo:** `npx remotion still src/index.ts Catalogo saida/stills/catalogo.png` e abra a imagem (Read). Confira se o item novo aparece, legível e sem cortar. Se o Catálogo não tiver espaço para ele (ex.: 4º cenário), ajuste o layout em `src/Catalogo.tsx`.
 5. **Skill de decupagem:** acrescente o nome na lista "Vocabulário da biblioteca" de `.claude/skills/decupar-planos/SKILL.md` (o `test/skills.test.ts` confere que a lista bate com o registro).
-6. **Commit:** `git add` dos arquivos alterados e `git commit -m "feat(biblioteca): <item> <nome>"`, com a linha de coautoria do projeto no fim da mensagem.
+6. **Commit:** `git add` dos arquivos alterados e commit com a mensagem `feat(biblioteca): <item> <nome>`, terminando com a linha exata:
+   `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`
 7. Volte para a skill que pediu (normalmente `decupar-planos`).
 
 ## Pronto quando

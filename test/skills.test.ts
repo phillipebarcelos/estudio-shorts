@@ -31,14 +31,33 @@ function arquivos(dir: string): string[] {
     return statSync(c).isDirectory() ? arquivos(c) : /\.(ts|tsx|ps1|js|json)$/.test(f) ? [c] : [];
   });
 }
-const corpus = [...arquivos(join(RAIZ, "src")), ...arquivos(join(RAIZ, "ferramentas")), ...arquivos(join(RAIZ, "episodios", "EP000")),
-  join(DIR, "pesquisar-formato", "coletor.js")].map(ler).join("\n");
-const palavrasDoCodigo = new Set(corpus.match(/[A-Za-z_][\w-]*/g));
+const palavras = (arqs: string[]) => new Set(arqs.map(ler).join("\n").match(/[A-Za-z_][\w-]*/g));
+const palavrasDoEstudio = palavras([...arquivos(join(RAIZ, "src")), ...arquivos(join(RAIZ, "ferramentas")), ...arquivos(join(RAIZ, "episodios", "EP000"))]);
+// A API do coletor.js só vale para a skill que o usa (pesquisar-formato), nunca para campos de episódio.
+const palavrasDoColetor = palavras([join(DIR, "pesquisar-formato", "coletor.js")]);
 // Ferramentas do navegador embutido (fora do repositório) que a pesquisar-formato usa.
 const NAVEGADOR = ["mcp__Claude_Browser__", "navigate", "javascript_tool", "get_page_text"];
-const conhecido = (p: string) =>
-  camposDosTipos.has(p) || literaisDosTipos.has(p) || registro.has(p) || scripts.includes(p) || SKILLS.includes(p) || NAVEGADOR.includes(p) ||
-  (COMANDOS as readonly string[]).includes(p) || (SONS as readonly string[]).includes(p) || palavrasDoCodigo.has(p);
+const conhecido = (p: string, comColetor: boolean) =>
+  camposDosTipos.has(p) || literaisDosTipos.has(p) || registro.has(p) || scripts.includes(p) || SKILLS.includes(p) ||
+  (COMANDOS as readonly string[]).includes(p) || (SONS as readonly string[]).includes(p) || palavrasDoEstudio.has(p) ||
+  (comColetor && (NAVEGADOR.includes(p) || palavrasDoColetor.has(p)));
+const TRAILER = "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>";
+
+// Contextos de campo: só valem campos de src/motor/tipos.ts.
+// (a) `chave: ...`; (b) `{ ... }` ou `[{ ... }]`; (c) 1º trecho de cada item das seções "Contrato" e "Saída(s)".
+const SECOES_DE_CAMPO = /^## (Contrato|Saídas?)(\s|$)/;
+function primeirosDeItensDeCampo(texto: string): string[] {
+  const out: string[] = [];
+  let dentro = false;
+  for (const linha of texto.split(/\r?\n/)) {
+    if (linha.startsWith("## ")) dentro = SECOES_DE_CAMPO.test(linha);
+    else if (dentro) {
+      const m = /^- `(\w+)`/.exec(linha);
+      if (m) out.push(m[1]);
+    }
+  }
+  return out;
+}
 
 const trechosDeCodigo = (texto: string) => [...texto.matchAll(/`([^`\n]+)`/g)].map((m) => m[1]);
 const comandos = (texto: string) => [...texto.matchAll(/(?:^|[`\s])(npm (?:run|test)[^`\n]*)/g)].map((m) => m[1].trim());
@@ -82,8 +101,12 @@ describe("campos, nomes e caminhos citados existem", () => {
   for (const { nome, texto } of DOCS) {
     test(nome, () => {
       const desconhecidos: string[] = [];
+      const comColetor = nome.startsWith("pesquisar-formato/");
+      if (!comColetor) {
+        for (const c of primeirosDeItensDeCampo(texto)) if (!camposDosTipos.has(c)) desconhecidos.push(`campo ${c} (item de seção de campos)`);
+      }
       for (const t of trechosDeCodigo(texto)) {
-        if (/^(npm|npx|node|git|powershell) /.test(t) || t.startsWith("#")) continue;
+        if (/^(npm|npx|node|git|powershell) /.test(t) || /^(feat|fix|test|chore|docs)\(/.test(t) || t.startsWith("#") || t === TRAILER) continue;
         // caminho: precisa existir (placeholders EPxxx/<...>/AAAA são trocados pelo exemplo ou ignorados)
         if (/^(src|ferramentas|test|episodios|public|docs|saida|pesquisas|\.claude)\//.test(t)) {
           const real = t.replace(/EPxxx/g, "EP000");
@@ -94,17 +117,41 @@ describe("campos, nomes e caminhos citados existem", () => {
         }
         if (/^[\w-]+\.(json|md|js|ts|tsx|mp4|wav|png)$/.test(t)) continue; // nome de arquivo solto
         // `chave: "valor"` -> chave é campo; se for status, o valor é um status válido
-        const kv = /^(\w+): "([^"]+)"$/.exec(t);
-        if (kv) {
-          if (!camposDosTipos.has(kv[1])) desconhecidos.push(`campo ${kv[1]}`);
-          if (kv[1] === "status" && !statusValidos.includes(kv[2])) desconhecidos.push(`status ${kv[2]}`);
-          continue;
+        if (!comColetor) {
+          const kv = /^(\w+):(?:\s|$)/.exec(t);
+          if (kv) {
+            if (!camposDosTipos.has(kv[1])) desconhecidos.push(`campo ${kv[1]} (em \`${t}\`)`);
+            const valor = /^status: "([^"]+)"$/.exec(t);
+            if (valor && !statusValidos.includes(valor[1])) desconhecidos.push(`status ${valor[1]}`);
+            if (/^\w+: "[^"]*"$/.test(t)) continue;
+          }
+          if (/^\[?\{/.test(t)) {
+            const limpo = t.replace(/<[^>]*>/g, "").replace(/\.\.\./g, "");
+            for (const p of limpo.match(/[A-Za-z_]\w*/g) ?? []) if (!camposDosTipos.has(p)) desconhecidos.push(`campo ${p} (em \`${t}\`)`);
+            continue;
+          }
         }
-        for (const p of t.match(/[A-Za-z_][\w-]*/g) ?? []) if (!conhecido(p)) desconhecidos.push(`${p} (em \`${t}\`)`);
+        for (const p of t.match(/[A-Za-z_][\w-]*/g) ?? []) if (!conhecido(p, comColetor)) desconhecidos.push(`${p} (em \`${t}\`)`);
       }
       expect(desconhecidos, desconhecidos.join("; ")).toEqual([]);
     });
   }
+});
+
+describe("composições citadas em npx remotion existem", () => {
+  const root = ler(join(RAIZ, "src", "Root.tsx"));
+  for (const { nome, texto } of DOCS) {
+    test(nome, () => {
+      for (const m of texto.matchAll(/npx remotion (?:still|render) src\/index\.ts (\S+)/g)) {
+        if (m[1] === "EPxxx") continue; // número do episódio: a composição nasce no indexar
+        expect(root, `${nome}: composição ${m[1]}`).toContain(`id="${m[1]}"`);
+      }
+    });
+  }
+
+  test("ampliar-biblioteca traz a linha de coautoria exata", () => {
+    expect(ler(join(DIR, "ampliar-biblioteca", "SKILL.md"))).toContain(TRAILER);
+  });
 });
 
 describe("decupar-planos: vocabulário = registro", () => {

@@ -19,10 +19,10 @@ Leia inteiro antes de escrever um `roteiro.json`. Exemplo canônico: `episodios/
 - `emocao`: uma palavra que guia a expressão nos planos (curiosa, indignada, eufórica, cansado…).
 - Frases curtas (até ~12 palavras). Números **por extenso** nas falas ("Dia um", "três da manhã"): a voz lê melhor e o tempo das palavras fica certo.
 
-## Pedido de inscrição
+## Pedido de inscrição (se houver)
 
-- **No máximo 1**, falado por um **personagem** (nunca pelo narrador), como piada dentro da história e no **último quarto** do vídeo (o boletim mede `inicio / total ≥ 0,75`). Na prática: penúltima ou antepenúltima fala.
-- As palavras "inscreve", "inscreva", "inscrever" e "inscrito(s)" só podem aparecer nessa fala: o boletim conta qualquer uma delas como pedido.
+- É opcional. Se houver: **no máximo 1**, falado por um **personagem** (nunca pelo narrador), como piada dentro da história e no **último quarto** do vídeo (o boletim mede `inicio / total ≥ 0,75`). Na prática: penúltima ou antepenúltima fala.
+- As palavras "inscreve", "inscreva", "inscrever" e "inscrito(s)" só podem aparecer na fala do pedido (e em nenhuma, se não houver pedido): o boletim conta qualquer uma delas como pedido.
 
 ## Sem terceiros
 
