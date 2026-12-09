@@ -61,10 +61,10 @@ function somar(destino: Float32Array, fonte: Float32Array, inicio: number, ganho
   for (let i = Math.max(0, -inicio); i < fonte.length && inicio + i < destino.length; i++) destino[inicio + i] += fonte[i] * ganho;
 }
 
-// Ducking pela voz (sidechain): envoltória da faixa de voz somada (RMS em 20 ms, ataque 10 ms, soltura 150 ms);
-// com voz ativa (envoltória > -40 dBFS, antes da normalização) a música vai ao nível de ducking. Rampas de 80 ms:
-// a descida termina quando a voz começa (olha adiante) e a subida começa quando a envoltória cai. Pausas dentro
-// da fala devolvem a música a 1,0.
+// Ducking pela voz (sidechain): envoltória da faixa de voz somada (RMS em JANELA_ENV = 20 ms, ataque
+// ATAQUE_ENV = 10 ms, soltura SOLTURA_ENV = 50 ms); com voz ativa (envoltória > LIMIAR_VOZ_DB = -30 dBFS, antes
+// da normalização) a música vai a MUSICA_SOB_FALA. Rampas de RAMPA = 80 ms: a descida termina quando a voz começa
+// (olha adiante) e a subida começa quando a envoltória cai. Pausas dentro da fala devolvem a música a MUSICA_LIVRE.
 export function ganhoDaMusicaPelaVoz(voz: Float32Array, sr: number, abaixar = MUSICA_SOB_FALA): Float32Array {
   const n = voz.length;
   const J = Math.max(1, Math.round(JANELA_ENV * sr));
