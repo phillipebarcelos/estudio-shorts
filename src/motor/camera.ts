@@ -39,7 +39,9 @@ export function camera(
     const e = elenco[quem];
     if (e) {
       x = e.x;
-      y = tipo === "rosto" ? e.y - BIBLIOTECA.personagens[quem].alturaCabeca * e.escala * 1.46 : e.y - 180 * e.escala;
+      // pés em e.y; rosto = centro da cabeça, corpo = meio do corpo (medidas do desenho, ver registro.ts)
+      const { alturaCorpo, alturaCabeca } = BIBLIOTECA.personagens[quem];
+      y = tipo === "rosto" ? e.y - (alturaCorpo - alturaCabeca / 2) * e.escala : e.y - (alturaCorpo / 2) * e.escala;
     }
   }
 

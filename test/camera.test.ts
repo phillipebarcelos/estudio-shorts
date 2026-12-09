@@ -14,15 +14,20 @@ function monta(extra: Partial<Plano>, elenco: Plano["elenco"]) {
 const mae = { mae: { expr: "feliz", pose: "solto", posicao: 300 } };
 
 describe("camera", () => {
-  it("rosto:mae mira a cabeça", () => {
+  it("rosto:mae mira o centro da cabeça: y - (alturaCorpo - alturaCabeca/2)", () => {
     const { p, el } = monta({}, mae);
     const q = camera(p, el, 0);
-    expect(Math.abs(q.y - (CHAO_Y - 350))).toBeLessThanOrEqual(1);
+    expect(q.y).toBe(CHAO_Y - (606 - 120));
     expect(q.x).toBe(300);
   });
-  it("corpo mira y - 180*escala", () => {
+  it("rosto aplica a escala do personagem", () => {
+    const { p, el } = monta({}, { mae: { ...mae.mae, variante: "gigante" } });
+    expect(el.mae!.escala).toBe(1.8);
+    expect(camera(p, el, 0).y).toBeCloseTo(CHAO_Y - 486 * 1.8, 6);
+  });
+  it("corpo mira o meio do corpo: y - alturaCorpo/2*escala", () => {
     const { p, el } = monta({ cam: { alvo: "corpo:mae", z: 1.5 } }, mae);
-    expect(camera(p, el, 0).y).toBe(CHAO_Y - 180);
+    expect(camera(p, el, 0).y).toBe(CHAO_Y - 303);
   });
   it("empurrão +5% ao longo do plano; semEmpurrao constante", () => {
     const a = monta({}, mae);
