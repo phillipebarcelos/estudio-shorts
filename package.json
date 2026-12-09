@@ -8,7 +8,9 @@
     "studio": "remotion studio src/index.ts",
     "episodio": "tsx ferramentas/episodio.ts",
     "verificar": "tsx ferramentas/verificar.ts",
-    "indexar": "tsx ferramentas/indexar.ts"
+    "indexar": "tsx ferramentas/indexar.ts",
+    "mix": "tsx ferramentas/audio/mixar.ts",
+    "sons": "tsx ferramentas/audio/sons.ts"
   },
   "dependencies": {
     "@remotion/cli": "4.0.290",
