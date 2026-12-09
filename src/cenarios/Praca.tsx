@@ -40,7 +40,7 @@ const Calcamento: React.FC = () => {
 
 // Praça de Vila Quadrada: gramado, árvores, banco, chafariz e postes.
 export const Praca: React.FC<{ quadro: number; noite?: boolean }> = ({ quadro, noite }) => {
-  const gota = (quadro % 30) / 30;
+  const gota = (((quadro % 30) + 30) % 30) / 30; // módulo sempre positivo
   return (
     <g>
       <Ceu quadro={quadro} noite={noite} id={`praca${noite ? "n" : "d"}`} />

@@ -24,7 +24,7 @@ export const Ceu: React.FC<{ quadro: number; noite?: boolean; id: string }> = ({
       </>
     ) : (
       [[100, 420], [700, 260], [380, 700], [950, 560]].map(([cx, cy], i) => {
-        const x = ((cx + quadro * (0.4 + i * 0.1)) % 1500) - 250;
+        const x = ((((cx + quadro * (0.4 + i * 0.1)) % 1500) + 1500) % 1500) - 250; // módulo sempre positivo (quadro < 0 no Studio)
         return (
           <g key={i} opacity={0.95}>
             <Bloco x={x} y={cy} w={180} h={60} cor="#ffffff" r={10} />
