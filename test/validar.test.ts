@@ -86,4 +86,53 @@ describe("validarEpisodio", () => {
     expect(erros.some((e) => e.includes("xx"))).toBe(true);
     expect(erros.some((e) => e.includes("yy"))).toBe(true);
   });
+  it("ação de quem não está no elenco do plano", () => {
+    const ep = episodioMinimo();
+    ep.planos.planos[1].acoes = [{ quem: "pai", tipo: "pular", em: { fala: "f2" } }];
+    const erros = validarEpisodio(ep);
+    expect(erros).toHaveLength(1);
+    expect(erros[0]).toContain("plano 1");
+    expect(erros[0]).toContain("pai");
+    expect(erros[0]).toContain("elenco");
+  });
+
+  it("ação ancorada fora do próprio plano", () => {
+    const ep = episodioMinimo();
+    // plano 1 vai de f2 (2 s) até f3 palavra 1 (4,4 s); f3 palavra 2 (4,8 s) já é do plano 2
+    ep.planos.planos[1].acoes = [{ quem: "mae", tipo: "pular", em: { fala: "f3", palavra: 2 } }];
+    const erros = validarEpisodio(ep);
+    expect(erros).toHaveLength(1);
+    expect(erros[0]).toContain("plano 1");
+    expect(erros[0]).toContain("fora do plano");
+    ep.planos.planos[1].acoes = [{ quem: "mae", tipo: "pular", em: { fala: "f1" } }];
+    expect(validarEpisodio(ep)[0]).toContain("fora do plano");
+    ep.planos.planos[1].acoes = [{ quem: "mae", tipo: "pular", em: { fala: "f3", palavra: 0 } }];
+    expect(validarEpisodio(ep)).toEqual([]);
+  });
+
+  it("planos com âncoras fora de ordem", () => {
+    const ep = episodioMinimo();
+    ep.planos.planos[2].em = { fala: "f1" };
+    const erros = validarEpisodio(ep);
+    expect(erros).toHaveLength(1);
+    expect(erros[0]).toContain("fora de ordem");
+  });
+
+  it("nomes herdados de Object não contam como personagem", () => {
+    const ep = episodioMinimo();
+    (ep.planos.planos[1].elenco as any).constructor = { expr: "feliz", pose: "solto", posicao: 0 };
+    ep.planos.planos[1].acoes = [{ quem: "toString" as any, tipo: "pular" }];
+    const erros = validarEpisodio(ep);
+    expect(erros.some((e) => e.includes('"constructor" desconhecido'))).toBe(true);
+    expect(erros.some((e) => e.includes('"toString" desconhecido'))).toBe(true);
+  });
+
+  it("forma de cam.alvo desconhecida", () => {
+    const ep = episodioMinimo();
+    (ep.planos.planos[1].cam as any).alvo = "rosto-mae";
+    const erros = validarEpisodio(ep);
+    expect(erros).toHaveLength(1);
+    expect(erros[0]).toContain("rosto-mae");
+    expect(erros[0]).toContain("plano 1");
+  });
 });
