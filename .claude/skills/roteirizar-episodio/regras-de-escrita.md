@@ -30,15 +30,17 @@ Leia inteiro antes de escrever um `roteiro.json`. Exemplo canônico: `episodios/
 
 ## Orçamento de palavras (duração 45–55 s)
 
-Como o número foi obtido: o roteiro do EP000 tem **147 palavras** somando as 18 falas (contadas separando por espaço). Com a voz de rascunho real (`npm run episodio -- voz EP000`) a `linha.json` deu **total = 59,57 s** (inclui as pausas de 0,12 s entre falas, 0,15 s no início e 0,6 s no fim). Taxa: 147 ÷ 59,57 = **2,47 palavras/s**.
+Como o número foi obtido: o roteiro do EP000 tem **122 palavras** somando as 18 falas (contadas separando por espaço). Com a voz de rascunho real (`npm run episodio -- voz EP000`) a `linha.json` deu **total = 50,07 s** (inclui as pausas de 0,12 s entre falas, 0,15 s no início e 0,6 s no fim). Taxa: 122 ÷ 50,07 = **2,44 palavras/s** (a 1ª versão, com 147 palavras, deu 59,57 s = 2,47/s: estourou os 55 s).
 
-| Duração | Palavras (× 2,47) |
+| Duração | Palavras (× 2,44) |
 |---|---|
-| 45 s (mínimo) | 111 |
-| **50 s (alvo)** | **123** |
-| 55 s (máximo) | 136 |
+| 45 s (mínimo) | 110 |
+| **50 s (alvo)** | **122** |
+| 55 s (máximo) | 134 |
 
-**Regra: escreva 115–128 palavras, mirando 123. Nunca passe de 130** (≈ 52,7 s, margem para as falas mais lentas da vó e do pai).
+**Regra: escreva 115–128 palavras, mirando 122. Nunca passe de 130** (≈ 53,3 s, margem para as falas mais lentas do pai).
+
+**Pausas dentro da fala:** os planos só se ancoram no começo das palavras, então uma pausa longa entre duas palavras da mesma fala não tem como ser quebrada e reprova o boletim (trecho parado > 1,2 s). Evite vírgula no meio de fala de personagem com voz mais lenta (pai, vó) e vocativo no fim ("…, meu bem"); prefira frases curtas, sem pausa interna.
 
 Contar as palavras (Git Bash, na raiz do estúdio):
 

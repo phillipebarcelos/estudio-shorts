@@ -51,7 +51,7 @@ describe("gerarSons", () => {
   });
 });
 
-describe("mixar (EP000, linha sintética)", () => {
+describe("mixar (EP000, voz sintética)", () => {
   it("-14 LUFS ±1 e pico ≤ -1 dBFS", () => {
     const l = lufsIntegrado(mix, 48000);
     expect(l).toBeGreaterThanOrEqual(-15);

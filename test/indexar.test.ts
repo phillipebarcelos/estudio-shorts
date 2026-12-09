@@ -85,9 +85,13 @@ describe("EP000 (episódio-exemplo)", () => {
     expect(s).toBeLessThanOrEqual(55);
   });
 
-  test("a linha.json de public/ é a sintética de test/fixtures/", () => {
-    const fixture = JSON.parse(readFileSync(join(raiz, "test", "fixtures", "EP000-linha.json"), "utf8"));
-    expect(ep.linha).toEqual(fixture);
+  test("a linha.json de public/ é a da voz de rascunho: mesmas falas do roteiro, wav em voz/, tempos crescentes", () => {
+    expect(ep.linha.falas.map((f) => [f.id, f.quem, f.texto])).toEqual(ep.roteiro.falas.map((f) => [f.id, f.quem, f.texto]));
+    for (const f of ep.linha.falas) {
+      expect(f.arquivo).toBe(`voz/${f.id}.wav`);
+      expect(f.palavras.length).toBe(f.texto.trim().split(/\s+/).length);
+    }
+    ep.linha.falas.forEach((f, i) => i > 0 && expect(f.inicio).toBeGreaterThan(ep.linha.falas[i - 1].inicio + ep.linha.falas[i - 1].duracao));
   });
 
   test("usa todos os tipos de ação e volta ao plano de abertura", () => {

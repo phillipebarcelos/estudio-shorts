@@ -2,7 +2,7 @@
   "premissa": "Na minha cidade, quem joga videogame vira personagem do jogo.",
   "etapas": [
     "Dia 1: a mãe pega o controle do Caio e fica toda colorida",
-    "Dia 2: a mãe pula em tudo o que vê pela casa",
+    "Dia 2: a mãe pula em tudo o que vê",
     "Dia 3: o pai quer mostrar que era fera e vira gigante na rua",
     "Dia 4: a vó entra no modo difícil e congela o pai com um olhar",
     "Dia 5: três da manhã e a mãe não larga o controle"
@@ -12,21 +12,21 @@
   "falas": [
     { "id": "n1", "quem": "narrador", "texto": "Na minha cidade, quem joga videogame vira personagem do jogo.", "emocao": "misterioso" },
     { "id": "f1", "quem": "filho", "texto": "Mãe, só mais uma partida!", "emocao": "pidão" },
-    { "id": "m1", "quem": "mae", "texto": "Me dá esse controle, deixa eu ver esse negócio.", "emocao": "curiosa" },
-    { "id": "n2", "quem": "narrador", "texto": "Dia um: ela aperta um botão e fica toda colorida.", "emocao": "animado" },
-    { "id": "m2", "quem": "mae", "texto": "Ninguém me avisou que esse jogo pintava a gente!", "emocao": "indignada" },
-    { "id": "n3", "quem": "narrador", "texto": "Dia dois: ela pula em tudo que vê.", "emocao": "animado" },
-    { "id": "m3", "quem": "mae", "texto": "Já pulei no sofá, na mesa e no portão!", "emocao": "eufórica" },
-    { "id": "n4", "quem": "narrador", "texto": "Dia três: o pai resolve jogar também.", "emocao": "irônico" },
-    { "id": "p1", "quem": "pai", "texto": "Deixa comigo, eu era fera na minha época.", "emocao": "convencido" },
-    { "id": "n5", "quem": "narrador", "texto": "Ele vira gigante e não cabe mais na rua.", "emocao": "animado" },
+    { "id": "m1", "quem": "mae", "texto": "Me dá esse controle, deixa eu ver.", "emocao": "curiosa" },
+    { "id": "n2", "quem": "narrador", "texto": "Dia um: ela fica toda colorida.", "emocao": "animado" },
+    { "id": "m2", "quem": "mae", "texto": "Ninguém avisou que esse jogo pintava a gente!", "emocao": "indignada" },
+    { "id": "n3", "quem": "narrador", "texto": "Dia dois: ela pula em tudo.", "emocao": "animado" },
+    { "id": "m3", "quem": "mae", "texto": "Já pulei até no portão!", "emocao": "eufórica" },
+    { "id": "n4", "quem": "narrador", "texto": "Dia três: o pai quer jogar.", "emocao": "irônico" },
+    { "id": "p1", "quem": "pai", "texto": "Deixa comigo que eu era fera.", "emocao": "convencido" },
+    { "id": "n5", "quem": "narrador", "texto": "E vira um gigante.", "emocao": "animado" },
     { "id": "n6", "quem": "narrador", "texto": "Dia quatro: a vó descobre o modo difícil.", "emocao": "misterioso" },
-    { "id": "v1", "quem": "vo", "texto": "Modo difícil é criar três filhos, meu bem.", "emocao": "tranquila" },
-    { "id": "n7", "quem": "narrador", "texto": "E congela o pai só com o olhar.", "emocao": "impressionado" },
+    { "id": "v1", "quem": "vo", "texto": "Modo difícil é criar três filhos.", "emocao": "tranquila" },
+    { "id": "n7", "quem": "narrador", "texto": "E congela o pai com o olhar.", "emocao": "impressionado" },
     { "id": "n8", "quem": "narrador", "texto": "Dia cinco: três da manhã, ninguém larga o controle.", "emocao": "cansado" },
     { "id": "f2", "quem": "filho", "texto": "Mãe, vai dormir, amanhã você trabalha!", "emocao": "bravo" },
     { "id": "m4", "quem": "mae", "texto": "Só mais uma partida, filho.", "emocao": "vidrada" },
-    { "id": "f3", "quem": "filho", "texto": "Se inscreve, antes que a vó vire o chefão final!", "emocao": "assustado" },
+    { "id": "f3", "quem": "filho", "texto": "Se inscreve antes que a vó vire o chefão!", "emocao": "assustado" },
     { "id": "f4", "quem": "filho", "texto": "Comenta CONTROLE se na sua casa também é assim!", "emocao": "animado" }
   ]
 }

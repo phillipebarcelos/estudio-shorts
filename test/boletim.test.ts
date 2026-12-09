@@ -12,7 +12,7 @@ const item = (itens: Item[], nome: string) => {
 const SOM_OK = { quedaDb: 2.5, lufs: -14.3, picoDbfs: -1.2 };
 
 // Reescreve uma fala sem mexer nos tempos (as âncoras dos planos dependem deles).
-// No EP000: n4 fala a ~40% do vídeo, f2 a ~80%, m4 a ~84%, f3 a ~87%.
+// No EP000: n4 fala a ~37% do vídeo, f2 a ~77%, m4 a ~83%, f3 a ~88%.
 function pedido(ep: Episodio, id: string, quem: "narrador" | "filho", texto = "Se inscreve, por favor!") {
   const f = ep.linha.falas.find((x) => x.id === id)!;
   f.quem = quem;
@@ -82,7 +82,7 @@ describe("boletim", () => {
     expect(com(["DIA 1", "DIA 2", "DIA 3", "DIA 4", "DIA 4"])).toBe("falhou");
   });
 
-  it("Inscrição: narrador falha; Caio a 40% falha; Caio a 80% ok; dois pedidos falha", () => {
+  it("Inscrição: narrador falha; Caio a 37% falha; Caio a 77% ok; dois pedidos falha", () => {
     let ep = ep0();
     expect(item(gerarBoletim(ep), "Inscrição").situacao).toBe("ok");
     expect(item(gerarBoletim(ep), "Inscrição").valor).toContain("Caio");

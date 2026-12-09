@@ -7,7 +7,7 @@
       "cenario": "casa",
       "cam": {
         "alvo": "rosto:filho",
-        "z": 4
+        "z": 4.4
       },
       "elenco": {
         "filho": {
@@ -21,7 +21,7 @@
     {
       "em": {
         "fala": "n1",
-        "palavra": 3
+        "palavra": 2
       },
       "cenario": "casa",
       "cam": {
@@ -31,6 +31,34 @@
       "elenco": {
         "filho": {
           "expr": "vidrada",
+          "pose": "celular",
+          "posicao": 700
+        }
+      },
+      "acoes": [
+        {
+          "quem": "filho",
+          "tipo": "tremer",
+          "em": {
+            "fala": "n1",
+            "palavra": 3
+          }
+        }
+      ]
+    },
+    {
+      "em": {
+        "fala": "n1",
+        "palavra": 4
+      },
+      "cenario": "casa",
+      "cam": {
+        "alvo": "rosto:filho",
+        "z": 3.4
+      },
+      "elenco": {
+        "filho": {
+          "expr": "feliz",
           "pose": "celular",
           "posicao": 700
         }
@@ -44,11 +72,11 @@
       "cenario": "casa",
       "cam": {
         "alvo": "rosto:filho",
-        "z": 3.4
+        "z": 4.2
       },
       "elenco": {
         "filho": {
-          "expr": "feliz",
+          "expr": "curiosa",
           "pose": "celular",
           "posicao": 700
         }
@@ -111,7 +139,7 @@
     {
       "em": {
         "fala": "f1",
-        "palavra": 3
+        "palavra": 1
       },
       "cenario": "casa",
       "cam": {
@@ -129,7 +157,17 @@
           "pose": "celular",
           "posicao": 700
         }
-      }
+      },
+      "acoes": [
+        {
+          "quem": "filho",
+          "tipo": "tremer",
+          "em": {
+            "fala": "f1",
+            "palavra": 4
+          }
+        }
+      ]
     },
     {
       "em": {
@@ -229,7 +267,7 @@
           "tipo": "tremer",
           "em": {
             "fala": "n2",
-            "palavra": 3
+            "palavra": 1
           }
         }
       ]
@@ -237,7 +275,7 @@
     {
       "em": {
         "fala": "n2",
-        "palavra": 5
+        "palavra": 2
       },
       "cenario": "casa",
       "cam": {
@@ -260,7 +298,7 @@
     {
       "em": {
         "fala": "n2",
-        "palavra": 7
+        "palavra": 4
       },
       "cenario": "casa",
       "cam": {
@@ -285,6 +323,14 @@
           "quem": "mae",
           "tipo": "transformar",
           "variante": "pintado"
+        },
+        {
+          "quem": "filho",
+          "tipo": "tremer",
+          "em": {
+            "fala": "n2",
+            "palavra": 5
+          }
         }
       ]
     },
@@ -309,12 +355,22 @@
           "pose": "solto",
           "posicao": 760
         }
-      }
+      },
+      "acoes": [
+        {
+          "quem": "filho",
+          "tipo": "tremer",
+          "em": {
+            "fala": "m2",
+            "palavra": 1
+          }
+        }
+      ]
     },
     {
       "em": {
         "fala": "m2",
-        "palavra": 3
+        "palavra": 2
       },
       "cenario": "casa",
       "cam": {
@@ -338,7 +394,7 @@
     {
       "em": {
         "fala": "m2",
-        "palavra": 6
+        "palavra": 5
       },
       "cenario": "casa",
       "cam": {
@@ -361,7 +417,11 @@
       "acoes": [
         {
           "quem": "mae",
-          "tipo": "girar"
+          "tipo": "girar",
+          "em": {
+            "fala": "m2",
+            "palavra": 6
+          }
         }
       ]
     },
@@ -389,12 +449,22 @@
           "posicao": 820
         }
       },
-      "carimbo": "DIA 2"
+      "carimbo": "DIA 2",
+      "acoes": [
+        {
+          "quem": "filho",
+          "tipo": "tremer",
+          "em": {
+            "fala": "n3",
+            "palavra": 1
+          }
+        }
+      ]
     },
     {
       "em": {
         "fala": "n3",
-        "palavra": 3
+        "palavra": 2
       },
       "cenario": "casa",
       "cam": {
@@ -428,7 +498,7 @@
     {
       "em": {
         "fala": "n3",
-        "palavra": 6
+        "palavra": 5
       },
       "cenario": "casa",
       "cam": {
@@ -475,18 +545,18 @@
         {
           "quem": "mae",
           "tipo": "pular",
-          "ate": 400,
           "em": {
             "fala": "m3",
-            "palavra": 2
-          }
+            "palavra": 1
+          },
+          "ate": 400
         }
       ]
     },
     {
       "em": {
         "fala": "m3",
-        "palavra": 5
+        "palavra": 2
       },
       "cenario": "casa",
       "cam": {
@@ -510,7 +580,7 @@
     {
       "em": {
         "fala": "m3",
-        "palavra": 7
+        "palavra": 4
       },
       "cenario": "casa",
       "cam": {
@@ -536,11 +606,7 @@
       "acoes": [
         {
           "quem": "mae",
-          "tipo": "cair",
-          "em": {
-            "fala": "m3",
-            "palavra": 8
-          }
+          "tipo": "cair"
         }
       ]
     },
@@ -573,11 +639,11 @@
         {
           "quem": "pai",
           "tipo": "entrar",
-          "lado": "esquerda",
           "em": {
             "fala": "n4",
             "palavra": 3
-          }
+          },
+          "lado": "esquerda"
         }
       ]
     },
@@ -626,12 +692,22 @@
           "posicao": 760,
           "variante": "pintado"
         }
-      }
+      },
+      "acoes": [
+        {
+          "quem": "mae",
+          "tipo": "tremer",
+          "em": {
+            "fala": "p1",
+            "palavra": 1
+          }
+        }
+      ]
     },
     {
       "em": {
         "fala": "p1",
-        "palavra": 3
+        "palavra": 2
       },
       "cenario": "rua",
       "cam": {
@@ -655,7 +731,7 @@
     {
       "em": {
         "fala": "p1",
-        "palavra": 5
+        "palavra": 4
       },
       "cenario": "rua",
       "cam": {
@@ -682,7 +758,7 @@
           "ate": 450,
           "em": {
             "fala": "p1",
-            "palavra": 6
+            "palavra": 5
           }
         }
       ]
@@ -716,18 +792,18 @@
         {
           "quem": "pai",
           "tipo": "transformar",
-          "variante": "gigante",
           "em": {
             "fala": "n5",
             "palavra": 1
-          }
+          },
+          "variante": "gigante"
         }
       ]
     },
     {
       "em": {
         "fala": "n5",
-        "palavra": 4
+        "palavra": 3
       },
       "cenario": "rua",
       "cam": {
@@ -751,41 +827,8 @@
       "acoes": [
         {
           "quem": "pai",
-          "tipo": "tremer",
-          "em": {
-            "fala": "n5",
-            "palavra": 5
-          }
-        }
-      ]
-    },
-    {
-      "em": {
-        "fala": "n5",
-        "palavra": 7
-      },
-      "cenario": "rua",
-      "cam": {
-        "alvo": "fixo",
-        "z": 0.95,
-        "x": 600,
-        "y": 1000
-      },
-      "elenco": {
-        "pai": {
-          "expr": "confusa",
-          "pose": "cima",
-          "posicao": 450,
-          "variante": "gigante"
+          "tipo": "tremer"
         },
-        "mae": {
-          "expr": "assustada",
-          "pose": "solto",
-          "posicao": 820,
-          "variante": "pintado"
-        }
-      },
-      "acoes": [
         {
           "quem": "mae",
           "tipo": "sair",
@@ -819,13 +862,21 @@
       "carimbo": "DIA 4",
       "acoes": [
         {
+          "quem": "pai",
+          "tipo": "tremer",
+          "em": {
+            "fala": "n6",
+            "palavra": 1
+          }
+        },
+        {
           "quem": "vo",
           "tipo": "entrar",
-          "lado": "direita",
           "em": {
             "fala": "n6",
             "palavra": 2
-          }
+          },
+          "lado": "direita"
         }
       ]
     },
@@ -910,7 +961,7 @@
     {
       "em": {
         "fala": "v1",
-        "palavra": 3
+        "palavra": 2
       },
       "cenario": "praca",
       "cam": {
@@ -933,7 +984,7 @@
     {
       "em": {
         "fala": "v1",
-        "palavra": 6
+        "palavra": 4
       },
       "cenario": "praca",
       "cam": {
@@ -951,7 +1002,17 @@
           "pose": "maos-na-cintura",
           "posicao": 760
         }
-      }
+      },
+      "acoes": [
+        {
+          "quem": "pai",
+          "tipo": "tremer",
+          "em": {
+            "fala": "v1",
+            "palavra": 5
+          }
+        }
+      ]
     },
     {
       "em": {
@@ -978,7 +1039,7 @@
     {
       "em": {
         "fala": "n7",
-        "palavra": 2
+        "palavra": 1
       },
       "cenario": "praca",
       "cam": {
@@ -1009,7 +1070,7 @@
     {
       "em": {
         "fala": "n7",
-        "palavra": 4
+        "palavra": 3
       },
       "cenario": "praca",
       "cam": {
@@ -1077,7 +1138,17 @@
           "posicao": 760
         }
       },
-      "carimbo": "DIA 5 · 3h DA MANHÃ"
+      "carimbo": "DIA 5 · 3h DA MANHÃ",
+      "acoes": [
+        {
+          "quem": "filho",
+          "tipo": "tremer",
+          "em": {
+            "fala": "n8",
+            "palavra": 1
+          }
+        }
+      ]
     },
     {
       "em": {
@@ -1105,7 +1176,7 @@
     {
       "em": {
         "fala": "n8",
-        "palavra": 7
+        "palavra": 6
       },
       "cenario": "casa",
       "cam": {
@@ -1150,7 +1221,7 @@
     {
       "em": {
         "fala": "f2",
-        "palavra": 3
+        "palavra": 2
       },
       "cenario": "casa",
       "cam": {
@@ -1168,7 +1239,25 @@
           "pose": "apontando",
           "posicao": 760
         }
-      }
+      },
+      "acoes": [
+        {
+          "quem": "filho",
+          "tipo": "tremer",
+          "em": {
+            "fala": "f2",
+            "palavra": 3
+          }
+        },
+        {
+          "quem": "mae",
+          "tipo": "tremer",
+          "em": {
+            "fala": "f2",
+            "palavra": 5
+          }
+        }
+      ]
     },
     {
       "em": {
@@ -1213,7 +1302,17 @@
           "pose": "solto",
           "posicao": 760
         }
-      }
+      },
+      "acoes": [
+        {
+          "quem": "filho",
+          "tipo": "tremer",
+          "em": {
+            "fala": "m4",
+            "palavra": 4
+          }
+        }
+      ]
     },
     {
       "em": {
@@ -1318,7 +1417,17 @@
           "pose": "apontando",
           "posicao": 700
         }
-      }
+      },
+      "acoes": [
+        {
+          "quem": "filho",
+          "tipo": "pular",
+          "em": {
+            "fala": "f4",
+            "palavra": 1
+          }
+        }
+      ]
     },
     {
       "em": {
@@ -1356,7 +1465,7 @@
       "cenario": "casa",
       "cam": {
         "alvo": "rosto:filho",
-        "z": 4
+        "z": 4.4
       },
       "elenco": {
         "filho": {
@@ -1382,7 +1491,7 @@
       },
       "some": {
         "fala": "n2",
-        "palavra": 7
+        "palavra": 3
       }
     },
     {

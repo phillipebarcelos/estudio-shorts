@@ -18,7 +18,7 @@ export const LUFS_ALVO = -14;
 export const TETO_DBFS = -1;
 // --- Ajuste do ducking e da trilha ------------------------------------------------------------------
 // Afinado para a voz de RASCUNHO (SAPI); reafinar com a voz real (ElevenLabs/voz própria).
-// EP000 com SAPI (59,6 s): queda 2,51 dB, -14,23 LUFS, pico -1,00 dBFS; voz 4,6 dB acima da música onde há voz.
+// EP000 com SAPI (50,1 s): queda 2,76 dB, -14,25 LUFS, pico -1,00 dBFS (a 1ª versão, de 59,6 s: 2,51 dB, -14,23 LUFS).
 const NIVEL_TRILHA_DB = -16; // RMS da trilha (dBFS) antes da soma, ganho 1,0
 const MUSICA_LIVRE = 1.0; // ganho da música sem voz (intervalos e pausas)
 const MUSICA_SOB_FALA = 0.3; // ganho da música com voz ativa
