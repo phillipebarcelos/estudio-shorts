@@ -33,6 +33,18 @@ public static class VozRascunho {
 }
 "@
 
+# A voz pt-BR do Windows precisa estar instalada.
+$NomeVoz = 'Microsoft Maria Desktop'
+$sintetizador = New-Object System.Speech.Synthesis.SpeechSynthesizer
+$instaladas = @($sintetizador.GetInstalledVoices() | ForEach-Object { $_.VoiceInfo.Name })
+$sintetizador.Dispose()
+if ($instaladas -notcontains $NomeVoz) {
+    $lista = if ($instaladas.Count) { $instaladas -join ', ' } else { 'nenhuma' }
+    Write-Host "A voz '$NomeVoz' nao esta instalada neste Windows (vozes instaladas: $lista)." -ForegroundColor Red
+    Write-Host 'Instale a voz pt-BR: Configuracoes > Hora e idioma > Idioma e regiao > Portugues (Brasil) > Opcoes de idioma > Fala (baixar).'
+    exit 1
+}
+
 # Cada personagem = mesma voz com tom e velocidade diferentes.
 $perfis = @{
     narrador = @{ pitch = 'medium'; rate = 'fast' }
@@ -58,13 +70,14 @@ foreach ($f in $dados.falas) {
     $texto = [System.Security.SecurityElement]::Escape($f.texto)
     $ssml = "<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='pt-BR'><prosody pitch='$($p.pitch)' rate='$($p.rate)'>$texto</prosody></speak>"
     $arquivo = Join-Path $vozDir "$($f.id).wav"
-    $palavras = [VozRascunho]::Falar($ssml, $arquivo, 'Microsoft Maria Desktop')
+    $palavras = [VozRascunho]::Falar($ssml, $arquivo, $NomeVoz)
     $duracao = ((Get-Item $arquivo).Length - 44) / 44100.0   # 22050 Hz * 2 bytes, mono
     # O SAPI as vezes entrega tempos de palavra alem do fim do audio (deriva apos pausas de pontuacao).
-    # Se a ultima palavra cair fora da fala, comprime os tempos para ela comecar 0,15 s antes do fim.
+    # Se a ultima palavra cair fora da fala, comprime os tempos para ela comecar 0,15 s antes do fim
+    # (numa fala muito curta, na metade dela: assim k fica sempre > 0).
     $ultima = if ($palavras.Count -gt 0) { $palavras[$palavras.Count - 1].Inicio } else { 0 }
-    if ($ultima -ge $duracao - 0.05) {
-        $k = ($duracao - 0.15) / $ultima
+    if ($ultima -gt 0 -and $ultima -ge $duracao - 0.05) {
+        $k = [math]::Max($duracao - 0.15, $duracao * 0.5) / $ultima
         foreach ($w in $palavras) { $w.Inicio = $w.Inicio * $k }
         Write-Warning ("{0}: tempos das palavras comprimidos (x{1:N3})" -f $f.id, $k)
     }
