@@ -93,10 +93,16 @@ export function gerarBoletim(ep: Episodio, som?: MedicaoSom): Item[] {
   // 7. Escalada: 5 carimbos de etapa em ordem (carimbos repetidos em planos seguidos contam uma vez)
   const carimbos = planos.map((p) => p.carimbo).filter((c): c is string => !!c)
     .filter((c, i, a) => i === 0 || c !== a[i - 1]);
-  const dias = carimbos.map((c) => Number(/(\d+)/.exec(c)?.[1] ?? NaN));
-  const escOk = carimbos.length === ALVOS.carimbos && dias.every((d, i) => d === i + 1);
-  itens.push(item("Escalada (carimbos de etapa)", carimbos.length ? carimbos.join(" > ") : "nenhum", `${ALVOS.carimbos} carimbos em ordem (DIA 1 a DIA 5)`, escOk,
-    "Ter exatamente 5 carimbos de etapa, DIA 1 a DIA 5, na ordem do tempo."));
+  const ordinais = carimbos.map((c) => {
+    const m = /(?:DIA|VEZ|ETAPA)\s*(\d+)|(\d+)\s*[ªº]/i.exec(c);
+    return m ? Number(m[1] ?? m[2]) : NaN;
+  });
+  const temOrdinal = ordinais.every((n) => !Number.isNaN(n));
+  const emOrdem = !temOrdinal || ordinais.every((n, i) => i === 0 || n > ordinais[i - 1]);
+  const escOk = carimbos.length === ALVOS.carimbos && emOrdem;
+  itens.push(item("Escalada (carimbos de etapa)", carimbos.length ? carimbos.join(" > ") : "nenhum",
+    `${ALVOS.carimbos} carimbos de etapa em ordem (ex.: DIA 1…DIA 5 ou 1ª VEZ…5ª VEZ)`, escOk,
+    "Ter exatamente 5 carimbos de etapa distintos, na ordem do tempo; se numerados (DIA 1, 1ª VEZ), em ordem crescente."));
 
   // 8. Final
   const ultima = linha.falas[linha.falas.length - 1];

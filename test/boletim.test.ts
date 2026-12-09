@@ -63,6 +63,25 @@ describe("boletim", () => {
     expect(item(gerarBoletim(ep), "Escalada").situacao).toBe("falhou");
   });
 
+  it("Escalada: ordinais variados e sem número", () => {
+    const com = (nomes: string[]) => {
+      const ep = ep0();
+      let g = -1, ant: string | undefined;
+      for (const p of ep.planos.planos) {
+        if (!p.carimbo) continue;
+        if (p.carimbo !== ant) g++;
+        ant = p.carimbo;
+        p.carimbo = nomes[g];
+      }
+      return item(gerarBoletim(ep), "Escalada").situacao;
+    };
+    expect(com(["1ª VEZ", "2ª VEZ", "3ª VEZ", "4ª VEZ", "5ª VEZ"])).toBe("ok");
+    expect(com(["MANHÃ", "TARDE", "NOITE", "MADRUGADA", "FIM"])).toBe("ok");
+    expect(com(["DIA 1", "DIA 3", "DIA 2", "DIA 4", "DIA 5"])).toBe("falhou");
+    expect(com(["DIA 1", "DIA 2", "DIA 3", "DIA 4", "3h DA MANHÃ · DIA 5"])).toBe("ok");
+    expect(com(["DIA 1", "DIA 2", "DIA 3", "DIA 4", "DIA 4"])).toBe("falhou");
+  });
+
   it("Inscrição: narrador falha; Caio a 40% falha; Caio a 80% ok; dois pedidos falha", () => {
     let ep = ep0();
     expect(item(gerarBoletim(ep), "Inscrição").situacao).toBe("ok");

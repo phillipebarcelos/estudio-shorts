@@ -10,7 +10,7 @@
 | Rosto no primeiro quadro (altura da tela) | 42% | ≥ 40% | OK |  |
 | Loop (último plano = primeiro) | sim | sim | OK |  |
 | Premissa | "Na minha cidade, quem joga videogame vira personagem do jogo." | começa com "Na minha cidade" ou "Nessa cidade" | OK |  |
-| Escalada (carimbos de etapa) | DIA 1 > DIA 2 > DIA 3 > DIA 4 > DIA 5 · 3h DA MANHÃ | 5 carimbos em ordem (DIA 1 a DIA 5) | OK |  |
+| Escalada (carimbos de etapa) | DIA 1 > DIA 2 > DIA 3 > DIA 4 > DIA 5 · 3h DA MANHÃ | 5 carimbos de etapa em ordem (ex.: DIA 1…DIA 5 ou 1ª VEZ…5ª VEZ) | OK |  |
 | Final pede comentário | "Comenta CONTROLE se na sua casa também é assim!" | "Comenta <PALAVRA>…" | OK |  |
 | Inscrição | Caio em 87% | no máximo 1, por personagem, no último quarto | OK |  |
 | Duração | 48.5 s | 45–55 s | OK |  |

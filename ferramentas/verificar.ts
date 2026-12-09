@@ -18,8 +18,9 @@ export function boletimEmMarkdown(numero: string, itens: Item[]): string {
 }
 
 function principal(): number {
-  const numero = process.argv[2];
+  const numero = process.argv.slice(2).find((a) => !a.startsWith("--"));
   if (!numero) { console.error("uso: npm run verificar -- EP001"); return 2; }
+  if (process.argv.includes("--video")) console.warn("AVISO: a medição de som (--video) chega na Task 10; som segue como não medido.");
   const itens = gerarBoletim(carregarEpisodio(numero));
   const md = boletimEmMarkdown(numero, itens);
   writeFileSync(join(process.cwd(), "episodios", numero, "boletim.md"), md);
