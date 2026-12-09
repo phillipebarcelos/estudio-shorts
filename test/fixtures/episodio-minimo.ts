@@ -1,7 +1,7 @@
 import type { Episodio, FalaLinha } from "../../src/motor/tipos";
 
 function fala(id: string, quem: FalaLinha["quem"], texto: string, inicio: number): FalaLinha {
-  const palavras = texto.split(" ").map((t, i) => ({ texto: t, inicio: inicio + i * 0.4 }));
+  const palavras = texto.split(" ").map((t, i) => ({ texto: t, inicio: i * 0.4 }));
   return { id, quem, texto, arquivo: `${id}.wav`, inicio, duracao: palavras.length * 0.4, palavras };
 }
 
