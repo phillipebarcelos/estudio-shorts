@@ -86,11 +86,19 @@ describe("mixar (EP000, linha sintética)", () => {
     for (const v of ultimo) soma += v * v;
     expect(10 * Math.log10(soma / ultimo.length)).toBeGreaterThan(-40);
   }, 60_000);
-  it("voz ausente vira silêncio com aviso", () => {
+  it("voz ausente: erro com os arquivos que faltam e o comando da voz", () => {
+    const vazio = mkdtempSync(join(tmpdir(), "mix-sem-voz-"));
+    try {
+      expect(() => mixar(ep, { raiz: vazio, sons })).toThrow(/n1\.wav[\s\S]*rode npm run episodio -- voz EP000/);
+    } finally {
+      rmSync(vazio, { recursive: true, force: true });
+    }
+  });
+  it("voz ausente com permitirSilencio vira silêncio com aviso", () => {
     const aviso = vi.spyOn(console, "warn").mockImplementation(() => {});
     const vazio = mkdtempSync(join(tmpdir(), "mix-sem-voz-"));
     try {
-      const m = mixar(ep, { raiz: vazio, sons });
+      const m = mixar(ep, { raiz: vazio, sons, permitirSilencio: true });
       expect(m.length).toBe(mix.length);
       expect(aviso).toHaveBeenCalled();
       expect(picoDbfs(m)).toBeLessThanOrEqual(-1);

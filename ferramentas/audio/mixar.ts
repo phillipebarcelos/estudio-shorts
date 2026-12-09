@@ -33,7 +33,8 @@ const SOLTURA = 0.05; // s, constante de tempo da volta do ganho do limitador
 const TOLERANCIA_LU = 0.3;
 const ITERACOES = 3;
 
-export interface OpcoesMix { sr?: number; raiz?: string; sons?: string; abaixar?: number }
+// permitirSilencio: wav de voz ausente vira silêncio (só para testes); sem ela, voz ausente é erro.
+export interface OpcoesMix { sr?: number; raiz?: string; sons?: string; abaixar?: number; permitirSilencio?: boolean }
 
 // Onde está o wav da fala. A voz grava "voz/<id>.wav" (relativo a public/episodios/<n>/);
 // linhas antigas trazem "episodios/<n>/voz/<id>.wav" (relativo a public/).
@@ -177,14 +178,17 @@ export function mixar(ep: Episodio, opcoes: OpcoesMix = {}): Float32Array {
     return cache.get(nome)!;
   };
 
-  // Falas (ganho 1,0). Wav ausente vira silêncio, com aviso.
+  // Falas (ganho 1,0). Wav ausente é erro (a voz não foi gerada); com permitirSilencio vira silêncio, com aviso.
   const voz = new Float32Array(n);
   const faltando: string[] = [];
   for (const f of ep.linha.falas) {
     const c = caminhoDaVoz(ep, f, raiz);
-    if (!existsSync(c)) { faltando.push(f.id); continue; }
+    if (!existsSync(c)) { faltando.push(c); continue; }
     const w = lerWav(c);
     somar(voz, reamostrar(w.amostras, w.sr, sr), Math.round(f.inicio * sr), 1);
+  }
+  if (faltando.length && !opcoes.permitirSilencio) {
+    throw new Error(`${ep.meta.numero}: wav de voz não encontrado: ${faltando.join(", ")}: rode npm run episodio -- voz ${ep.meta.numero}`);
   }
   if (faltando.length) console.warn(`AVISO: ${ep.meta.numero}: sem wav de voz para ${faltando.join(", ")} (silêncio no lugar).`);
 
