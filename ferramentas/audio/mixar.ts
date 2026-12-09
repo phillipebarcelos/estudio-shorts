@@ -10,7 +10,7 @@ import { FPS, duracaoEmQuadros, resolverAcoes, resolverPlanos } from "../../src/
 import type { Episodio, FalaLinha } from "../../src/motor/tipos";
 import type { MedicaoSom } from "../../src/verificacao/boletim";
 import { lufsIntegrado, picoDbfs, quedaEntreFalasDb } from "./lufs";
-import { SONS, gerarSons } from "./sons";
+import { gerarSons, sonsDesatualizados } from "./sons";
 import { escreverWav, lerWav } from "./wav";
 
 export const SR_MIX = 48000;
@@ -250,7 +250,7 @@ function principal(): number {
   const numero = args.find((a, i) => !a.startsWith("--") && (iRaiz < 0 || i !== iRaiz + 1));
   if (!numero || (iRaiz >= 0 && !raiz)) { console.error("uso: npm run mix -- EP001 [--raiz <pasta>]"); return 2; }
   const sons = join(raiz, "public", "sons");
-  if (SONS.some((s) => !existsSync(join(sons, `${s}.wav`)))) { gerarSons(sons); console.log(`Sons gerados em ${sons}`); }
+  if (sonsDesatualizados(sons)) { gerarSons(sons); console.log(`Sons gerados em ${sons}`); }
   const inicio = Date.now();
   const mix = mixar(carregarEpisodio(numero, raiz), { raiz, sons });
   const destino = caminhoDoMix(numero, raiz);

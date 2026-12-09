@@ -1,8 +1,10 @@
 // Efeitos sonoros e trilha 8-bit gerados EM CÓDIGO (sem biblioteca, sem direito autoral).
 // Os 6 do spike (pop, whoosh, boing, impacto, splash, musica) + puf, passos, giro. Mono, 48 kHz, 16 bits.
 // Uso: npm run sons [-- <destino>]  (padrão: public/sons)
+import { createHash } from "node:crypto";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { pathToFileURL } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { escreverWav } from "./wav";
 
 export const SR_SONS = 48000;
@@ -132,8 +134,23 @@ function trilha(ruido: () => number, rmsDb: number): Float32Array {
   return bruta.map((v) => Math.tanh(v * ganho) * 0.95);
 }
 
+// Selo da versão: hash deste arquivo (fim de linha normalizado). Mudou a síntese, muda o selo e os sons são refeitos.
+const SELO = "versao.txt";
+function versaoDosSons(): string {
+  const fonte = readFileSync(fileURLToPath(import.meta.url), "utf8").replace(/\r\n/g, "\n");
+  return createHash("sha1").update(fonte).digest("hex");
+}
+
 export function gerarSons(destino: string): void {
   for (const nome of SONS) escreverWav(join(destino, `${nome}.wav`), sintetizar(nome), SR_SONS);
+  writeFileSync(join(destino, SELO), versaoDosSons());
+}
+
+// Falta algum wav ou eles foram gerados por outra versão de sons.ts?
+export function sonsDesatualizados(destino: string): boolean {
+  const selo = join(destino, SELO);
+  if (SONS.some((s) => !existsSync(join(destino, `${s}.wav`))) || !existsSync(selo)) return true;
+  return readFileSync(selo, "utf8").trim() !== versaoDosSons();
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
