@@ -12,5 +12,5 @@ Estudio de shorts animados (1080x1920, 60 fps) feitos em codigo com Remotion.
 ## Pipeline do episodio
 
 `npm run episodio -- <novo|voz|validar|mix|render|produzir|status> EPxxx` (ver `ferramentas/episodio.ts`).
-`produzir` roda voz, validar, mix, verificar --video e render, parando no primeiro erro (boletim reprovado = codigo 1, uso incorreto = 2).
+`produzir` roda voz, validar, mix, verificar --video (mede o mix.wav) e render, parando no primeiro erro (boletim reprovado = codigo 1, uso incorreto = 2).
 Render medido (EP000/59,6 s de voz de rascunho, 3575 quadros): 112 s, abaixo da meta de 3 min.

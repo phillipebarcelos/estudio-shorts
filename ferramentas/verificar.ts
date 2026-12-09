@@ -35,7 +35,7 @@ export function principal(argv = process.argv.slice(2), raiz = process.cwd()): n
   writeFileSync(join(raiz, "episodios", numero, "boletim.md"), md);
   for (const i of itens) console.log(`[${ICONE[i.situacao].padEnd(6)}] ${i.criterio}: ${i.valor} (alvo ${i.alvo})${i.situacao === "ok" ? "" : ` - ${i.dica ?? ""}`}`);
   const falhas = itens.filter((i) => i.situacao === "falhou").length;
-  console.log(falhas ? `\n${falhas} critério(s) falharam.` : som ? "\nTudo certo." : "\nTudo certo (som não medido: use --video).");
+  console.log(falhas ? `\n${falhas} critério(s) falharam.` : som ? "\nTudo certo." : "\nTudo certo (som não medido: use --video, que mede o mix.wav).");
   return falhas ? 1 : 0;
 }
 

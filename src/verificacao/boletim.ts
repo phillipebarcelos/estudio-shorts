@@ -131,7 +131,7 @@ export function gerarBoletim(ep: Episodio, som?: MedicaoSom): Item[] {
 
   // 11-13. Som (precisa do mix medido)
   const naoMedido = (criterio: string, alvo: string): Item =>
-    ({ criterio, valor: "não medido", alvo, situacao: "aviso", dica: "Rodar com o vídeo renderizado (--video)." });
+    ({ criterio, valor: "não medido", alvo, situacao: "aviso", dica: "Rodar npm run verificar com --video, que mede o mix.wav." });
   if (!som) {
     itens.push(naoMedido("Queda de volume entre falas", `≤ ${ALVOS.quedaMax} dB`),
       naoMedido("Volume integrado (LUFS)", `${ALVOS.lufsAlvo} ± ${ALVOS.lufsTolerancia}`),
