@@ -25,7 +25,7 @@ description: Escreve o planos.json de um episódio (planos ancorados em palavras
 - `objetos` (no topo do arquivo): `[{ id, tipo, posicao: { x, y }, aparece: { fala, palavra? }, some? }]`.
 
 ## Vocabulário da biblioteca
-- Personagens: `mae`, `filho`, `pai`, `vo`
+- Personagens: `mae`, `filho`, `pai`, `vo`, `leo`
 - Expressões: `feliz`, `curiosa`, `determinada`, `assustada`, `confusa`, `brava`, `vidrada`, `cansada`
 - Poses: `solto`, `cima`, `cruzados`, `celular`, `apontando`, `maos-na-cintura`
 - Variantes: `normal`, `congelado`, `gigante`, `miniatura`, `pintado`

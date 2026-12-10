@@ -9,7 +9,7 @@ export const Premissa: React.FC<{ texto: string }> = ({ texto }) => (
       top: 150,
       left: 60,
       right: 60,
-      fontSize: 86,
+      fontSize: 80,
       color: "#fff",
       WebkitTextStroke: `14px ${TINTA}`,
       paintOrder: "stroke fill",

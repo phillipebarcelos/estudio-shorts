@@ -1,4 +1,4 @@
-export type Personagem = "mae" | "filho" | "pai" | "vo";
+export type Personagem = "mae" | "filho" | "pai" | "vo" | "leo";
 export type Quem = "narrador" | Personagem;
 export interface FalaRoteiro { id: string; quem: Quem; texto: string; emocao?: string }
 export interface Roteiro { premissa: string; etapas: string[]; virada: string; final: string; falas: FalaRoteiro[] }

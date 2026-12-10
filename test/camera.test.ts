@@ -17,13 +17,13 @@ describe("camera", () => {
   it("rosto:mae mira o centro da cabeça: y - (alturaCorpo - alturaCabeca/2)", () => {
     const { p, el } = monta({}, mae);
     const q = camera(p, el, 0);
-    expect(q.y).toBe(CHAO_Y - (606 - 120));
+    expect(q.y).toBe(CHAO_Y - (606 - 239 / 2));
     expect(q.x).toBe(300);
   });
   it("rosto aplica a escala do personagem", () => {
     const { p, el } = monta({}, { mae: { ...mae.mae, variante: "gigante" } });
     expect(el.mae!.escala).toBe(1.8);
-    expect(camera(p, el, 0).y).toBeCloseTo(CHAO_Y - 486 * 1.8, 6);
+    expect(camera(p, el, 0).y).toBeCloseTo(CHAO_Y - 486.5 * 1.8, 6);
   });
   it("corpo mira o meio do corpo: y - alturaCorpo/2*escala", () => {
     const { p, el } = monta({ cam: { alvo: "corpo:mae", z: 1.5 } }, mae);

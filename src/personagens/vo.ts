@@ -1,14 +1,17 @@
-import type { FichaVisual } from "./Personagem";
+import type { FichaVisual } from "./ficha";
 
-// Vó Dita: cabelo branco, óculos, casaquinho lilás e saia.
+// Vó Dita: cabelo branco fofo, óculos redondos, colar de pérolas, casaquinho rosa, saia longa e sapatilha.
 export const VO: FichaVisual = {
-  nome: "Vó",
+  nome: "Vó Dita",
   cores: {
-    pele: "#EFC6A6", camisa: "#9B6BC4", manga: "#9B6BC4", calca: "#5E4A8A", sapato: "#6B3E26",
-    cabelo: "#EDEDED", sobrancelha: "#BDBDBD",
+    pele: "#F0C8A8", cabelo: "#F2F2F5", sobrancelha: "#C9CDD4", iris: "#5C7A99",
+    roupa: "#F472B6", detalhe: "#FFFFFF", manga: "#F472B6", baixo: "#1F3A8A", sapato: "#7A1F3D",
+    acessorio: "#F472B6",
   },
-  acessorios: ["oculos", "cabelo-branco"],
-  corpo: { perna: 160, pernaLargura: 70, tronco: [168, 180], cabeca: [180, 168], braco: 0.95 },
-  alturaCabeca: 208, // do topo do cabelo ao queixo
-  alturaCorpo: 542,
+  cabelo: "branco", roupa: "cardiga", manga: "longa", baixo: "saia-longa", pes: "sapatilha",
+  extras: ["colar"],
+  rosto: { oculos: "redondo", rugas: true },
+  corpo: { perna: 260, tronco: [300, 300], cabeca: 290, braco: [125, 115], escala: 0.57 },
+  alturaCabeca: 219, // topo do cabelo/boné → queixo
+  alturaCorpo: 543, // pés → topo do cabelo/boné
 };

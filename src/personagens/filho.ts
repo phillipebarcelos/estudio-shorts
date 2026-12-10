@@ -1,14 +1,17 @@
-import type { FichaVisual } from "./Personagem";
+import type { FichaVisual } from "./ficha";
 
-// Caio, 10 anos: boné vermelho, camiseta azul, bermuda e tênis.
+// Caio, 10 anos (o avatar do canal): boné vermelho virado para trás, moletom amarelo, bermuda jeans e tênis azul.
 export const FILHO: FichaVisual = {
-  nome: "Filho",
+  nome: "Caio",
   cores: {
-    pele: "#E8B48A", camisa: "#3FA7F5", manga: "#3FA7F5", calca: "#2F3E6B", canela: "#E8B48A", sapato: "#F4F4F4",
-    cabelo: "#3A2418", acessorio: "#E23B3B",
+    pele: "#F5C9A0", cabelo: "#6B3E1F", iris: "#7A4A26",
+    roupa: "#FFD60A", detalhe: "#FFFFFF", manga: "#FFD60A", baixo: "#3B7DD8", sapato: "#1D63FF", meia: "#FFFFFF",
+    acessorio: "#FF3B30",
   },
-  acessorios: ["bone"],
-  corpo: { perna: 130, pernaLargura: 56, tronco: [140, 150], cabeca: [170, 158], braco: 0.8 },
-  alturaCabeca: 202, // do topo do boné ao queixo
-  alturaCorpo: 476,
+  cabelo: "bone", roupa: "moletom", manga: "longa", baixo: "bermuda", pes: "tenis",
+  extras: [],
+  rosto: {},
+  corpo: { perna: 310, tronco: [300, 260], cabeca: 300, braco: [120, 112], escala: 0.47 },
+  alturaCabeca: 208, // topo do cabelo/boné → queixo
+  alturaCorpo: 480, // pés → topo do cabelo/boné
 };

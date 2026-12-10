@@ -1,3 +1,4 @@
+import { FONTE } from "../texto/fonte";
 import { CHAO_Y } from "../motor/elenco";
 import { Bloco } from "../personagens/Bloco";
 import { Ceu, DIR, ESQ, FUNDO, Poste, TOPO } from "./Ceu";
@@ -23,7 +24,7 @@ const CasaDaRua: React.FC<{ x: number; cor: string; alta: boolean; noite?: boole
   );
 };
 
-// Rua de Vila Quadrada: fileira de casas, calçada, asfalto, poste e a placa da cidade.
+// Rua do Bairro Bloco: fileira de casas, calçada, asfalto, poste e a placa da cidade.
 export const Rua: React.FC<{ quadro: number; noite?: boolean }> = ({ quadro, noite }) => {
   const casas = [];
   for (let i = 0, x = ESQ + 40; x < DIR; i++, x += 440) {
@@ -47,8 +48,8 @@ export const Rua: React.FC<{ quadro: number; noite?: boolean }> = ({ quadro, noi
       {/* placa da cidade */}
       <Bloco x={-162} y={C - 420} w={20} h={420} cor="#6b7280" r={3} />
       <Bloco x={-300} y={C - 520} w={300} h={110} cor="#2f8f4e" r={10} />
-      <text x={-150} y={C - 476} textAnchor="middle" fontSize={34} fontFamily="'Arial Black', sans-serif" fill="#fff">VILA</text>
-      <text x={-150} y={C - 436} textAnchor="middle" fontSize={34} fontFamily="'Arial Black', sans-serif" fill="#fff">QUADRADA</text>
+      <text x={-150} y={C - 476} textAnchor="middle" fontSize={34} fontFamily={FONTE} fontWeight={700} fill="#fff">BAIRRO</text>
+      <text x={-150} y={C - 436} textAnchor="middle" fontSize={34} fontFamily={FONTE} fontWeight={700} fill="#fff">BLOCO</text>
       {noite && <rect x={ESQ} y={C} width={DIR - ESQ} height={FUNDO - C} fill="#0a1238" opacity={0.4} />}
       {noite && <rect x={ESQ} y={TOPO} width={DIR - ESQ} height={C - TOPO} fill="#0a1238" opacity={0.25} />}
       <Poste x={1000} noite={noite} />

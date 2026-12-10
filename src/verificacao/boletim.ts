@@ -27,7 +27,7 @@ export const ALVOS = {
 };
 
 const ALTURA_TELA = 1920;
-const NOME: Record<string, string> = { mae: "Dona Neide", filho: "Caio", pai: "Seu Zé", vo: "Vó Dita", narrador: "narrador" };
+const NOME: Record<string, string> = { mae: "Dona Kátia", filho: "Caio", pai: "Seu Kubo", vo: "Vó Dita", leo: "Leo", narrador: "narrador" };
 
 const semAcento = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 const PEDE_INSCRICAO = /se inscreve|se inscrev|inscreva|inscrever|inscrito/;

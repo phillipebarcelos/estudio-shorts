@@ -1,49 +1,44 @@
 import type { Personagem as IdPersonagem } from "../motor/tipos";
 import type { EstadoPersonagem } from "../motor/elenco";
 import { Bloco } from "./Bloco";
+import { ACIMA_DA_CABECA, CabeloFrente, CabeloTras } from "./Cabelo";
+import { Baixo, Braco, Perna, Tronco, bainha } from "./Corpo";
+import { Forma } from "./Forma";
 import { Rosto } from "./Rosto";
+import { T, TRACO, misturar, sombra } from "./estilo";
+import type { Cores, FichaVisual } from "./ficha";
 import { MAE } from "./mae";
 import { FILHO } from "./filho";
 import { PAI } from "./pai";
 import { VO } from "./vo";
+import { LEO } from "./leo";
 
-export type Acessorio = "coque" | "bone" | "bigode" | "regata" | "chinelo" | "oculos" | "cabelo-branco";
+export type { FichaVisual } from "./ficha";
 
-export interface Cores {
-  pele: string; camisa: string; manga: string; calca: string; cabelo: string;
-  canela?: string; // metade de baixo da perna (bermuda/saia curta); sem ela a calça vai até o pé
-  sapato?: string;
-  sobrancelha?: string; // padrão: cor do cabelo
-  acessorio?: string; // boné
-}
+export const FICHAS: Record<IdPersonagem, FichaVisual> = { mae: MAE, filho: FILHO, pai: PAI, vo: VO, leo: LEO };
 
-// Ficha visual: o que muda de um personagem para outro. Pés em y=0 local, medidas em unidades do mundo (escala 1).
-export interface FichaVisual {
-  nome: string;
-  cores: Cores;
-  acessorios: Acessorio[];
-  corpo: { perna: number; pernaLargura: number; tronco: [number, number]; cabeca: [number, number]; braco: number };
-  alturaCabeca: number; // topo do cabelo → queixo
-  alturaCorpo: number; // pés → topo do cabelo
-}
+const ALTURA_DA_CABECA = 0.96; // altura/largura da cabeça
+const MEDIDA_ROSTO = 300; // o rosto e os cabelos são desenhados para uma cabeça de 300 de largura
 
-export const FICHAS: Record<IdPersonagem, FichaVisual> = { mae: MAE, filho: FILHO, pai: PAI, vo: VO };
-
-type Penteado = "coque" | "bone" | "cabelo-branco" | "topete";
-const ACIMA_DA_CABECA: Record<Penteado, number> = { coque: 68, bone: 44, "cabelo-branco": 40, topete: 30 };
-const penteado = (f: FichaVisual): Penteado =>
-  f.acessorios.includes("coque") ? "coque" : f.acessorios.includes("bone") ? "bone"
-    : f.acessorios.includes("cabelo-branco") ? "cabelo-branco" : "topete";
-
-// Geometria vertical do desenho (y local, pés em 0). É a mesma usada para desenhar, então é a medida real.
-export function medidas(f: FichaVisual) {
-  const pernaTopo = -f.corpo.perna;
-  const troncoBase = pernaTopo + 7; // o tronco cobre o topo das pernas
+// Geometria vertical em unidades do desenho (pés em 0).
+function medidasDesenho(f: FichaVisual) {
+  const troncoBase = -f.corpo.perna;
   const troncoTopo = troncoBase - f.corpo.tronco[1];
-  const queixo = troncoTopo - 1;
-  const cabecaTopo = queixo - f.corpo.cabeca[1];
-  const topoCabelo = cabecaTopo - ACIMA_DA_CABECA[penteado(f)];
-  return { pernaTopo, troncoBase, troncoTopo, queixo, cabecaTopo, topoCabelo };
+  const queixo = troncoTopo - 8;
+  const cabecaTopo = queixo - f.corpo.cabeca * ALTURA_DA_CABECA;
+  const topoCabelo = cabecaTopo - ACIMA_DA_CABECA[f.cabelo] * (f.corpo.cabeca / MEDIDA_ROSTO);
+  return { troncoBase, troncoTopo, queixo, cabecaTopo, topoCabelo };
+}
+
+// A mesma geometria no mundo (escala aplicada). É a usada pela câmera e pelo registro.
+export function medidas(f: FichaVisual) {
+  const d = medidasDesenho(f);
+  const k = f.corpo.escala;
+  const r = (v: number) => Math.round(v * k);
+  return {
+    troncoBase: r(d.troncoBase), troncoTopo: r(d.troncoTopo), queixo: r(d.queixo), cabecaTopo: r(d.cabecaTopo), topoCabelo: r(d.topoCabelo),
+    larguraCabeca: r(f.corpo.cabeca),
+  };
 }
 
 // Braços: [ombro, cotovelo] do braço esquerdo e do direito, em graus (0 = pendurado).
@@ -58,15 +53,9 @@ const POSES: Record<string, [[number, number], [number, number]]> = {
 
 const GELO = "#BFE9FF";
 const TINTA_PINTADO: Cores = {
-  pele: "#7ED957", camisa: "#FF5EC4", manga: "#FF5EC4", calca: "#FFD23C", cabelo: "#8A5CF6",
-  canela: "#7ED957", sapato: "#FF8A3D", sobrancelha: "#8A5CF6", acessorio: "#FF8A3D",
+  pele: "#7ED957", cabelo: "#8A5CF6", iris: "#FF5EC4", roupa: "#FF5EC4", detalhe: "#FFD23C", manga: "#FF5EC4",
+  baixo: "#FFD23C", sapato: "#FF8A3D", meia: "#7ED957", acessorio: "#FF8A3D", sobrancelha: "#8A5CF6", grisalho: "#8A5CF6", labios: "#8A5CF6",
 };
-
-function misturar(a: string, b: string, t: number): string {
-  const c = (h: string, i: number) => parseInt(h.slice(1 + 2 * i, 3 + 2 * i), 16);
-  const v = [0, 1, 2].map((i) => Math.round(c(a, i) + (c(b, i) - c(a, i)) * t).toString(16).padStart(2, "0"));
-  return `#${v.join("")}`;
-}
 
 function paleta(f: FichaVisual, variante: string): Cores {
   switch (variante) {
@@ -80,88 +69,16 @@ function paleta(f: FichaVisual, variante: string): Cores {
       return out as unknown as Cores;
     }
     case "pintado":
-      return { ...TINTA_PINTADO, manga: f.cores.manga === f.cores.pele ? TINTA_PINTADO.pele : TINTA_PINTADO.manga };
+      return TINTA_PINTADO;
     default:
       throw new Error(`variante desconhecida: "${variante}"`);
   }
 }
 
-const Braco: React.FC<{ x: number; y: number; ombro: number; cotovelo: number; s: number; manga: string; pele: string }> = (
-  { x, y, ombro, cotovelo, s, manga, pele },
-) => (
-  <g transform={`translate(${x},${y}) rotate(${ombro})`}>
-    <Bloco x={-25 * s} y={-10} w={50 * s} h={80 * s} cor={manga} r={8} />
-    <g transform={`translate(0,${66 * s}) rotate(${cotovelo})`}>
-      <Bloco x={-22 * s} y={0} w={44 * s} h={95 * s} cor={pele} r={8} />
-    </g>
-  </g>
-);
-
-const Perna: React.FC<{ x: number; topo: number; w: number; c: Cores; chinelo: boolean }> = ({ x, topo, w, c, chinelo }) => {
-  const h = -topo;
-  const sapato = c.sapato ? (chinelo ? 14 : 26) : 0;
-  return (
-    <g>
-      {c.canela && <Bloco x={x + 4} y={topo + h * 0.5} w={w - 8} h={h * 0.5} cor={c.canela} />}
-      <Bloco x={x} y={topo} w={w} h={c.canela ? h * 0.55 : h} cor={c.calca} />
-      {c.sapato && chinelo && (
-        <g>
-          <Bloco x={x - 6} y={-sapato} w={w + 12} h={sapato} cor={c.sapato} r={4} />
-          <rect x={x + w / 2 - 5} y={-sapato - 16} width={10} height={18} fill={c.sapato} stroke="#1d1d2b" strokeWidth={3} />
-        </g>
-      )}
-      {c.sapato && !chinelo && <Bloco x={x - 6} y={-sapato} w={w + 12} h={sapato} cor={c.sapato} r={6} />}
-    </g>
-  );
-};
-
-const Cabelo: React.FC<{ tipo: Penteado; t: number; w: number; c: Cores }> = ({ tipo, t, w, c }) => {
-  const x0 = -w / 2;
-  switch (tipo) {
-    case "coque": {
-      const k = w / 184;
-      return (
-        <g>
-          <Bloco x={-36 * k} y={t - 68} w={72 * k} h={56} cor={c.cabelo} r={10} />
-          <Bloco x={x0 - 10} y={t - 18} w={w + 20} h={52} cor={c.cabelo} r={10} />
-          <Bloco x={x0 - 10} y={t - 18} w={28} h={128} cor={c.cabelo} r={8} />
-          <Bloco x={-x0 - 18} y={t - 18} w={28} h={128} cor={c.cabelo} r={8} />
-        </g>
-      );
-    }
-    case "bone":
-      return (
-        <g>
-          <Bloco x={x0 - 6} y={t + 10} w={22} h={64} cor={c.cabelo} r={6} />
-          <Bloco x={-x0 - 16} y={t + 10} w={22} h={64} cor={c.cabelo} r={6} />
-          <Bloco x={x0 - 8} y={t - 44} w={w + 16} h={60} cor={c.acessorio ?? c.cabelo} r={18} />
-          <Bloco x={x0 - 18} y={t + 8} w={w + 36} h={22} cor={c.acessorio ?? c.cabelo} r={8} />
-        </g>
-      );
-    case "cabelo-branco":
-      return (
-        <g>
-          <Bloco x={x0 + 14} y={t - 40} w={w - 28} h={34} cor={c.cabelo} r={12} />
-          <Bloco x={x0 - 12} y={t - 24} w={w + 24} h={56} cor={c.cabelo} r={14} />
-          <Bloco x={x0 - 12} y={t - 24} w={30} h={112} cor={c.cabelo} r={10} />
-          <Bloco x={-x0 - 18} y={t - 24} w={30} h={112} cor={c.cabelo} r={10} />
-        </g>
-      );
-    case "topete":
-      return (
-        <g>
-          <Bloco x={x0 - 6} y={t - 30} w={w + 12} h={58} cor={c.cabelo} r={10} />
-          <Bloco x={x0 - 6} y={t - 30} w={24} h={96} cor={c.cabelo} r={8} />
-          <Bloco x={-x0 - 18} y={t - 30} w={24} h={96} cor={c.cabelo} r={8} />
-        </g>
-      );
-  }
-};
-
 const Cristais: React.FC<{ pontos: [number, number][] }> = ({ pontos }) => (
   <g>
     {pontos.map(([x, y], i) => (
-      <rect key={i} x={-11} y={-11} width={22} height={22} fill="#ffffff" stroke="#7cc8f0" strokeWidth={4}
+      <rect key={i} x={-20} y={-20} width={40} height={40} fill="#ffffff" stroke="#7cc8f0" strokeWidth={7}
         transform={`translate(${x},${y}) rotate(45)`} />
     ))}
   </g>
@@ -179,6 +96,32 @@ const Puf: React.FC<{ puf: number; cy: number; r: number }> = ({ puf, cy, r }) =
   </g>
 );
 
+const Cabeca: React.FC<{ f: FichaVisual; c: Cores; expr: string; piscando: boolean }> = ({ f, c, expr, piscando }) => {
+  const brinco = f.extras.includes("brinco");
+  return (
+    <g>
+      <CabeloTras tipo={f.cabelo} c={c} />
+      {[-1, 1].map((l) => (
+        <g key={l}>
+          <path d={`M${l * 150},96 Q${l * 196},94 ${l * 194},142 Q${l * 190},186 ${l * 150},182 Z`} fill={c.pele} stroke={TRACO} strokeWidth={T} strokeLinejoin="round" />
+          <path d={`M${l * 160},116 Q${l * 178},130 ${l * 164},158`} fill="none" stroke={sombra(c.pele)} strokeWidth={6} strokeLinecap="round" />
+          {brinco && <circle cx={l * 176} cy={198} r={13} fill={c.acessorio} stroke={TRACO} strokeWidth={5} />}
+        </g>
+      ))}
+      <Forma d="M-150,16 Q-150,0 -134,0 L134,0 Q150,0 150,16 L150,270 Q150,288 132,288 L-132,288 Q-150,288 -150,270 Z" cor={c.pele} corte={118} />
+      <CabeloFrente tipo={f.cabelo} c={c} />
+      <Rosto
+        expr={expr}
+        piscando={piscando}
+        pele={c.pele}
+        sobrancelha={c.sobrancelha ?? c.cabelo}
+        iris={c.iris}
+        tracos={{ ...f.rosto, bigode: f.rosto.bigode ? c.cabelo : undefined, chupeta: f.rosto.chupeta ? c.acessorio : undefined, labios: c.labios }}
+      />
+    </g>
+  );
+};
+
 export const Personagem: React.FC<{ quem: IdPersonagem; estado: EstadoPersonagem; quadro: number }> = ({ quem, estado, quadro }) => {
   if (!estado.visivel) return null;
   const f = FICHAS[quem];
@@ -186,71 +129,80 @@ export const Personagem: React.FC<{ quem: IdPersonagem; estado: EstadoPersonagem
   if (!pose) throw new Error(`pose desconhecida: "${estado.pose}"`);
   const c = paleta(f, estado.variante);
   const congelado = estado.variante === "congelado";
-  const m = medidas(f);
-  const [tw, th] = f.corpo.tronco;
-  const [cw, ch] = f.corpo.cabeca;
-  const pl = f.corpo.pernaLargura;
-  const s = cw / 184; // o rosto do spike foi desenhado para uma cabeça de 184 de largura
+  const d = medidasDesenho(f);
+  const [tw] = f.corpo.tronco;
+  const cw = f.corpo.cabeca;
+  const lw = tw * 0.2; // largura da perna
+  const bw = tw * 0.2; // largura do braço
   const mov = congelado ? 0 : 1; // congelado não respira nem balança
   const balanco = Math.sin(quadro / 9) * 6 * mov;
-  const respira = Math.sin(quadro / 14) * 3 * mov;
+  const respira = Math.sin(quadro / 14) * 6 * mov;
   const piscando = !congelado && quadro % 150 > 143;
   const [[oL, cL], [oR, cR]] = pose;
   const solto = estado.pose === "solto";
-  const ombroX = tw / 2 - 5;
-  const ombroY = m.troncoTopo + 20;
+  const ombroX = tw / 2 - 22;
+  const ombroY = d.troncoTopo + 44;
+  const [a1, a2] = f.corpo.braco;
+  const hem = bainha(f);
+  const k = f.corpo.escala;
+  const bracosAtras = estado.pose === "cima"; // braços erguidos passam atrás da cabeça
+  const bracos = (
+    <g>
+      <g transform={`translate(${-ombroX},${ombroY})`}>
+        <Braco f={f} c={c} ombro={oL + (solto ? balanco : 0)} cotovelo={cL} lado={-1} bw={bw} />
+      </g>
+      <g transform={`translate(${ombroX},${ombroY})`}>
+        <Braco f={f} c={c} ombro={oR - (solto ? balanco : 0)} cotovelo={cR} lado={1} bw={bw} />
+      </g>
+    </g>
+  );
 
   return (
     <g transform={`translate(${estado.x},${estado.y}) scale(${estado.escala}) rotate(${estado.rotacao},0,${-f.alturaCorpo / 2})`}>
-      <Perna x={-(pl + 5)} topo={m.pernaTopo} w={pl} c={c} chinelo={f.acessorios.includes("chinelo")} />
-      <Perna x={5} topo={m.pernaTopo} w={pl} c={c} chinelo={f.acessorios.includes("chinelo")} />
-      <g transform={`translate(0,${respira})`}>
-        <Bloco x={-tw / 2} y={m.troncoTopo} w={tw} h={th} cor={c.camisa} />
-        {f.acessorios.includes("regata") && (
-          <rect x={-30} y={m.troncoTopo + 2} width={60} height={22} rx={10} fill={c.pele} stroke="#1d1d2b" strokeWidth={4} />
-        )}
-        <Braco x={-ombroX} y={ombroY} ombro={oL + (solto ? balanco : 0)} cotovelo={cL} s={f.corpo.braco} manga={c.manga} pele={c.pele} />
-        <Braco x={ombroX} y={ombroY} ombro={oR - (solto ? balanco : 0)} cotovelo={cR} s={f.corpo.braco} manga={c.manga} pele={c.pele} />
-        {estado.pose === "celular" && (
+      <g transform={`scale(${k})`}>
+        {[-1, 1].map((l) => (
+          <g key={l} transform={`translate(${l * tw * 0.2},0)`}>
+            <Perna f={f} c={c} topo={hem - 20} lw={lw} />
+          </g>
+        ))}
+        <Baixo f={f} c={c} y1={d.troncoBase} />
+        <g transform={`translate(0,${respira})`}>
+          <Tronco f={f} c={c} y0={d.troncoTopo} y1={d.troncoBase} hem={hem} />
+          {bracosAtras && bracos}
+          <g transform={`translate(0,${respira * 0.5})`}>
+            <g transform={`translate(0,${d.cabecaTopo}) scale(${cw / MEDIDA_ROSTO})`}>
+              <Cabeca f={f} c={c} expr={estado.expr} piscando={piscando} />
+            </g>
+          </g>
+          {!bracosAtras && bracos}
+          {estado.pose === "celular" && (
+            <g transform={`translate(0,${ombroY + (a1 + a2) * 0.68})`}>
+              <circle r={200} fill="#9fe8ff" opacity={0.25} />
+              <Forma d="M-46,-80 L46,-80 Q58,-80 58,-68 L58,68 Q58,80 46,80 L-46,80 Q-58,80 -58,68 L-58,-68 Q-58,-80 -46,-80 Z" cor="#2A2F3A" corte={30} />
+              <rect x={-44} y={-66} width={88} height={128} rx={8} fill="#9fe8ff" />
+              <path d="M-30,-50 L10,-50 M-30,-30 L24,-30" stroke="#ffffff" strokeWidth={8} strokeLinecap="round" opacity={0.7} />
+            </g>
+          )}
+        </g>
+        {congelado && (
           <g>
-            <circle cx={0} cy={m.troncoTopo + 105} r={150} fill="#9fe8ff" opacity={0.25} />
-            <Bloco x={-36} y={m.troncoTopo + 55} w={72} h={110} cor="#222" r={10} />
-            <rect x={-28} y={m.troncoTopo + 63} width={56} height={90} rx={4} fill="#9fe8ff" />
+            <rect x={-(tw / 2 + 90)} y={d.topoCabelo - 30} width={tw + 180} height={-d.topoCabelo + 44} rx={40}
+              fill="#dff6ff" opacity={0.25} stroke="#9fdcff" strokeWidth={10} />
+            <Cristais pontos={[
+              [-tw / 2 + 24, d.troncoTopo + 70], [tw / 2 - 30, d.troncoTopo + 200], [-cw / 2 + 10, d.cabecaTopo + 30],
+              [cw / 2 - 16, d.cabecaTopo + 190], [-tw * 0.2, -90], [tw * 0.2, -190],
+            ]} />
           </g>
         )}
-        <g transform={`translate(0,${respira * 0.5})`}>
-          <Bloco x={-cw / 2} y={m.cabecaTopo} w={cw} h={ch} cor={c.pele} r={14} />
-          <Cabelo tipo={penteado(f)} t={m.cabecaTopo} w={cw} c={c} />
-          <g transform={`translate(0,${m.cabecaTopo + 83 * s}) scale(${s})`}>
-            <Rosto
-              expr={estado.expr}
-              pele={c.pele}
-              sobrancelha={c.sobrancelha ?? c.cabelo}
-              piscando={piscando}
-              oculos={f.acessorios.includes("oculos")}
-              bigode={f.acessorios.includes("bigode") ? c.cabelo : undefined}
-            />
+        {estado.variante === "pintado" && (
+          <g>
+            {[[-tw / 2 + 30, "#8A5CF6"], [-16, "#FFD23C"], [tw / 2 - 60, "#7ED957"]].map(([x, cor], i) => (
+              <rect key={i} x={x as number} y={d.troncoBase - 10} width={30} height={60 + 24 * i} rx={15} fill={cor as string}
+                stroke={TRACO} strokeWidth={T - 3} />
+            ))}
           </g>
-        </g>
+        )}
       </g>
-      {congelado && (
-        <g>
-          <rect x={-(tw / 2 + 70)} y={m.topoCabelo - 16} width={tw + 140} height={-m.topoCabelo + 24} rx={24}
-            fill="#dff6ff" opacity={0.25} stroke="#9fdcff" strokeWidth={6} />
-          <Cristais pontos={[
-            [-tw / 2 + 14, m.troncoTopo + 40], [tw / 2 - 22, m.troncoTopo + 130], [-cw / 2 + 4, m.cabecaTopo + 18],
-            [cw / 2 - 10, m.cabecaTopo + 120], [-pl, -50], [pl - 4, -110],
-          ]} />
-        </g>
-      )}
-      {estado.variante === "pintado" && (
-        <g>
-          {[[-tw / 2 + 20, "#8A5CF6"], [-10, "#FFD23C"], [tw / 2 - 40, "#7ED957"]].map(([x, cor], i) => (
-            <rect key={i} x={x as number} y={m.troncoBase - 6} width={18} height={34 + 14 * i} rx={9} fill={cor as string}
-              stroke="#1d1d2b" strokeWidth={3} />
-          ))}
-        </g>
-      )}
       {estado.puf > 0 && <Puf puf={estado.puf} cy={-f.alturaCorpo / 2} r={f.alturaCorpo * 0.45} />}
     </g>
   );

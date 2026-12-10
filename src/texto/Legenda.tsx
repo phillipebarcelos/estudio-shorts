@@ -23,7 +23,7 @@ export const Legenda: React.FC<{ fala: FalaLinha; t: number }> = ({ fala, t }) =
       return (
         <span
           key={i}
-          style={{ color: atual ? AMARELO : "#fff", display: "inline-block", transform: atual ? "scale(1.12)" : undefined, margin: "0 10px" }}
+          style={{ color: atual ? AMARELO : "#fff", display: "inline-block", transform: atual ? "scale(1.12)" : undefined, margin: "0 16px" }}
         >
           {p.texto}
         </span>

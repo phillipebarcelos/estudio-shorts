@@ -8,6 +8,7 @@ import { MAE } from "../src/personagens/mae";
 import { FILHO } from "../src/personagens/filho";
 import { PAI } from "../src/personagens/pai";
 import { VO } from "../src/personagens/vo";
+import { LEO } from "../src/personagens/leo";
 import { Cenario } from "../src/cenarios/Cenario";
 import { ObjetoCena } from "../src/cenarios/Objeto";
 import { Catalogo } from "../src/Catalogo";
@@ -22,15 +23,20 @@ const svg = (filho: React.ReactNode) => renderToStaticMarkup(<svg>{filho}</svg>)
 
 describe("personagens", () => {
   test("as fichas exportadas são as dos arquivos de cada personagem", () => {
-    expect(FICHAS).toEqual({ mae: MAE, filho: FILHO, pai: PAI, vo: VO });
+    expect(FICHAS).toEqual({ mae: MAE, filho: FILHO, pai: PAI, vo: VO, leo: LEO });
     expect(Object.keys(FICHAS).sort()).toEqual([...QUEM].sort());
   });
 
-  test("acessórios de cada um", () => {
-    expect(MAE.acessorios).toContain("coque");
-    expect(FILHO.acessorios).toContain("bone");
-    expect(PAI.acessorios).toEqual(expect.arrayContaining(["bigode", "regata"]));
-    expect(VO.acessorios).toEqual(expect.arrayContaining(["oculos", "cabelo-branco"]));
+  test("traços de cada um (identidade Os Kubo)", () => {
+    expect(MAE.cabelo).toBe("coque");
+    expect(MAE.extras).toEqual(expect.arrayContaining(["avental", "brinco"]));
+    expect(FILHO.cabelo).toBe("bone");
+    expect(FILHO.roupa).toBe("moletom");
+    expect(PAI.rosto).toMatchObject({ oculos: "retangular", bigode: true });
+    expect(PAI.pes).toBe("sandalia-meia");
+    expect(VO.cabelo).toBe("branco");
+    expect(VO.rosto.oculos).toBe("redondo");
+    expect(LEO.rosto.chupeta).toBe(true);
   });
 
   for (const quem of QUEM) {

@@ -12,7 +12,8 @@ Leia inteiro antes de escrever um `roteiro.json`. Exemplo canônico: `episodios/
 
 ## Elenco e falas
 
-- `quem`: `narrador`, `mae` (Dona Neide), `filho` (Caio, 10 anos), `pai` (Seu Zé), `vo` (Vó Dita). O narrador fala em 1ª pessoa ("Na minha cidade…") e fica fora da tela.
+- `quem`: `narrador`, `mae` (Dona Kátia), `filho` (Caio, 10 anos), `pai` (Seu Kubo), `vo` (Vó Dita), `leo` (o irmãozinho, de chupeta: fala pouco, uma ou duas palavras). A família é "Os Kubo". O narrador fala em 1ª pessoa ("Na minha cidade…") e fica fora da tela.
+- Se a história precisar de alguém de fora da família (vizinho, professora, entregador…), anote no roteiro e peça o personagem pela skill `ampliar-biblioteca` antes da decupagem.
 - **Pelo menos 1 fala de mãe brasileira** (frase que toda família reconhece, do tipo "em casa a gente conversa", "na volta a gente compra"). Escreva frases novas nesse espírito; não copie de outros canais.
 - **Humor em duas camadas:** cada etapa tem uma graça visual/absurda para a criança e uma piada de adulto (conta de luz, trabalho no dia seguinte, cansaço de pai e mãe). Linguagem para a família inteira; não escreva para criança pequena (o canal não é marcado como infantil).
 - `id` único e curto por fala, com a inicial de quem fala e um número: `n1`, `m1`, `f1`, `p1`, `v1`… Os planos se ancoram nesses ids.
@@ -26,7 +27,7 @@ Leia inteiro antes de escrever um `roteiro.json`. Exemplo canônico: `episodios/
 
 ## Sem terceiros
 
-- Nenhuma marca, jogo, personagem ou canal de terceiros em fala, título, etapa ou desenho. O mundo é a Vila Quadrada, de blocos próprios.
+- Nenhuma marca, jogo, personagem ou canal de terceiros em fala, título, etapa ou desenho. O mundo é o Bairro Bloco, de blocos próprios.
 
 ## Orçamento de palavras (duração 45–55 s)
 

@@ -5,7 +5,7 @@ Só o contrato está definido aqui; o adaptador ainda não está implementado.
 
 ## Entrada
 - `episodios/EPxxx/roteiro.json` (`Roteiro`: `falas` com `id`, `quem`, `texto`).
-- Mapa personagem → `voice_id`, em arquivo de configuração do estúdio: `narrador`, `mae`, `filho`, `pai`, `vo`.
+- Mapa personagem → `voice_id`, em arquivo de configuração do estúdio: `narrador`, `mae`, `filho`, `pai`, `vo`, `leo`.
 
 ## Chave
 A chave vem **somente** da variável de ambiente `ELEVENLABS_API_KEY`. Nunca no código, em arquivo versionado ou em argumento de linha de comando.

@@ -1,9 +1,10 @@
 import type { Personagem } from "../motor/tipos";
 import { TEXTO, TINTA } from "./estilo";
 
-export const NOMES: Record<Personagem, string> = { mae: "DONA NEIDE", filho: "CAIO", pai: "SEU ZÉ", vo: "VÓ DITA" };
-const FUNDO: Record<Personagem, string> = { mae: "#ffe3e7", filho: "#cfe9ff", pai: "#fff1c9", vo: "#efe3ff" };
-const COR_NOME: Record<Personagem, string> = { mae: "#c23049", filho: "#3B5BA9", pai: "#9a6a00", vo: "#6b3fb8" };
+export const NOMES: Record<Personagem, string> = { mae: "DONA KÁTIA", filho: "CAIO", pai: "SEU KUBO", vo: "VÓ DITA", leo: "LEO" };
+// fundo e cor do nome seguem a roupa de cada um (paleta Os Kubo)
+const FUNDO: Record<Personagem, string> = { mae: "#EDE4FF", filho: "#FFF3B8", pai: "#D5F5E8", vo: "#FFE0EF", leo: "#D2F4EF" };
+const COR_NOME: Record<Personagem, string> = { mae: "#6D3FD8", filho: "#B07A00", pai: "#0B7F5A", vo: "#C2307C", leo: "#0D8F84" };
 
 const LARGURA = 1080;
 const MARGEM = 90;

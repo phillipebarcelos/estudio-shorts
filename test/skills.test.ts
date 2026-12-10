@@ -169,7 +169,7 @@ describe("decupar-planos: vocabulário = registro", () => {
   ];
   for (const [rotulo, esperado] of casos) test(rotulo, () => expect(lista(rotulo)).toEqual([...esperado].sort()));
 
-  test("todos os personagens têm o mesmo vocabulário (a lista vale para os 4)", () => {
+  test("todos os personagens têm o mesmo vocabulário (a lista vale para todos)", () => {
     for (const f of Object.values(BIBLIOTECA.personagens)) {
       expect(f.expressoes).toEqual(ficha.expressoes);
       expect(f.poses).toEqual(ficha.poses);

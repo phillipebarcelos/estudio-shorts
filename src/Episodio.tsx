@@ -1,3 +1,4 @@
+import { useFonte } from "./texto/fonte";
 import { useMemo } from "react";
 import { AbsoluteFill, Audio, getStaticFiles, spring, staticFile, useCurrentFrame } from "remotion";
 import type { Episodio as DadosEpisodio, Personagem as IdPersonagem } from "./motor/tipos";
@@ -40,6 +41,7 @@ function inicioDoCarimbo(planos: PlanoResolvido[], p: PlanoResolvido): number {
 }
 
 export const Episodio: React.FC<{ ep: DadosEpisodio }> = ({ ep }) => {
+  useFonte();
   const quadro = useCurrentFrame();
   const r = useMemo(() => {
     const planos = resolverPlanos(ep.planos, ep.linha);
