@@ -1,0 +1,773 @@
+{
+    "falas":  [
+                  {
+                      "id":  "n1",
+                      "quem":  "narrador",
+                      "texto":  "Na minha cidade, quem joga videogame vira personagem do jogo.",
+                      "arquivo":  "voz/n1.wav",
+                      "inicio":  0.15,
+                      "duracao":  3.812,
+                      "palavras":  [
+                                       {
+                                           "texto":  "Na",
+                                           "inicio":  0.076
+                                       },
+                                       {
+                                           "texto":  "minha",
+                                           "inicio":  0.203
+                                       },
+                                       {
+                                           "texto":  "cidade",
+                                           "inicio":  0.433
+                                       },
+                                       {
+                                           "texto":  "quem",
+                                           "inicio":  1.247
+                                       },
+                                       {
+                                           "texto":  "joga",
+                                           "inicio":  1.506
+                                       },
+                                       {
+                                           "texto":  "videogame",
+                                           "inicio":  1.848
+                                       },
+                                       {
+                                           "texto":  "vira",
+                                           "inicio":  2.504
+                                       },
+                                       {
+                                           "texto":  "personagem",
+                                           "inicio":  2.812
+                                       },
+                                       {
+                                           "texto":  "do",
+                                           "inicio":  3.54
+                                       },
+                                       {
+                                           "texto":  "jogo",
+                                           "inicio":  3.662
+                                       }
+                                   ]
+                  },
+                  {
+                      "id":  "f1",
+                      "quem":  "filho",
+                      "texto":  "Mãe, só mais uma partida!",
+                      "arquivo":  "voz/f1.wav",
+                      "inicio":  4.082,
+                      "duracao":  2.207,
+                      "palavras":  [
+                                       {
+                                           "texto":  "Mãe",
+                                           "inicio":  0.087
+                                       },
+                                       {
+                                           "texto":  "só",
+                                           "inicio":  0.633
+                                       },
+                                       {
+                                           "texto":  "mais",
+                                           "inicio":  0.909
+                                       },
+                                       {
+                                           "texto":  "uma",
+                                           "inicio":  1.294
+                                       },
+                                       {
+                                           "texto":  "partida",
+                                           "inicio":  1.519
+                                       }
+                                   ]
+                  },
+                  {
+                      "id":  "m1",
+                      "quem":  "mae",
+                      "texto":  "Me dá esse controle, deixa eu ver esse negócio.",
+                      "arquivo":  "voz/m1.wav",
+                      "inicio":  6.409,
+                      "duracao":  3,
+                      "palavras":  [
+                                       {
+                                           "texto":  "Me",
+                                           "inicio":  0.083
+                                       },
+                                       {
+                                           "texto":  "dá",
+                                           "inicio":  0.209
+                                       },
+                                       {
+                                           "texto":  "esse",
+                                           "inicio":  0.399
+                                       },
+                                       {
+                                           "texto":  "controle",
+                                           "inicio":  0.678
+                                       },
+                                       {
+                                           "texto":  "deixa",
+                                           "inicio":  1.585
+                                       },
+                                       {
+                                           "texto":  "eu",
+                                           "inicio":  2.023
+                                       },
+                                       {
+                                           "texto":  "ver",
+                                           "inicio":  2.195
+                                       },
+                                       {
+                                           "texto":  "esse",
+                                           "inicio":  2.404
+                                       },
+                                       {
+                                           "texto":  "negócio",
+                                           "inicio":  2.672
+                                       }
+                                   ]
+                  },
+                  {
+                      "id":  "n2",
+                      "quem":  "narrador",
+                      "texto":  "Dia um: ela aperta um botão e fica toda colorida.",
+                      "arquivo":  "voz/n2.wav",
+                      "inicio":  9.529,
+                      "duracao":  3.353,
+                      "palavras":  [
+                                       {
+                                           "texto":  "Dia",
+                                           "inicio":  0.089
+                                       },
+                                       {
+                                           "texto":  "um",
+                                           "inicio":  0.399
+                                       },
+                                       {
+                                           "texto":  "ela",
+                                           "inicio":  0.852
+                                       },
+                                       {
+                                           "texto":  "aperta",
+                                           "inicio":  1.102
+                                       },
+                                       {
+                                           "texto":  "um",
+                                           "inicio":  1.656
+                                       },
+                                       {
+                                           "texto":  "botão",
+                                           "inicio":  1.782
+                                       },
+                                       {
+                                           "texto":  "e",
+                                           "inicio":  2.241
+                                       },
+                                       {
+                                           "texto":  "fica",
+                                           "inicio":  2.334
+                                       },
+                                       {
+                                           "texto":  "toda",
+                                           "inicio":  2.782
+                                       },
+                                       {
+                                           "texto":  "colorida",
+                                           "inicio":  3.154
+                                       }
+                                   ]
+                  },
+                  {
+                      "id":  "m2",
+                      "quem":  "mae",
+                      "texto":  "Ninguém me avisou que esse jogo pintava a gente!",
+                      "arquivo":  "voz/m2.wav",
+                      "inicio":  13.002,
+                      "duracao":  2.9,
+                      "palavras":  [
+                                       {
+                                           "texto":  "Ninguém",
+                                           "inicio":  0.083
+                                       },
+                                       {
+                                           "texto":  "me",
+                                           "inicio":  0.542
+                                       },
+                                       {
+                                           "texto":  "avisou",
+                                           "inicio":  0.674
+                                       },
+                                       {
+                                           "texto":  "que",
+                                           "inicio":  1.161
+                                       },
+                                       {
+                                           "texto":  "esse",
+                                           "inicio":  1.312
+                                       },
+                                       {
+                                           "texto":  "jogo",
+                                           "inicio":  1.611
+                                       },
+                                       {
+                                           "texto":  "pintava",
+                                           "inicio":  2.004
+                                       },
+                                       {
+                                           "texto":  "a",
+                                           "inicio":  2.585
+                                       },
+                                       {
+                                           "texto":  "gente",
+                                           "inicio":  2.674
+                                       }
+                                   ]
+                  },
+                  {
+                      "id":  "n3",
+                      "quem":  "narrador",
+                      "texto":  "Dia dois: ela pula em tudo que vê.",
+                      "arquivo":  "voz/n3.wav",
+                      "inicio":  16.022,
+                      "duracao":  2.464,
+                      "palavras":  [
+                                       {
+                                           "texto":  "Dia",
+                                           "inicio":  0.089
+                                       },
+                                       {
+                                           "texto":  "dois",
+                                           "inicio":  0.413
+                                       },
+                                       {
+                                           "texto":  "ela",
+                                           "inicio":  1.094
+                                       },
+                                       {
+                                           "texto":  "pula",
+                                           "inicio":  1.341
+                                       },
+                                       {
+                                           "texto":  "em",
+                                           "inicio":  1.675
+                                       },
+                                       {
+                                           "texto":  "tudo",
+                                           "inicio":  1.818
+                                       },
+                                       {
+                                           "texto":  "que",
+                                           "inicio":  2.164
+                                       },
+                                       {
+                                           "texto":  "vê",
+                                           "inicio":  2.35
+                                       }
+                                   ]
+                  },
+                  {
+                      "id":  "m3",
+                      "quem":  "mae",
+                      "texto":  "Já pulei no sofá, na mesa e no portão!",
+                      "arquivo":  "voz/m3.wav",
+                      "inicio":  18.606,
+                      "duracao":  2.749,
+                      "palavras":  [
+                                       {
+                                           "texto":  "Já",
+                                           "inicio":  0.091
+                                       },
+                                       {
+                                           "texto":  "pulei",
+                                           "inicio":  0.275
+                                       },
+                                       {
+                                           "texto":  "no",
+                                           "inicio":  0.66
+                                       },
+                                       {
+                                           "texto":  "sofá",
+                                           "inicio":  0.78
+                                       },
+                                       {
+                                           "texto":  "na",
+                                           "inicio":  1.584
+                                       },
+                                       {
+                                           "texto":  "mesa",
+                                           "inicio":  1.759
+                                       },
+                                       {
+                                           "texto":  "e",
+                                           "inicio":  2.233
+                                       },
+                                       {
+                                           "texto":  "no",
+                                           "inicio":  2.314
+                                       },
+                                       {
+                                           "texto":  "portão",
+                                           "inicio":  2.442
+                                       }
+                                   ]
+                  },
+                  {
+                      "id":  "n4",
+                      "quem":  "narrador",
+                      "texto":  "Dia três: o pai resolve jogar também.",
+                      "arquivo":  "voz/n4.wav",
+                      "inicio":  21.475,
+                      "duracao":  2.782,
+                      "palavras":  [
+                                       {
+                                           "texto":  "Dia",
+                                           "inicio":  0.089
+                                       },
+                                       {
+                                           "texto":  "três",
+                                           "inicio":  0.408
+                                       },
+                                       {
+                                           "texto":  "o",
+                                           "inicio":  1.143
+                                       },
+                                       {
+                                           "texto":  "pai",
+                                           "inicio":  1.242
+                                       },
+                                       {
+                                           "texto":  "resolve",
+                                           "inicio":  1.55
+                                       },
+                                       {
+                                           "texto":  "jogar",
+                                           "inicio":  2.143
+                                       },
+                                       {
+                                           "texto":  "também.",
+                                           "inicio":  2.562
+                                       }
+                                   ]
+                  },
+                  {
+                      "id":  "p1",
+                      "quem":  "pai",
+                      "texto":  "Deixa comigo, eu era fera na minha época.",
+                      "arquivo":  "voz/p1.wav",
+                      "inicio":  24.377,
+                      "duracao":  4.261,
+                      "palavras":  [
+                                       {
+                                           "texto":  "Deixa",
+                                           "inicio":  0.133
+                                       },
+                                       {
+                                           "texto":  "comigo",
+                                           "inicio":  0.785
+                                       },
+                                       {
+                                           "texto":  "eu",
+                                           "inicio":  2.028
+                                       },
+                                       {
+                                           "texto":  "era",
+                                           "inicio":  2.25
+                                       },
+                                       {
+                                           "texto":  "fera",
+                                           "inicio":  2.647
+                                       },
+                                       {
+                                           "texto":  "na",
+                                           "inicio":  3.245
+                                       },
+                                       {
+                                           "texto":  "minha",
+                                           "inicio":  3.458
+                                       },
+                                       {
+                                           "texto":  "época",
+                                           "inicio":  3.902
+                                       }
+                                   ]
+                  },
+                  {
+                      "id":  "n5",
+                      "quem":  "narrador",
+                      "texto":  "Ele vira gigante e não cabe mais na rua.",
+                      "arquivo":  "voz/n5.wav",
+                      "inicio":  28.758,
+                      "duracao":  2.625,
+                      "palavras":  [
+                                       {
+                                           "texto":  "Ele",
+                                           "inicio":  0.086
+                                       },
+                                       {
+                                           "texto":  "vira",
+                                           "inicio":  0.304
+                                       },
+                                       {
+                                           "texto":  "gigante",
+                                           "inicio":  0.633
+                                       },
+                                       {
+                                           "texto":  "e",
+                                           "inicio":  1.294
+                                       },
+                                       {
+                                           "texto":  "não",
+                                           "inicio":  1.375
+                                       },
+                                       {
+                                           "texto":  "cabe",
+                                           "inicio":  1.598
+                                       },
+                                       {
+                                           "texto":  "mais",
+                                           "inicio":  1.958
+                                       },
+                                       {
+                                           "texto":  "na",
+                                           "inicio":  2.314
+                                       },
+                                       {
+                                           "texto":  "rua",
+                                           "inicio":  2.453
+                                       }
+                                   ]
+                  },
+                  {
+                      "id":  "n6",
+                      "quem":  "narrador",
+                      "texto":  "Dia quatro: a vó descobre o modo difícil.",
+                      "arquivo":  "voz/n6.wav",
+                      "inicio":  31.503,
+                      "duracao":  2.934,
+                      "palavras":  [
+                                       {
+                                           "texto":  "Dia",
+                                           "inicio":  0.089
+                                       },
+                                       {
+                                           "texto":  "quatro",
+                                           "inicio":  0.399
+                                       },
+                                       {
+                                           "texto":  "a",
+                                           "inicio":  1.173
+                                       },
+                                       {
+                                           "texto":  "vó",
+                                           "inicio":  1.281
+                                       },
+                                       {
+                                           "texto":  "descobre",
+                                           "inicio":  1.459
+                                       },
+                                       {
+                                           "texto":  "o",
+                                           "inicio":  2.121
+                                       },
+                                       {
+                                           "texto":  "modo",
+                                           "inicio":  2.191
+                                       },
+                                       {
+                                           "texto":  "difícil",
+                                           "inicio":  2.534
+                                       }
+                                   ]
+                  },
+                  {
+                      "id":  "v1",
+                      "quem":  "vo",
+                      "texto":  "Modo difícil é criar três filhos, meu bem.",
+                      "arquivo":  "voz/v1.wav",
+                      "inicio":  34.557,
+                      "duracao":  7.047,
+                      "palavras":  [
+                                       {
+                                           "texto":  "Modo",
+                                           "inicio":  0.204
+                                       },
+                                       {
+                                           "texto":  "difícil",
+                                           "inicio":  0.993
+                                       },
+                                       {
+                                           "texto":  "é",
+                                           "inicio":  2.622
+                                       },
+                                       {
+                                           "texto":  "criar",
+                                           "inicio":  2.846
+                                       },
+                                       {
+                                           "texto":  "três",
+                                           "inicio":  3.764
+                                       },
+                                       {
+                                           "texto":  "filhos",
+                                           "inicio":  4.572
+                                       },
+                                       {
+                                           "texto":  "meu",
+                                           "inicio":  6.369
+                                       },
+                                       {
+                                           "texto":  "bem",
+                                           "inicio":  6.897
+                                       }
+                                   ]
+                  },
+                  {
+                      "id":  "n7",
+                      "quem":  "narrador",
+                      "texto":  "E congela o pai só com o olhar.",
+                      "arquivo":  "voz/n7.wav",
+                      "inicio":  41.725,
+                      "duracao":  2.128,
+                      "palavras":  [
+                                       {
+                                           "texto":  "E",
+                                           "inicio":  0.089
+                                       },
+                                       {
+                                           "texto":  "congela",
+                                           "inicio":  0.165
+                                       },
+                                       {
+                                           "texto":  "o",
+                                           "inicio":  0.728
+                                       },
+                                       {
+                                           "texto":  "pai",
+                                           "inicio":  0.788
+                                       },
+                                       {
+                                           "texto":  "só",
+                                           "inicio":  1.074
+                                       },
+                                       {
+                                           "texto":  "com",
+                                           "inicio":  1.348
+                                       },
+                                       {
+                                           "texto":  "o",
+                                           "inicio":  1.568
+                                       },
+                                       {
+                                           "texto":  "olhar",
+                                           "inicio":  1.652
+                                       }
+                                   ]
+                  },
+                  {
+                      "id":  "n8",
+                      "quem":  "narrador",
+                      "texto":  "Dia cinco: três da manhã, ninguém larga o controle.",
+                      "arquivo":  "voz/n8.wav",
+                      "inicio":  43.973,
+                      "duracao":  3.393,
+                      "palavras":  [
+                                       {
+                                           "texto":  "Dia",
+                                           "inicio":  0.089
+                                       },
+                                       {
+                                           "texto":  "cinco",
+                                           "inicio":  0.378
+                                       },
+                                       {
+                                           "texto":  "três",
+                                           "inicio":  1.198
+                                       },
+                                       {
+                                           "texto":  "da",
+                                           "inicio":  1.511
+                                       },
+                                       {
+                                           "texto":  "manhã",
+                                           "inicio":  1.639
+                                       },
+                                       {
+                                           "texto":  "ninguém",
+                                           "inicio":  2.266
+                                       },
+                                       {
+                                           "texto":  "larga",
+                                           "inicio":  2.727
+                                       },
+                                       {
+                                           "texto":  "o",
+                                           "inicio":  3.153
+                                       },
+                                       {
+                                           "texto":  "controle",
+                                           "inicio":  3.212
+                                       }
+                                   ]
+                  },
+                  {
+                      "id":  "f2",
+                      "quem":  "filho",
+                      "texto":  "Mãe, vai dormir, amanhã você trabalha!",
+                      "arquivo":  "voz/f2.wav",
+                      "inicio":  47.486,
+                      "duracao":  2.783,
+                      "palavras":  [
+                                       {
+                                           "texto":  "Mãe",
+                                           "inicio":  0.087
+                                       },
+                                       {
+                                           "texto":  "vai",
+                                           "inicio":  0.633
+                                       },
+                                       {
+                                           "texto":  "dormir",
+                                           "inicio":  0.894
+                                       },
+                                       {
+                                           "texto":  "amanhã",
+                                           "inicio":  1.639
+                                       },
+                                       {
+                                           "texto":  "você",
+                                           "inicio":  2.058
+                                       },
+                                       {
+                                           "texto":  "trabalha",
+                                           "inicio":  2.377
+                                       }
+                                   ]
+                  },
+                  {
+                      "id":  "m4",
+                      "quem":  "mae",
+                      "texto":  "Só mais uma partida, filho.",
+                      "arquivo":  "voz/m4.wav",
+                      "inicio":  50.389,
+                      "duracao":  2.345,
+                      "palavras":  [
+                                       {
+                                           "texto":  "Só",
+                                           "inicio":  0.093
+                                       },
+                                       {
+                                           "texto":  "mais",
+                                           "inicio":  0.356
+                                       },
+                                       {
+                                           "texto":  "uma",
+                                           "inicio":  0.743
+                                       },
+                                       {
+                                           "texto":  "partida",
+                                           "inicio":  0.967
+                                       },
+                                       {
+                                           "texto":  "filho",
+                                           "inicio":  1.907
+                                       }
+                                   ]
+                  },
+                  {
+                      "id":  "f3",
+                      "quem":  "filho",
+                      "texto":  "Se inscreve, antes que a vó vire o chefão final!",
+                      "arquivo":  "voz/f3.wav",
+                      "inicio":  52.854,
+                      "duracao":  3.062,
+                      "palavras":  [
+                                       {
+                                           "texto":  "Se",
+                                           "inicio":  0.089
+                                       },
+                                       {
+                                           "texto":  "inscreve",
+                                           "inicio":  0.293
+                                       },
+                                       {
+                                           "texto":  "antes",
+                                           "inicio":  1.281
+                                       },
+                                       {
+                                           "texto":  "que",
+                                           "inicio":  1.68
+                                       },
+                                       {
+                                           "texto":  "a",
+                                           "inicio":  1.798
+                                       },
+                                       {
+                                           "texto":  "vó",
+                                           "inicio":  1.887
+                                       },
+                                       {
+                                           "texto":  "vire",
+                                           "inicio":  2.066
+                                       },
+                                       {
+                                           "texto":  "o",
+                                           "inicio":  2.383
+                                       },
+                                       {
+                                           "texto":  "chefão",
+                                           "inicio":  2.449
+                                       },
+                                       {
+                                           "texto":  "final",
+                                           "inicio":  2.906
+                                       }
+                                   ]
+                  },
+                  {
+                      "id":  "f4",
+                      "quem":  "filho",
+                      "texto":  "Comenta CONTROLE se na sua casa também é assim!",
+                      "arquivo":  "voz/f4.wav",
+                      "inicio":  56.036,
+                      "duracao":  2.933,
+                      "palavras":  [
+                                       {
+                                           "texto":  "Comenta",
+                                           "inicio":  0.087
+                                       },
+                                       {
+                                           "texto":  "CONTROLE",
+                                           "inicio":  0.628
+                                       },
+                                       {
+                                           "texto":  "se",
+                                           "inicio":  1.225
+                                       },
+                                       {
+                                           "texto":  "na",
+                                           "inicio":  1.394
+                                       },
+                                       {
+                                           "texto":  "sua",
+                                           "inicio":  1.528
+                                       },
+                                       {
+                                           "texto":  "casa",
+                                           "inicio":  1.82
+                                       },
+                                       {
+                                           "texto":  "também",
+                                           "inicio":  2.265
+                                       },
+                                       {
+                                           "texto":  "é",
+                                           "inicio":  2.7
+                                       },
+                                       {
+                                           "texto":  "assim",
+                                           "inicio":  2.778
+                                       }
+                                   ]
+                  }
+              ],
+    "total":  59.569
+}

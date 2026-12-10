@@ -20,6 +20,7 @@
 - Voz de rascunho: Microsoft Maria Desktop, **gerada em 22.050 Hz** (em 44,1 kHz o tempo das palavras vem dobrado).
 - A chave da ElevenLabs vem de variável de ambiente (`ELEVENLABS_API_KEY`), nunca do código.
 - Elenco: Mãe (Dona Neide), Filho (Caio, 10), Pai (Seu Zé), Vó (Vó Dita); narrador fora da tela; cidade "Vila Quadrada"; cenários v1: casa, rua, praça.
+  > **Atualizado em 09/12/2026:** o elenco virou "Os Kubo" (Dona Kátia, Caio, Seu Kubo, Vó Dita e Leo, cidade Bairro Bloco), redesenhado no estilo da identidade do canal. O spec (seção 1, "Elenco e cidade") é a referência; este plano fica como registro do que foi executado.
 - Nada de Roblox/Minecraft (ou arte de terceiros) em falas, títulos ou desenho.
 - O FFmpeg do Remotion é reduzido: medições de áudio são feitas em TypeScript sobre WAV, nunca com filtros do FFmpeg.
 - Episódio novo nunca exige editar componente: o que falta vira tarefa da skill `ampliar-biblioteca`.

@@ -15,22 +15,27 @@ O teste mostrou que o caminho técnico funciona: animação em código com Remot
 
 ### O canal [decidido]
 - **Formato:** "Na minha cidade, quem [faz X], [consequência absurda]". A premissa é o título e a primeira frase; depois vem uma **escalada em 5 etapas**, uma virada no fim e o pedido de comentário de uma palavra.
-- **Elenco fixo:** uma família brasileira de blocos vivendo numa cidade de regras absurdas, com humor de família brasileira.
+- **Elenco fixo:** **Os Kubo**, "a família mais quadrada do Brasil": uma família brasileira de blocos vivendo numa cidade de regras absurdas, com humor de família brasileira.
 - **Série numerada:** EP001, EP002…
 - Idioma pt-BR; publicação no YouTube Shorts e o mesmo arquivo no Instagram Reels.
 - **Não marcado como "conteúdo para crianças"** no YouTube [decidido]. O público é a família inteira, com piada em duas camadas (criança e adulto). Os roteiros evitam linguagem e temas voltados a crianças pequenas. O YouTube pode reclassificar pelo conteúdo, então o checklist de publicação lembra de conferir isso.
 - **Pedido de inscrição só dentro da história** [decidido]: nunca como interrupção. No máximo um por episódio, falado por um personagem como parte da piada, no último quarto do vídeo (como os vídeos de referência, em que o pedido vira piada, às vezes com "prêmio").
 
-### Elenco e cidade [decidido: proposta aprovada]
-| Personagem | Papel | Marca visual | Voz (rascunho) |
-|---|---|---|---|
-| **Mãe** (Dona Neide) | Protagonista na maioria dos episódios; frases de mãe brasileira | Coque, camisa rosa (a mãe do teste) | Maria, tom alto |
-| **Filho** (Caio, 10 anos) | Quem sofre ou aproveita a regra; cúmplice do público | Boné, camiseta azul | Maria, tom bem alto |
-| **Pai** (Seu Zé) | Escada cômica; tenta driblar as regras | Bigode, regata, chinelo | Maria, tom grave |
-| **Vó** (Vó Dita) | Aparição curta; sempre sabe algo da cidade | Cabelo branco, óculos | Maria, tom médio e lento |
-| **Narrador** | Fora da tela, 1ª pessoa ("Na minha cidade…"), é a "voz do canal" | — | Maria neutra agora; **voz clonada do dono** na publicação |
+### Elenco e cidade [decidido: identidade "Os Kubo", 09/12/2026]
+O canal se chama **Os Kubo**. A identidade visual do dono (`C:\Projetos\TesteGame\fontes`: bonecos, identidade, banner e avatar) é o **modelo de estilo** dos personagens; o estúdio redesenha a família nesse estilo em SVG, sem precisar ser igual.
 
-- **Cidade:** "Vila Quadrada" [proposta]: mundo de blocos próprio, sem marcas de terceiros.
+| Personagem (id) | Papel | Marca visual | Voz (rascunho) |
+|---|---|---|---|
+| **Mãe**, Dona Kátia (`mae`) | Protagonista na maioria dos episódios; frases de mãe brasileira | Coque com presilha roxa, brincos, vestido roxo florido, avental lilás, chinelo | Maria, tom alto |
+| **Filho**, Caio, 10 anos (`filho`) | Quem sofre ou aproveita a regra; cúmplice do público; avatar do canal | Boné vermelho virado para trás, moletom amarelo, bermuda jeans, tênis azul | Maria, tom bem alto |
+| **Pai**, Seu Kubo (`pai`) | Escada cômica; tenta driblar as regras | Têmporas grisalhas, óculos, bigodão, olhar de sono, polo verde, cinto, relógio, meia com sandália | Maria, tom grave |
+| **Vó**, Vó Dita (`vo`) | Aparição curta; sempre sabe algo da cidade | Cabelo branco fofo, óculos redondos, colar de pérolas, casaquinho rosa, saia longa | Maria, tom bem grave e médio |
+| **Irmãozinho**, Leo (`leo`) | Bebê da casa; fala uma ou duas palavras; reação visual | Cabelo bagunçado, chupeta azul, camiseta listrada verde-água | Maria, tom bem alto e lento |
+| **Narrador** | Fora da tela, 1ª pessoa ("Na minha cidade…"), é a "voz do canal". **Não é o Filho** [decidido] | — | Maria neutra agora; **voz clonada do dono** na publicação |
+
+- **Coadjuvantes** [decidido]: quando a história pede alguém de fora da família (vizinho, professora, entregador…), ele é criado pela skill `ampliar-biblioteca` com as mesmas peças de desenho (cabelo, roupa, pés, traços do rosto, cores), com uma cor e um traço marcante próprios.
+- **Estilo visual** [decidido]: cabeças quadradas de cantos arredondados (cerca de 40% da altura), contorno grosso Preto Traço `#111827`, sombra em dois tons, olhos grandes com brilho, bochechas rosadas, orelhas. Paleta: Amarelo Solar `#FFD60A`, Azul Cobalto `#1D63FF`, Vermelho Tomate `#FF3B30`, Verde Esmeralda `#10B981`, Roxo Mãe `#8B5CF6`. Textos em **Fredoka** 700 (SIL OFL, guardada em `public/fontes`).
+- **Cidade:** **Bairro Bloco** [decidido]: mundo de blocos próprio, sem marcas de terceiros.
 - **Cenários da v1:** casa (sala e cozinha), rua com casas, praça. Novos cenários entram conforme os episódios pedirem.
 
 ---
@@ -96,7 +101,7 @@ estudio-shorts/
   src/
     Root.tsx              registra uma composição por episódio (id = "EP001"...)
     motor/                lista de planos, câmera, resolução "plano entra na palavra", efeitos derivados
-    personagens/          Mae, Filho, Pai, Vo: expressões e poses por props (padrão do teste)
+    personagens/          fichas (mae, filho, pai, vo, leo) montadas com peças: Rosto, Cabelo, Corpo, Forma
     cenarios/             Casa, Rua, Praca + objetos (props) reutilizáveis
     texto/                pergunta/premissa, carimbo "DIA X", balões, legenda palavra a palavra
     verificacao/          boletim (critérios e alvos)
@@ -121,7 +126,7 @@ estudio-shorts/
 ### 5.3 Contratos de dados [proposta]
 Os episódios são **dados**, para que as skills escrevam JSON validado e não código:
 
-- **`roteiro.json`**: `{ premissa, etapas: [5 itens], virada, final, falas: [{ id, quem: narrador|mae|filho|pai|vo, texto, emocao }] }`. A primeira fala é a premissa, dita pelo narrador. A última é "Comenta <PALAVRA>…".
+- **`roteiro.json`**: `{ premissa, etapas: [5 itens], virada, final, falas: [{ id, quem: narrador|mae|filho|pai|vo|leo, texto, emocao }] }`. A primeira fala é a premissa, dita pelo narrador. A última é "Comenta <PALAVRA>…".
 - **`linha.json`** (gerada pela voz, idêntica para rascunho e ElevenLabs): `{ falas: [{ id, quem, texto, arquivo, inicio, duracao, palavras: [{ texto, inicio }] }], total }`.
 - **`planos.json`**: lista de `{ em: { fala, palavra? }, cenario, cam: { alvo: rosto:<personagem> | corpo:<personagem> | grupo | fixo, z, x?, y? }, elenco: { <personagem>: { expr, pose, posicao } }, carimbo?, tremor?, semEmpurrao?, efeitoExtra? }`. O motor valida o arquivo (personagem, expressão e cenário precisam existir) e falha com mensagem clara.
 - **Vocabulário de ações em dados** [decidido]. Cada plano pode ter `acoes: [{ quem, tipo, em?: { fala, palavra }, duracao?, ate?, variante? }]` e `objetos: [{ id, tipo, posicao, aparece?, some? }]`. Tipos de ação da v1:
@@ -216,7 +221,7 @@ Ciclo 2 (v2, fora deste plano): `analisar-metricas`, que recebe um print ou os n
 
 ## 8. O que fica a cargo de quem constrói
 
-- Arquitetura interna dos componentes, desenho exato dos novos personagens e cenários (dentro do estilo de blocos do teste).
+- Arquitetura interna dos componentes, desenho exato dos novos personagens e cenários (dentro do estilo "Os Kubo" da seção 1).
 - Desenho dos sons e da trilha, desde que gerados em código.
 - Implementação do LUFS (BS.1770) e do limitador.
 - Nomes de scripts, organização de testes e validação de JSON.
