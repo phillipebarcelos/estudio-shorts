@@ -1,0 +1,643 @@
+{
+    "falas":  [
+                  {
+                      "id":  "n1",
+                      "quem":  "narrador",
+                      "texto":  "Nessa cidade, quem espalha fofoca começa a girar e não para.",
+                      "arquivo":  "voz/n1.wav",
+                      "inicio":  0.15,
+                      "duracao":  3.844,
+                      "palavras":  [
+                                       {
+                                           "texto":  "Nessa",
+                                           "inicio":  0.081
+                                       },
+                                       {
+                                           "texto":  "cidade",
+                                           "inicio":  0.4
+                                       },
+                                       {
+                                           "texto":  "quem",
+                                           "inicio":  1.2
+                                       },
+                                       {
+                                           "texto":  "espalha",
+                                           "inicio":  1.434
+                                       },
+                                       {
+                                           "texto":  "fofoca",
+                                           "inicio":  1.885
+                                       },
+                                       {
+                                           "texto":  "começa",
+                                           "inicio":  2.477
+                                       },
+                                       {
+                                           "texto":  "a",
+                                           "inicio":  3.014
+                                       },
+                                       {
+                                           "texto":  "girar",
+                                           "inicio":  3.072
+                                       },
+                                       {
+                                           "texto":  "e",
+                                           "inicio":  3.405
+                                       },
+                                       {
+                                           "texto":  "não",
+                                           "inicio":  3.476
+                                       },
+                                       {
+                                           "texto":  "para",
+                                           "inicio":  3.694
+                                       }
+                                   ]
+                  },
+                  {
+                      "id":  "v1",
+                      "quem":  "vo",
+                      "texto":  "Nem te conto o que eu ouvi!",
+                      "arquivo":  "voz/v1.wav",
+                      "inicio":  4.114,
+                      "duracao":  2.769,
+                      "palavras":  [
+                                       {
+                                           "texto":  "Nem",
+                                           "inicio":  0.128
+                                       },
+                                       {
+                                           "texto":  "te",
+                                           "inicio":  0.48
+                                       },
+                                       {
+                                           "texto":  "conto",
+                                           "inicio":  0.747
+                                       },
+                                       {
+                                           "texto":  "o",
+                                           "inicio":  1.429
+                                       },
+                                       {
+                                           "texto":  "que",
+                                           "inicio":  1.527
+                                       },
+                                       {
+                                           "texto":  "eu",
+                                           "inicio":  1.746
+                                       },
+                                       {
+                                           "texto":  "ouvi",
+                                           "inicio":  1.983
+                                       }
+                                   ]
+                  },
+                  {
+                      "id":  "m1",
+                      "quem":  "mae",
+                      "texto":  "Conta logo que o feijão queima!",
+                      "arquivo":  "voz/m1.wav",
+                      "inicio":  7.003,
+                      "duracao":  2.072,
+                      "palavras":  [
+                                       {
+                                           "texto":  "Conta",
+                                           "inicio":  0.087
+                                       },
+                                       {
+                                           "texto":  "logo",
+                                           "inicio":  0.501
+                                       },
+                                       {
+                                           "texto":  "que",
+                                           "inicio":  0.887
+                                       },
+                                       {
+                                           "texto":  "o",
+                                           "inicio":  1.021
+                                       },
+                                       {
+                                           "texto":  "feijão",
+                                           "inicio":  1.07
+                                       },
+                                       {
+                                           "texto":  "queima",
+                                           "inicio":  1.542
+                                       }
+                                   ]
+                  },
+                  {
+                      "id":  "n2",
+                      "quem":  "narrador",
+                      "texto":  "Dia um: a vó conta e dá uma voltinha.",
+                      "arquivo":  "voz/n2.wav",
+                      "inicio":  9.195,
+                      "duracao":  2.548,
+                      "palavras":  [
+                                       {
+                                           "texto":  "Dia",
+                                           "inicio":  0.089
+                                       },
+                                       {
+                                           "texto":  "um",
+                                           "inicio":  0.399
+                                       },
+                                       {
+                                           "texto":  "a",
+                                           "inicio":  0.853
+                                       },
+                                       {
+                                           "texto":  "vó",
+                                           "inicio":  0.963
+                                       },
+                                       {
+                                           "texto":  "conta",
+                                           "inicio":  1.143
+                                       },
+                                       {
+                                           "texto":  "e",
+                                           "inicio":  1.605
+                                       },
+                                       {
+                                           "texto":  "dá",
+                                           "inicio":  1.694
+                                       },
+                                       {
+                                           "texto":  "uma",
+                                           "inicio":  1.873
+                                       },
+                                       {
+                                           "texto":  "voltinha",
+                                           "inicio":  2.059
+                                       }
+                                   ]
+                  },
+                  {
+                      "id":  "v2",
+                      "quem":  "vo",
+                      "texto":  "Ué, a cozinha tá rodando?",
+                      "arquivo":  "voz/v2.wav",
+                      "inicio":  11.863,
+                      "duracao":  3.172,
+                      "palavras":  [
+                                       {
+                                           "texto":  "Ué",
+                                           "inicio":  0.134
+                                       },
+                                       {
+                                           "texto":  "a",
+                                           "inicio":  0.904
+                                       },
+                                       {
+                                           "texto":  "cozinha",
+                                           "inicio":  1.046
+                                       },
+                                       {
+                                           "texto":  "tá",
+                                           "inicio":  1.935
+                                       },
+                                       {
+                                           "texto":  "rodando",
+                                           "inicio":  2.19
+                                       }
+                                   ]
+                  },
+                  {
+                      "id":  "n3",
+                      "quem":  "narrador",
+                      "texto":  "Dia dois: ela conta na praça inteira.",
+                      "arquivo":  "voz/n3.wav",
+                      "inicio":  15.155,
+                      "duracao":  2.716,
+                      "palavras":  [
+                                       {
+                                           "texto":  "Dia",
+                                           "inicio":  0.089
+                                       },
+                                       {
+                                           "texto":  "dois",
+                                           "inicio":  0.413
+                                       },
+                                       {
+                                           "texto":  "ela",
+                                           "inicio":  1.09
+                                       },
+                                       {
+                                           "texto":  "conta",
+                                           "inicio":  1.354
+                                       },
+                                       {
+                                           "texto":  "na",
+                                           "inicio":  1.761
+                                       },
+                                       {
+                                           "texto":  "praça",
+                                           "inicio":  1.912
+                                       },
+                                       {
+                                           "texto":  "inteira",
+                                           "inicio":  2.383
+                                       }
+                                   ]
+                  },
+                  {
+                      "id":  "v3",
+                      "quem":  "vo",
+                      "texto":  "Girar faz bem pra coluna!",
+                      "arquivo":  "voz/v3.wav",
+                      "inicio":  17.991,
+                      "duracao":  2.956,
+                      "palavras":  [
+                                       {
+                                           "texto":  "Girar",
+                                           "inicio":  0.134
+                                       },
+                                       {
+                                           "texto":  "faz",
+                                           "inicio":  0.751
+                                       },
+                                       {
+                                           "texto":  "bem",
+                                           "inicio":  1.239
+                                       },
+                                       {
+                                           "texto":  "pra",
+                                           "inicio":  1.65
+                                       },
+                                       {
+                                           "texto":  "coluna",
+                                           "inicio":  1.983
+                                       }
+                                   ]
+                  },
+                  {
+                      "id":  "n4",
+                      "quem":  "narrador",
+                      "texto":  "Dia três: o pai espalha no grupo.",
+                      "arquivo":  "voz/n4.wav",
+                      "inicio":  21.067,
+                      "duracao":  2.515,
+                      "palavras":  [
+                                       {
+                                           "texto":  "Dia",
+                                           "inicio":  0.089
+                                       },
+                                       {
+                                           "texto":  "três",
+                                           "inicio":  0.408
+                                       },
+                                       {
+                                           "texto":  "o",
+                                           "inicio":  1.143
+                                       },
+                                       {
+                                           "texto":  "pai",
+                                           "inicio":  1.242
+                                       },
+                                       {
+                                           "texto":  "espalha",
+                                           "inicio":  1.548
+                                       },
+                                       {
+                                           "texto":  "no",
+                                           "inicio":  2.038
+                                       },
+                                       {
+                                           "texto":  "grupo",
+                                           "inicio":  2.181
+                                       }
+                                   ]
+                  },
+                  {
+                      "id":  "p1",
+                      "quem":  "pai",
+                      "texto":  "É notícia da boa!",
+                      "arquivo":  "voz/p1.wav",
+                      "inicio":  23.702,
+                      "duracao":  2.384,
+                      "palavras":  [
+                                       {
+                                           "texto":  "É",
+                                           "inicio":  0.137
+                                       },
+                                       {
+                                           "texto":  "notícia",
+                                           "inicio":  0.261
+                                       },
+                                       {
+                                           "texto":  "da",
+                                           "inicio":  1.206
+                                       },
+                                       {
+                                           "texto":  "boa",
+                                           "inicio":  1.444
+                                       }
+                                   ]
+                  },
+                  {
+                      "id":  "n6",
+                      "quem":  "narrador",
+                      "texto":  "Dia quatro: a família inteira gira.",
+                      "arquivo":  "voz/n6.wav",
+                      "inicio":  26.206,
+                      "duracao":  2.598,
+                      "palavras":  [
+                                       {
+                                           "texto":  "Dia",
+                                           "inicio":  0.089
+                                       },
+                                       {
+                                           "texto":  "quatro",
+                                           "inicio":  0.399
+                                       },
+                                       {
+                                           "texto":  "a",
+                                           "inicio":  1.177
+                                       },
+                                       {
+                                           "texto":  "família",
+                                           "inicio":  1.267
+                                       },
+                                       {
+                                           "texto":  "inteira",
+                                           "inicio":  1.819
+                                       },
+                                       {
+                                           "texto":  "gira",
+                                           "inicio":  2.329
+                                       }
+                                   ]
+                  },
+                  {
+                      "id":  "l1",
+                      "quem":  "leo",
+                      "texto":  "De novo!",
+                      "arquivo":  "voz/l1.wav",
+                      "inicio":  28.924,
+                      "duracao":  1.093,
+                      "palavras":  [
+                                       {
+                                           "texto":  "De",
+                                           "inicio":  0.088
+                                       },
+                                       {
+                                           "texto":  "novo",
+                                           "inicio":  0.219
+                                       }
+                                   ]
+                  },
+                  {
+                      "id":  "m2",
+                      "quem":  "mae",
+                      "texto":  "Pode girar, mas a louça hoje é sua!",
+                      "arquivo":  "voz/m2.wav",
+                      "inicio":  30.137,
+                      "duracao":  2.637,
+                      "palavras":  [
+                                       {
+                                           "texto":  "Pode",
+                                           "inicio":  0.087
+                                       },
+                                       {
+                                           "texto":  "girar",
+                                           "inicio":  0.444
+                                       },
+                                       {
+                                           "texto":  "mas",
+                                           "inicio":  1.129
+                                       },
+                                       {
+                                           "texto":  "a",
+                                           "inicio":  1.388
+                                       },
+                                       {
+                                           "texto":  "louça",
+                                           "inicio":  1.482
+                                       },
+                                       {
+                                           "texto":  "hoje",
+                                           "inicio":  1.942
+                                       },
+                                       {
+                                           "texto":  "é",
+                                           "inicio":  2.293
+                                       },
+                                       {
+                                           "texto":  "sua",
+                                           "inicio":  2.407
+                                       }
+                                   ]
+                  },
+                  {
+                      "id":  "n7",
+                      "quem":  "narrador",
+                      "texto":  "Dia cinco: três da manhã, a vó gira deitada.",
+                      "arquivo":  "voz/n7.wav",
+                      "inicio":  32.894,
+                      "duracao":  3.169,
+                      "palavras":  [
+                                       {
+                                           "texto":  "Dia",
+                                           "inicio":  0.089
+                                       },
+                                       {
+                                           "texto":  "cinco",
+                                           "inicio":  0.378
+                                       },
+                                       {
+                                           "texto":  "três",
+                                           "inicio":  1.198
+                                       },
+                                       {
+                                           "texto":  "da",
+                                           "inicio":  1.511
+                                       },
+                                       {
+                                           "texto":  "manhã",
+                                           "inicio":  1.639
+                                       },
+                                       {
+                                           "texto":  "a",
+                                           "inicio":  2.262
+                                       },
+                                       {
+                                           "texto":  "vó",
+                                           "inicio":  2.369
+                                       },
+                                       {
+                                           "texto":  "gira",
+                                           "inicio":  2.555
+                                       },
+                                       {
+                                           "texto":  "deitada",
+                                           "inicio":  2.92
+                                       }
+                                   ]
+                  },
+                  {
+                      "id":  "m3",
+                      "quem":  "mae",
+                      "texto":  "Mãe, qual era a fofoca afinal?",
+                      "arquivo":  "voz/m3.wav",
+                      "inicio":  36.183,
+                      "duracao":  2.396,
+                      "palavras":  [
+                                       {
+                                           "texto":  "Mãe",
+                                           "inicio":  0.087
+                                       },
+                                       {
+                                           "texto":  "qual",
+                                           "inicio":  0.633
+                                       },
+                                       {
+                                           "texto":  "era",
+                                           "inicio":  0.977
+                                       },
+                                       {
+                                           "texto":  "a",
+                                           "inicio":  1.25
+                                       },
+                                       {
+                                           "texto":  "fofoca",
+                                           "inicio":  1.3
+                                       },
+                                       {
+                                           "texto":  "afinal",
+                                           "inicio":  1.926
+                                       }
+                                   ]
+                  },
+                  {
+                      "id":  "v4",
+                      "quem":  "vo",
+                      "texto":  "Que os Kubo viviam rodando por aí!",
+                      "arquivo":  "voz/v4.wav",
+                      "inicio":  38.699,
+                      "duracao":  3.277,
+                      "palavras":  [
+                                       {
+                                           "texto":  "Que",
+                                           "inicio":  0.137
+                                       },
+                                       {
+                                           "texto":  "os",
+                                           "inicio":  0.356
+                                       },
+                                       {
+                                           "texto":  "Kubo",
+                                           "inicio":  0.633
+                                       },
+                                       {
+                                           "texto":  "viviam",
+                                           "inicio":  1.156
+                                       },
+                                       {
+                                           "texto":  "rodando",
+                                           "inicio":  1.812
+                                       },
+                                       {
+                                           "texto":  "por",
+                                           "inicio":  2.582
+                                       },
+                                       {
+                                           "texto":  "aí",
+                                           "inicio":  2.88
+                                       }
+                                   ]
+                  },
+                  {
+                      "id":  "f1",
+                      "quem":  "filho",
+                      "texto":  "Se inscreve antes que a fofoca chegue em você!",
+                      "arquivo":  "voz/f1.wav",
+                      "inicio":  42.096,
+                      "duracao":  2.838,
+                      "palavras":  [
+                                       {
+                                           "texto":  "Se",
+                                           "inicio":  0.089
+                                       },
+                                       {
+                                           "texto":  "inscreve",
+                                           "inicio":  0.272
+                                       },
+                                       {
+                                           "texto":  "antes",
+                                           "inicio":  0.891
+                                       },
+                                       {
+                                           "texto":  "que",
+                                           "inicio":  1.294
+                                       },
+                                       {
+                                           "texto":  "a",
+                                           "inicio":  1.415
+                                       },
+                                       {
+                                           "texto":  "fofoca",
+                                           "inicio":  1.463
+                                       },
+                                       {
+                                           "texto":  "chegue",
+                                           "inicio":  2.122
+                                       },
+                                       {
+                                           "texto":  "em",
+                                           "inicio":  2.554
+                                       },
+                                       {
+                                           "texto":  "você",
+                                           "inicio":  2.662
+                                       }
+                                   ]
+                  },
+                  {
+                      "id":  "f2",
+                      "quem":  "filho",
+                      "texto":  "Comenta FOFOCA se na sua família tem alguém assim!",
+                      "arquivo":  "voz/f2.wav",
+                      "inicio":  45.054,
+                      "duracao":  3.096,
+                      "palavras":  [
+                                       {
+                                           "texto":  "Comenta",
+                                           "inicio":  0.087
+                                       },
+                                       {
+                                           "texto":  "FOFOCA",
+                                           "inicio":  0.633
+                                       },
+                                       {
+                                           "texto":  "se",
+                                           "inicio":  1.294
+                                       },
+                                       {
+                                           "texto":  "na",
+                                           "inicio":  1.46
+                                       },
+                                       {
+                                           "texto":  "sua",
+                                           "inicio":  1.597
+                                       },
+                                       {
+                                           "texto":  "família",
+                                           "inicio":  1.854
+                                       },
+                                       {
+                                           "texto":  "tem",
+                                           "inicio":  2.424
+                                       },
+                                       {
+                                           "texto":  "alguém",
+                                           "inicio":  2.644
+                                       },
+                                       {
+                                           "texto":  "assim",
+                                           "inicio":  2.999
+                                       }
+                                   ]
+                  }
+              ],
+    "total":  48.75
+}

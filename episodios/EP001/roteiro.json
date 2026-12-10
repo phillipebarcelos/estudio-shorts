@@ -1,0 +1,116 @@
+{
+  "premissa": "Nessa cidade, quem espalha fofoca começa a girar e não para.",
+  "etapas": [
+    "Dia 1: a vó conta uma novidade na cozinha e dá uma voltinha",
+    "Dia 2: a vó espalha a fofoca na praça inteira e gira sem parar",
+    "Dia 3: o pai repassa no grupo da família e sai girando pela rua",
+    "Dia 4: a família inteira gira, e o Leo adora",
+    "Dia 5: três da manhã, a vó ainda gira deitada na cama"
+  ],
+  "virada": "A mãe pergunta qual era a fofoca, e era sobre os próprios Kubo, que viviam rodando por aí",
+  "final": "Caio pede inscrição antes que a fofoca chegue em quem assiste e pergunta se na família de quem assiste também tem alguém assim",
+  "falas": [
+    {
+      "id": "n1",
+      "quem": "narrador",
+      "texto": "Nessa cidade, quem espalha fofoca começa a girar e não para.",
+      "emocao": "misterioso"
+    },
+    {
+      "id": "v1",
+      "quem": "vo",
+      "texto": "Nem te conto o que eu ouvi!",
+      "emocao": "animada"
+    },
+    {
+      "id": "m1",
+      "quem": "mae",
+      "texto": "Conta logo que o feijão queima!",
+      "emocao": "curiosa"
+    },
+    {
+      "id": "n2",
+      "quem": "narrador",
+      "texto": "Dia um: a vó conta e dá uma voltinha.",
+      "emocao": "animado"
+    },
+    {
+      "id": "v2",
+      "quem": "vo",
+      "texto": "Ué, a cozinha tá rodando?",
+      "emocao": "confusa"
+    },
+    {
+      "id": "n3",
+      "quem": "narrador",
+      "texto": "Dia dois: ela conta na praça inteira.",
+      "emocao": "animado"
+    },
+    {
+      "id": "v3",
+      "quem": "vo",
+      "texto": "Girar faz bem pra coluna!",
+      "emocao": "eufórica"
+    },
+    {
+      "id": "n4",
+      "quem": "narrador",
+      "texto": "Dia três: o pai espalha no grupo.",
+      "emocao": "irônico"
+    },
+    {
+      "id": "p1",
+      "quem": "pai",
+      "texto": "É notícia da boa!",
+      "emocao": "convencido"
+    },
+    {
+      "id": "n6",
+      "quem": "narrador",
+      "texto": "Dia quatro: a família inteira gira.",
+      "emocao": "impressionado"
+    },
+    {
+      "id": "l1",
+      "quem": "leo",
+      "texto": "De novo!",
+      "emocao": "feliz"
+    },
+    {
+      "id": "m2",
+      "quem": "mae",
+      "texto": "Pode girar, mas a louça hoje é sua!",
+      "emocao": "brava"
+    },
+    {
+      "id": "n7",
+      "quem": "narrador",
+      "texto": "Dia cinco: três da manhã, a vó gira deitada.",
+      "emocao": "cansado"
+    },
+    {
+      "id": "m3",
+      "quem": "mae",
+      "texto": "Mãe, qual era a fofoca afinal?",
+      "emocao": "curiosa"
+    },
+    {
+      "id": "v4",
+      "quem": "vo",
+      "texto": "Que os Kubo viviam rodando por aí!",
+      "emocao": "assustada"
+    },
+    {
+      "id": "f1",
+      "quem": "filho",
+      "texto": "Se inscreve antes que a fofoca chegue em você!",
+      "emocao": "assustado"
+    },
+    {
+      "id": "f2",
+      "quem": "filho",
+      "texto": "Comenta FOFOCA se na sua família tem alguém assim!",
+      "emocao": "animado"
+    }
+  ]
+}

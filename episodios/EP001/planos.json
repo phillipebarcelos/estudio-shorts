@@ -1,0 +1,1563 @@
+{
+  "planos": [
+    {
+      "em": {
+        "fala": "n1"
+      },
+      "cenario": "casa",
+      "cam": {
+        "alvo": "rosto:vo",
+        "z": 4
+      },
+      "elenco": {
+        "vo": {
+          "expr": "curiosa",
+          "pose": "celular",
+          "posicao": 540
+        }
+      },
+      "semEmpurrao": true
+    },
+    {
+      "em": {
+        "fala": "n1",
+        "palavra": 1
+      },
+      "cenario": "casa",
+      "cam": {
+        "alvo": "corpo:vo",
+        "z": 2
+      },
+      "elenco": {
+        "vo": {
+          "expr": "feliz",
+          "pose": "celular",
+          "posicao": 540
+        }
+      }
+    },
+    {
+      "em": {
+        "fala": "n1",
+        "palavra": 3
+      },
+      "cenario": "casa",
+      "cam": {
+        "alvo": "rosto:vo",
+        "z": 3.4
+      },
+      "elenco": {
+        "vo": {
+          "expr": "vidrada",
+          "pose": "celular",
+          "posicao": 540
+        }
+      }
+    },
+    {
+      "em": {
+        "fala": "n1",
+        "palavra": 5
+      },
+      "cenario": "casa",
+      "cam": {
+        "alvo": "corpo:vo",
+        "z": 1.8
+      },
+      "elenco": {
+        "vo": {
+          "expr": "feliz",
+          "pose": "cima",
+          "posicao": 540
+        }
+      },
+      "acoes": [
+        {
+          "quem": "vo",
+          "tipo": "girar",
+          "em": {
+            "fala": "n1",
+            "palavra": 7
+          },
+          "duracao": 0.7
+        }
+      ]
+    },
+    {
+      "em": {
+        "fala": "v1"
+      },
+      "cenario": "casa",
+      "cam": {
+        "alvo": "rosto:vo",
+        "z": 3.6
+      },
+      "elenco": {
+        "vo": {
+          "expr": "feliz",
+          "pose": "celular",
+          "posicao": 380
+        }
+      }
+    },
+    {
+      "em": {
+        "fala": "v1",
+        "palavra": 2
+      },
+      "cenario": "casa",
+      "cam": {
+        "alvo": "grupo",
+        "z": 1
+      },
+      "elenco": {
+        "vo": {
+          "expr": "feliz",
+          "pose": "celular",
+          "posicao": 380
+        },
+        "mae": {
+          "expr": "curiosa",
+          "pose": "solto",
+          "posicao": 720
+        }
+      },
+      "acoes": [
+        {
+          "quem": "mae",
+          "tipo": "entrar",
+          "lado": "direita"
+        }
+      ]
+    },
+    {
+      "em": {
+        "fala": "v1",
+        "palavra": 4
+      },
+      "cenario": "casa",
+      "cam": {
+        "alvo": "rosto:vo",
+        "z": 3.4
+      },
+      "elenco": {
+        "vo": {
+          "expr": "determinada",
+          "pose": "celular",
+          "posicao": 380
+        },
+        "mae": {
+          "expr": "curiosa",
+          "pose": "solto",
+          "posicao": 720
+        }
+      }
+    },
+    {
+      "em": {
+        "fala": "v1",
+        "palavra": 6
+      },
+      "cenario": "casa",
+      "cam": {
+        "alvo": "rosto:mae",
+        "z": 3.4
+      },
+      "elenco": {
+        "vo": {
+          "expr": "determinada",
+          "pose": "celular",
+          "posicao": 380
+        },
+        "mae": {
+          "expr": "curiosa",
+          "pose": "solto",
+          "posicao": 720
+        }
+      }
+    },
+    {
+      "em": {
+        "fala": "m1"
+      },
+      "cenario": "casa",
+      "cam": {
+        "alvo": "rosto:mae",
+        "z": 3.4
+      },
+      "elenco": {
+        "vo": {
+          "expr": "feliz",
+          "pose": "celular",
+          "posicao": 380
+        },
+        "mae": {
+          "expr": "curiosa",
+          "pose": "maos-na-cintura",
+          "posicao": 720
+        }
+      }
+    },
+    {
+      "em": {
+        "fala": "m1",
+        "palavra": 2
+      },
+      "cenario": "casa",
+      "cam": {
+        "alvo": "corpo:mae",
+        "z": 2
+      },
+      "elenco": {
+        "vo": {
+          "expr": "feliz",
+          "pose": "celular",
+          "posicao": 380
+        },
+        "mae": {
+          "expr": "brava",
+          "pose": "apontando",
+          "posicao": 720
+        }
+      }
+    },
+    {
+      "em": {
+        "fala": "m1",
+        "palavra": 5
+      },
+      "cenario": "casa",
+      "cam": {
+        "alvo": "rosto:vo",
+        "z": 3.8
+      },
+      "elenco": {
+        "vo": {
+          "expr": "assustada",
+          "pose": "celular",
+          "posicao": 380
+        },
+        "mae": {
+          "expr": "brava",
+          "pose": "apontando",
+          "posicao": 720
+        }
+      }
+    },
+    {
+      "em": {
+        "fala": "n2"
+      },
+      "cenario": "casa",
+      "cam": {
+        "alvo": "grupo",
+        "z": 1
+      },
+      "elenco": {
+        "vo": {
+          "expr": "feliz",
+          "pose": "celular",
+          "posicao": 380
+        },
+        "mae": {
+          "expr": "curiosa",
+          "pose": "solto",
+          "posicao": 720
+        }
+      },
+      "carimbo": "DIA 1"
+    },
+    {
+      "em": {
+        "fala": "n2",
+        "palavra": 1
+      },
+      "cenario": "casa",
+      "cam": {
+        "alvo": "rosto:vo",
+        "z": 3.6
+      },
+      "elenco": {
+        "vo": {
+          "expr": "feliz",
+          "pose": "celular",
+          "posicao": 380
+        },
+        "mae": {
+          "expr": "curiosa",
+          "pose": "solto",
+          "posicao": 720
+        }
+      }
+    },
+    {
+      "em": {
+        "fala": "n2",
+        "palavra": 3
+      },
+      "cenario": "casa",
+      "cam": {
+        "alvo": "corpo:vo",
+        "z": 2
+      },
+      "elenco": {
+        "vo": {
+          "expr": "feliz",
+          "pose": "celular",
+          "posicao": 380
+        },
+        "mae": {
+          "expr": "curiosa",
+          "pose": "solto",
+          "posicao": 720
+        }
+      },
+      "acoes": [
+        {
+          "quem": "vo",
+          "tipo": "girar",
+          "em": {
+            "fala": "n2",
+            "palavra": 6
+          },
+          "duracao": 0.8
+        }
+      ]
+    },
+    {
+      "em": {
+        "fala": "v2"
+      },
+      "cenario": "casa",
+      "cam": {
+        "alvo": "rosto:vo",
+        "z": 3.8
+      },
+      "elenco": {
+        "vo": {
+          "expr": "confusa",
+          "pose": "solto",
+          "posicao": 380
+        },
+        "mae": {
+          "expr": "curiosa",
+          "pose": "solto",
+          "posicao": 720
+        }
+      }
+    },
+    {
+      "em": {
+        "fala": "v2",
+        "palavra": 2
+      },
+      "cenario": "casa",
+      "cam": {
+        "alvo": "corpo:vo",
+        "z": 1.6
+      },
+      "elenco": {
+        "vo": {
+          "expr": "confusa",
+          "pose": "cima",
+          "posicao": 380
+        },
+        "mae": {
+          "expr": "assustada",
+          "pose": "solto",
+          "posicao": 720
+        }
+      },
+      "acoes": [
+        {
+          "quem": "vo",
+          "tipo": "girar",
+          "em": {
+            "fala": "v2",
+            "palavra": 3
+          },
+          "duracao": 0.6
+        }
+      ]
+    },
+    {
+      "em": {
+        "fala": "v2",
+        "palavra": 4
+      },
+      "cenario": "casa",
+      "cam": {
+        "alvo": "rosto:mae",
+        "z": 3.4
+      },
+      "elenco": {
+        "vo": {
+          "expr": "confusa",
+          "pose": "cima",
+          "posicao": 380
+        },
+        "mae": {
+          "expr": "assustada",
+          "pose": "solto",
+          "posicao": 720
+        }
+      }
+    },
+    {
+      "em": {
+        "fala": "n3"
+      },
+      "cenario": "praca",
+      "cam": {
+        "alvo": "fixo",
+        "z": 1.1,
+        "x": 540,
+        "y": 1100
+      },
+      "elenco": {
+        "vo": {
+          "expr": "feliz",
+          "pose": "celular",
+          "posicao": 540
+        }
+      },
+      "carimbo": "DIA 2",
+      "acoes": [
+        {
+          "quem": "vo",
+          "tipo": "entrar",
+          "lado": "esquerda"
+        }
+      ]
+    },
+    {
+      "em": {
+        "fala": "n3",
+        "palavra": 2
+      },
+      "cenario": "praca",
+      "cam": {
+        "alvo": "corpo:vo",
+        "z": 2
+      },
+      "elenco": {
+        "vo": {
+          "expr": "feliz",
+          "pose": "celular",
+          "posicao": 540
+        }
+      },
+      "acoes": [
+        {
+          "quem": "vo",
+          "tipo": "girar",
+          "em": {
+            "fala": "n3",
+            "palavra": 3
+          },
+          "duracao": 0.6
+        }
+      ]
+    },
+    {
+      "em": {
+        "fala": "n3",
+        "palavra": 5
+      },
+      "cenario": "praca",
+      "cam": {
+        "alvo": "fixo",
+        "z": 1.2,
+        "x": 540,
+        "y": 1150
+      },
+      "elenco": {
+        "vo": {
+          "expr": "vidrada",
+          "pose": "celular",
+          "posicao": 540
+        }
+      },
+      "acoes": [
+        {
+          "quem": "vo",
+          "tipo": "girar",
+          "em": {
+            "fala": "n3",
+            "palavra": 6
+          },
+          "duracao": 0.6
+        }
+      ]
+    },
+    {
+      "em": {
+        "fala": "v3"
+      },
+      "cenario": "praca",
+      "cam": {
+        "alvo": "rosto:vo",
+        "z": 3.6
+      },
+      "elenco": {
+        "vo": {
+          "expr": "feliz",
+          "pose": "solto",
+          "posicao": 540
+        }
+      }
+    },
+    {
+      "em": {
+        "fala": "v3",
+        "palavra": 1
+      },
+      "cenario": "praca",
+      "cam": {
+        "alvo": "corpo:vo",
+        "z": 2
+      },
+      "elenco": {
+        "vo": {
+          "expr": "feliz",
+          "pose": "cima",
+          "posicao": 540
+        }
+      },
+      "acoes": [
+        {
+          "quem": "vo",
+          "tipo": "girar",
+          "em": {
+            "fala": "v3",
+            "palavra": 2
+          },
+          "duracao": 0.8
+        }
+      ]
+    },
+    {
+      "em": {
+        "fala": "v3",
+        "palavra": 4
+      },
+      "cenario": "praca",
+      "cam": {
+        "alvo": "rosto:vo",
+        "z": 3.4
+      },
+      "elenco": {
+        "vo": {
+          "expr": "vidrada",
+          "pose": "cima",
+          "posicao": 540
+        }
+      }
+    },
+    {
+      "em": {
+        "fala": "n4"
+      },
+      "cenario": "rua",
+      "cam": {
+        "alvo": "grupo",
+        "z": 1
+      },
+      "elenco": {
+        "pai": {
+          "expr": "feliz",
+          "pose": "celular",
+          "posicao": 540
+        }
+      },
+      "carimbo": "DIA 3"
+    },
+    {
+      "em": {
+        "fala": "n4",
+        "palavra": 1
+      },
+      "cenario": "rua",
+      "cam": {
+        "alvo": "corpo:pai",
+        "z": 1.6
+      },
+      "elenco": {
+        "pai": {
+          "expr": "feliz",
+          "pose": "celular",
+          "posicao": 540
+        }
+      }
+    },
+    {
+      "em": {
+        "fala": "n4",
+        "palavra": 3
+      },
+      "cenario": "rua",
+      "cam": {
+        "alvo": "rosto:pai",
+        "z": 4
+      },
+      "elenco": {
+        "pai": {
+          "expr": "determinada",
+          "pose": "celular",
+          "posicao": 540
+        }
+      }
+    },
+    {
+      "em": {
+        "fala": "n4",
+        "palavra": 4
+      },
+      "cenario": "rua",
+      "cam": {
+        "alvo": "corpo:pai",
+        "z": 2
+      },
+      "elenco": {
+        "pai": {
+          "expr": "vidrada",
+          "pose": "celular",
+          "posicao": 540
+        }
+      },
+      "acoes": [
+        {
+          "quem": "pai",
+          "tipo": "girar",
+          "em": {
+            "fala": "n4",
+            "palavra": 6
+          },
+          "duracao": 0.6
+        }
+      ]
+    },
+    {
+      "em": {
+        "fala": "p1"
+      },
+      "cenario": "rua",
+      "cam": {
+        "alvo": "rosto:pai",
+        "z": 3.6
+      },
+      "elenco": {
+        "pai": {
+          "expr": "determinada",
+          "pose": "apontando",
+          "posicao": 540
+        }
+      }
+    },
+    {
+      "em": {
+        "fala": "p1",
+        "palavra": 1
+      },
+      "cenario": "rua",
+      "cam": {
+        "alvo": "corpo:pai",
+        "z": 2.4
+      },
+      "elenco": {
+        "pai": {
+          "expr": "feliz",
+          "pose": "apontando",
+          "posicao": 540
+        }
+      }
+    },
+    {
+      "em": {
+        "fala": "p1",
+        "palavra": 2
+      },
+      "cenario": "rua",
+      "cam": {
+        "alvo": "corpo:pai",
+        "z": 1.8
+      },
+      "elenco": {
+        "pai": {
+          "expr": "feliz",
+          "pose": "maos-na-cintura",
+          "posicao": 540
+        }
+      },
+      "acoes": [
+        {
+          "quem": "pai",
+          "tipo": "andar",
+          "ate": 760,
+          "duracao": 0.8
+        },
+        {
+          "quem": "pai",
+          "tipo": "girar",
+          "em": {
+            "fala": "p1",
+            "palavra": 3
+          },
+          "duracao": 0.7
+        }
+      ]
+    },
+    {
+      "em": {
+        "fala": "n6"
+      },
+      "cenario": "rua",
+      "cam": {
+        "alvo": "grupo",
+        "z": 1
+      },
+      "elenco": {
+        "vo": {
+          "expr": "curiosa",
+          "pose": "solto",
+          "posicao": 170
+        },
+        "mae": {
+          "expr": "curiosa",
+          "pose": "solto",
+          "posicao": 380
+        },
+        "pai": {
+          "expr": "curiosa",
+          "pose": "solto",
+          "posicao": 590
+        },
+        "filho": {
+          "expr": "curiosa",
+          "pose": "solto",
+          "posicao": 800
+        },
+        "leo": {
+          "expr": "curiosa",
+          "pose": "solto",
+          "posicao": 960
+        }
+      },
+      "carimbo": "DIA 4"
+    },
+    {
+      "em": {
+        "fala": "n6",
+        "palavra": 1
+      },
+      "cenario": "rua",
+      "cam": {
+        "alvo": "fixo",
+        "z": 1.5,
+        "x": 540,
+        "y": 1200
+      },
+      "elenco": {
+        "vo": {
+          "expr": "curiosa",
+          "pose": "solto",
+          "posicao": 170
+        },
+        "mae": {
+          "expr": "curiosa",
+          "pose": "solto",
+          "posicao": 380
+        },
+        "pai": {
+          "expr": "curiosa",
+          "pose": "solto",
+          "posicao": 590
+        },
+        "filho": {
+          "expr": "curiosa",
+          "pose": "solto",
+          "posicao": 800
+        },
+        "leo": {
+          "expr": "curiosa",
+          "pose": "solto",
+          "posicao": 960
+        }
+      }
+    },
+    {
+      "em": {
+        "fala": "n6",
+        "palavra": 3
+      },
+      "cenario": "rua",
+      "cam": {
+        "alvo": "fixo",
+        "z": 1,
+        "x": 540,
+        "y": 1150
+      },
+      "elenco": {
+        "vo": {
+          "expr": "feliz",
+          "pose": "cima",
+          "posicao": 170
+        },
+        "mae": {
+          "expr": "feliz",
+          "pose": "cima",
+          "posicao": 380
+        },
+        "pai": {
+          "expr": "feliz",
+          "pose": "cima",
+          "posicao": 590
+        },
+        "filho": {
+          "expr": "feliz",
+          "pose": "cima",
+          "posicao": 800
+        },
+        "leo": {
+          "expr": "feliz",
+          "pose": "solto",
+          "posicao": 960
+        }
+      },
+      "acoes": [
+        {
+          "quem": "vo",
+          "tipo": "girar",
+          "em": {
+            "fala": "n6",
+            "palavra": 5
+          },
+          "duracao": 0.8
+        },
+        {
+          "quem": "mae",
+          "tipo": "girar",
+          "em": {
+            "fala": "n6",
+            "palavra": 5
+          },
+          "duracao": 0.8
+        },
+        {
+          "quem": "pai",
+          "tipo": "girar",
+          "em": {
+            "fala": "n6",
+            "palavra": 5
+          },
+          "duracao": 0.8
+        },
+        {
+          "quem": "filho",
+          "tipo": "girar",
+          "em": {
+            "fala": "n6",
+            "palavra": 5
+          },
+          "duracao": 0.8
+        },
+        {
+          "quem": "leo",
+          "tipo": "girar",
+          "em": {
+            "fala": "n6",
+            "palavra": 5
+          },
+          "duracao": 0.8
+        }
+      ]
+    },
+    {
+      "em": {
+        "fala": "l1"
+      },
+      "cenario": "rua",
+      "cam": {
+        "alvo": "rosto:leo",
+        "z": 4
+      },
+      "elenco": {
+        "vo": {
+          "expr": "feliz",
+          "pose": "cima",
+          "posicao": 170
+        },
+        "mae": {
+          "expr": "feliz",
+          "pose": "cima",
+          "posicao": 380
+        },
+        "pai": {
+          "expr": "feliz",
+          "pose": "cima",
+          "posicao": 590
+        },
+        "filho": {
+          "expr": "feliz",
+          "pose": "cima",
+          "posicao": 800
+        },
+        "leo": {
+          "expr": "feliz",
+          "pose": "solto",
+          "posicao": 960
+        }
+      }
+    },
+    {
+      "em": {
+        "fala": "l1",
+        "palavra": 1
+      },
+      "cenario": "rua",
+      "cam": {
+        "alvo": "corpo:leo",
+        "z": 2.4
+      },
+      "elenco": {
+        "vo": {
+          "expr": "feliz",
+          "pose": "cima",
+          "posicao": 170
+        },
+        "mae": {
+          "expr": "feliz",
+          "pose": "cima",
+          "posicao": 380
+        },
+        "pai": {
+          "expr": "feliz",
+          "pose": "cima",
+          "posicao": 590
+        },
+        "filho": {
+          "expr": "feliz",
+          "pose": "cima",
+          "posicao": 800
+        },
+        "leo": {
+          "expr": "feliz",
+          "pose": "solto",
+          "posicao": 960
+        }
+      },
+      "acoes": [
+        {
+          "quem": "leo",
+          "tipo": "pular"
+        },
+        {
+          "quem": "leo",
+          "tipo": "girar",
+          "em": {
+            "fala": "m2"
+          },
+          "duracao": 0.6
+        }
+      ]
+    },
+    {
+      "em": {
+        "fala": "m2",
+        "palavra": 1
+      },
+      "cenario": "rua",
+      "cam": {
+        "alvo": "rosto:mae",
+        "z": 3.4
+      },
+      "elenco": {
+        "vo": {
+          "expr": "cansada",
+          "pose": "solto",
+          "posicao": 170
+        },
+        "mae": {
+          "expr": "brava",
+          "pose": "maos-na-cintura",
+          "posicao": 380
+        },
+        "pai": {
+          "expr": "cansada",
+          "pose": "solto",
+          "posicao": 590
+        },
+        "filho": {
+          "expr": "cansada",
+          "pose": "solto",
+          "posicao": 800
+        },
+        "leo": {
+          "expr": "cansada",
+          "pose": "solto",
+          "posicao": 960
+        }
+      }
+    },
+    {
+      "em": {
+        "fala": "m2",
+        "palavra": 2
+      },
+      "cenario": "rua",
+      "cam": {
+        "alvo": "corpo:mae",
+        "z": 2
+      },
+      "elenco": {
+        "vo": {
+          "expr": "cansada",
+          "pose": "solto",
+          "posicao": 170
+        },
+        "mae": {
+          "expr": "brava",
+          "pose": "apontando",
+          "posicao": 380
+        },
+        "pai": {
+          "expr": "cansada",
+          "pose": "solto",
+          "posicao": 590
+        },
+        "filho": {
+          "expr": "cansada",
+          "pose": "solto",
+          "posicao": 800
+        },
+        "leo": {
+          "expr": "cansada",
+          "pose": "solto",
+          "posicao": 960
+        }
+      },
+      "acoes": [
+        {
+          "quem": "mae",
+          "tipo": "tremer",
+          "em": {
+            "fala": "m2",
+            "palavra": 4
+          }
+        }
+      ]
+    },
+    {
+      "em": {
+        "fala": "m2",
+        "palavra": 5
+      },
+      "cenario": "rua",
+      "cam": {
+        "alvo": "rosto:pai",
+        "z": 3.6
+      },
+      "elenco": {
+        "vo": {
+          "expr": "assustada",
+          "pose": "solto",
+          "posicao": 170
+        },
+        "mae": {
+          "expr": "brava",
+          "pose": "apontando",
+          "posicao": 380
+        },
+        "pai": {
+          "expr": "assustada",
+          "pose": "solto",
+          "posicao": 590
+        },
+        "filho": {
+          "expr": "assustada",
+          "pose": "solto",
+          "posicao": 800
+        },
+        "leo": {
+          "expr": "assustada",
+          "pose": "solto",
+          "posicao": 960
+        }
+      }
+    },
+    {
+      "em": {
+        "fala": "n7"
+      },
+      "cenario": "casa",
+      "cam": {
+        "alvo": "grupo",
+        "z": 1
+      },
+      "elenco": {
+        "vo": {
+          "expr": "cansada",
+          "pose": "solto",
+          "posicao": 540
+        }
+      },
+      "carimbo": "DIA 5"
+    },
+    {
+      "em": {
+        "fala": "n7",
+        "palavra": 1
+      },
+      "cenario": "casa",
+      "cam": {
+        "alvo": "rosto:vo",
+        "z": 3.6
+      },
+      "elenco": {
+        "vo": {
+          "expr": "cansada",
+          "pose": "solto",
+          "posicao": 540
+        }
+      }
+    },
+    {
+      "em": {
+        "fala": "n7",
+        "palavra": 2
+      },
+      "cenario": "casa",
+      "cam": {
+        "alvo": "fixo",
+        "z": 2.2,
+        "x": 220,
+        "y": 1300
+      },
+      "elenco": {
+        "vo": {
+          "expr": "cansada",
+          "pose": "solto",
+          "posicao": 540
+        }
+      }
+    },
+    {
+      "em": {
+        "fala": "n7",
+        "palavra": 5
+      },
+      "cenario": "casa",
+      "cam": {
+        "alvo": "corpo:vo",
+        "z": 2
+      },
+      "elenco": {
+        "vo": {
+          "expr": "vidrada",
+          "pose": "solto",
+          "posicao": 540
+        }
+      },
+      "acoes": [
+        {
+          "quem": "vo",
+          "tipo": "girar",
+          "em": {
+            "fala": "n7",
+            "palavra": 7
+          },
+          "duracao": 0.8
+        }
+      ]
+    },
+    {
+      "em": {
+        "fala": "m3"
+      },
+      "cenario": "casa",
+      "cam": {
+        "alvo": "grupo",
+        "z": 1
+      },
+      "elenco": {
+        "vo": {
+          "expr": "cansada",
+          "pose": "solto",
+          "posicao": 380
+        },
+        "mae": {
+          "expr": "curiosa",
+          "pose": "maos-na-cintura",
+          "posicao": 720
+        }
+      },
+      "acoes": [
+        {
+          "quem": "mae",
+          "tipo": "entrar",
+          "lado": "direita"
+        }
+      ]
+    },
+    {
+      "em": {
+        "fala": "m3",
+        "palavra": 2
+      },
+      "cenario": "casa",
+      "cam": {
+        "alvo": "rosto:mae",
+        "z": 3.4
+      },
+      "elenco": {
+        "vo": {
+          "expr": "cansada",
+          "pose": "solto",
+          "posicao": 380
+        },
+        "mae": {
+          "expr": "confusa",
+          "pose": "maos-na-cintura",
+          "posicao": 720
+        }
+      }
+    },
+    {
+      "em": {
+        "fala": "m3",
+        "palavra": 5
+      },
+      "cenario": "casa",
+      "cam": {
+        "alvo": "rosto:vo",
+        "z": 3.6
+      },
+      "elenco": {
+        "vo": {
+          "expr": "vidrada",
+          "pose": "solto",
+          "posicao": 380
+        },
+        "mae": {
+          "expr": "confusa",
+          "pose": "maos-na-cintura",
+          "posicao": 720
+        }
+      }
+    },
+    {
+      "em": {
+        "fala": "v4"
+      },
+      "cenario": "casa",
+      "cam": {
+        "alvo": "rosto:vo",
+        "z": 3.8
+      },
+      "elenco": {
+        "vo": {
+          "expr": "assustada",
+          "pose": "solto",
+          "posicao": 380
+        },
+        "mae": {
+          "expr": "confusa",
+          "pose": "maos-na-cintura",
+          "posicao": 720
+        }
+      }
+    },
+    {
+      "em": {
+        "fala": "v4",
+        "palavra": 2
+      },
+      "cenario": "casa",
+      "cam": {
+        "alvo": "corpo:vo",
+        "z": 2
+      },
+      "elenco": {
+        "vo": {
+          "expr": "assustada",
+          "pose": "cima",
+          "posicao": 380
+        },
+        "mae": {
+          "expr": "confusa",
+          "pose": "maos-na-cintura",
+          "posicao": 720
+        }
+      },
+      "acoes": [
+        {
+          "quem": "vo",
+          "tipo": "tremer",
+          "em": {
+            "fala": "v4",
+            "palavra": 3
+          }
+        }
+      ]
+    },
+    {
+      "em": {
+        "fala": "v4",
+        "palavra": 4
+      },
+      "cenario": "casa",
+      "cam": {
+        "alvo": "grupo",
+        "z": 1
+      },
+      "elenco": {
+        "vo": {
+          "expr": "assustada",
+          "pose": "cima",
+          "posicao": 380
+        },
+        "mae": {
+          "expr": "assustada",
+          "pose": "cima",
+          "posicao": 720
+        }
+      },
+      "acoes": [
+        {
+          "quem": "vo",
+          "tipo": "girar",
+          "em": {
+            "fala": "v4",
+            "palavra": 4
+          },
+          "duracao": 0.7
+        },
+        {
+          "quem": "mae",
+          "tipo": "girar",
+          "em": {
+            "fala": "v4",
+            "palavra": 5
+          },
+          "duracao": 0.7
+        }
+      ]
+    },
+    {
+      "em": {
+        "fala": "v4",
+        "palavra": 6
+      },
+      "cenario": "casa",
+      "cam": {
+        "alvo": "rosto:mae",
+        "z": 3.4
+      },
+      "elenco": {
+        "vo": {
+          "expr": "assustada",
+          "pose": "cima",
+          "posicao": 380
+        },
+        "mae": {
+          "expr": "assustada",
+          "pose": "cima",
+          "posicao": 720
+        }
+      }
+    },
+    {
+      "em": {
+        "fala": "f1"
+      },
+      "cenario": "casa",
+      "cam": {
+        "alvo": "rosto:filho",
+        "z": 4
+      },
+      "elenco": {
+        "filho": {
+          "expr": "assustada",
+          "pose": "apontando",
+          "posicao": 540
+        }
+      }
+    },
+    {
+      "em": {
+        "fala": "f1",
+        "palavra": 2
+      },
+      "cenario": "casa",
+      "cam": {
+        "alvo": "corpo:filho",
+        "z": 2
+      },
+      "elenco": {
+        "filho": {
+          "expr": "assustada",
+          "pose": "apontando",
+          "posicao": 540
+        }
+      },
+      "acoes": [
+        {
+          "quem": "filho",
+          "tipo": "pular",
+          "em": {
+            "fala": "f1",
+            "palavra": 5
+          }
+        }
+      ]
+    },
+    {
+      "em": {
+        "fala": "f1",
+        "palavra": 6
+      },
+      "cenario": "casa",
+      "cam": {
+        "alvo": "rosto:filho",
+        "z": 3.6
+      },
+      "elenco": {
+        "filho": {
+          "expr": "determinada",
+          "pose": "apontando",
+          "posicao": 540
+        }
+      }
+    },
+    {
+      "em": {
+        "fala": "f2"
+      },
+      "cenario": "casa",
+      "cam": {
+        "alvo": "corpo:filho",
+        "z": 2
+      },
+      "elenco": {
+        "filho": {
+          "expr": "feliz",
+          "pose": "cima",
+          "posicao": 540
+        }
+      }
+    },
+    {
+      "em": {
+        "fala": "f2",
+        "palavra": 1
+      },
+      "cenario": "casa",
+      "cam": {
+        "alvo": "rosto:filho",
+        "z": 4
+      },
+      "elenco": {
+        "filho": {
+          "expr": "feliz",
+          "pose": "celular",
+          "posicao": 540
+        }
+      },
+      "acoes": [
+        {
+          "quem": "filho",
+          "tipo": "girar",
+          "em": {
+            "fala": "f2",
+            "palavra": 3
+          },
+          "duracao": 0.6
+        }
+      ]
+    },
+    {
+      "em": {
+        "fala": "f2",
+        "palavra": 5
+      },
+      "cenario": "casa",
+      "cam": {
+        "alvo": "corpo:filho",
+        "z": 2
+      },
+      "elenco": {
+        "filho": {
+          "expr": "feliz",
+          "pose": "cima",
+          "posicao": 540
+        }
+      }
+    },
+    {
+      "em": {
+        "fala": "f2",
+        "palavra": 7
+      },
+      "cenario": "casa",
+      "cam": {
+        "alvo": "rosto:vo",
+        "z": 4
+      },
+      "elenco": {
+        "vo": {
+          "expr": "curiosa",
+          "pose": "celular",
+          "posicao": 540
+        }
+      },
+      "semEmpurrao": true
+    }
+  ],
+  "objetos": [
+    {
+      "id": "placa",
+      "tipo": "placa",
+      "posicao": {
+        "x": 880,
+        "y": 1450
+      },
+      "aparece": {
+        "fala": "n3",
+        "palavra": 5
+      },
+      "some": {
+        "fala": "n4"
+      }
+    },
+    {
+      "id": "celular-pai",
+      "tipo": "celular",
+      "posicao": {
+        "x": 300,
+        "y": 1250
+      },
+      "aparece": {
+        "fala": "n4",
+        "palavra": 5
+      },
+      "some": {
+        "fala": "p1"
+      }
+    },
+    {
+      "id": "relogio",
+      "tipo": "relogio",
+      "posicao": {
+        "x": 220,
+        "y": 1450
+      },
+      "aparece": {
+        "fala": "n7",
+        "palavra": 2
+      },
+      "some": {
+        "fala": "m3"
+      }
+    }
+  ]
+}
