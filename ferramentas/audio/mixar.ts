@@ -18,10 +18,11 @@ export const LUFS_ALVO = -14;
 export const TETO_DBFS = -1;
 // --- Ajuste do ducking e da trilha ------------------------------------------------------------------
 // Afinado para a voz de RASCUNHO (SAPI); reafinar com a voz real (ElevenLabs/voz própria).
-// EP000 com SAPI (50,1 s): queda 2,76 dB, -14,25 LUFS, pico -1,00 dBFS (a 1ª versão, de 59,6 s: 2,51 dB, -14,23 LUFS).
-const NIVEL_TRILHA_DB = -16; // RMS da trilha (dBFS) antes da soma, ganho 1,0
+// EP000 com SAPI (50,1 s): queda 2,53 dB, -14,15 LUFS, pico -1,04 dBFS. A música foi baixada a pedido do dono
+// (era -16 dB e 0,3 sob a fala): agora fica 6 dB mais baixa nos intervalos e 12 dB mais baixa sob a fala.
+const NIVEL_TRILHA_DB = -22; // RMS da trilha (dBFS) antes da soma, ganho 1,0
 const MUSICA_LIVRE = 1.0; // ganho da música sem voz (intervalos e pausas)
-const MUSICA_SOB_FALA = 0.3; // ganho da música com voz ativa
+const MUSICA_SOB_FALA = 0.15; // ganho da música com voz ativa
 const RAMPA = 0.08; // s, rampas de descida e subida da música
 const JANELA_ENV = 0.02; // s, RMS da envoltória da voz
 const ATAQUE_ENV = 0.01; // s
@@ -34,13 +35,19 @@ const TOLERANCIA_LU = 0.3;
 const ITERACOES = 3;
 
 // permitirSilencio: wav de voz ausente vira silêncio (só para testes); sem ela, voz ausente é erro.
-export interface OpcoesMix { sr?: number; raiz?: string; sons?: string; abaixar?: number; permitirSilencio?: boolean }
+export interface OpcoesMix { sr?: number; raiz?: string; sons?: string; abaixar?: number; nivelTrilhaDb?: number; permitirSilencio?: boolean }
 
 // Onde está o wav da fala. A voz grava "voz/<id>.wav" (relativo a public/episodios/<n>/);
 // linhas antigas trazem "episodios/<n>/voz/<id>.wav" (relativo a public/).
 export function caminhoDaVoz(ep: Episodio, f: FalaLinha, raiz = process.cwd()): string {
   const a = f.arquivo.replace(/\\/g, "/");
   return a.startsWith("episodios/") ? join(raiz, "public", a) : join(raiz, "public", "episodios", ep.meta.numero, a);
+}
+
+/** Comprime o som para no máximo `max` amostras (reamostragem: o envelope inteiro cabe, sem corte seco). */
+export function caberEm(x: Float32Array, max?: number): Float32Array {
+  if (max === undefined || x.length <= max || max <= 0) return x;
+  return reamostrar(x, x.length, max).subarray(0, max);
 }
 
 // Reamostragem por interpolação linear (voz de rascunho 22.050 Hz → taxa do mix).
@@ -194,14 +201,14 @@ export function mixar(ep: Episodio, opcoes: OpcoesMix = {}): Float32Array {
 
   mix.set(voz);
 
-  // Efeitos com o volume de derivarEfeitos.
+  // Efeitos com o volume de derivarEfeitos; com duracao, o som é comprimido para caber nela.
   const planos = resolverPlanos(ep.planos, ep.linha);
   for (const e of derivarEfeitos(planos, resolverAcoes(planos, ep.linha), ep.linha, FPS, quadros)) {
-    somar(mix, som(e.som), Math.round((e.de / FPS) * sr), e.volume);
+    somar(mix, caberEm(som(e.som), e.duracao === undefined ? undefined : Math.round((e.duracao / FPS) * sr)), Math.round((e.de / FPS) * sr), e.volume);
   }
 
   // Música em loop pela duração inteira, com ducking pela voz.
-  const musica = noNivel(som("musica"), NIVEL_TRILHA_DB);
+  const musica = noNivel(som("musica"), opcoes.nivelTrilhaDb ?? NIVEL_TRILHA_DB);
   const ganho = ganhoDaMusicaPelaVoz(voz, sr, opcoes.abaixar ?? MUSICA_SOB_FALA);
   for (let i = 0; i < n; i++) mix[i] += musica[i % musica.length] * ganho[i];
 

@@ -4,7 +4,7 @@ import { dirname, join } from "node:path";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { carregarEpisodio } from "../ferramentas/carregar";
 import { lufsIntegrado, picoDbfs, quedaEntreFalasDb } from "../ferramentas/audio/lufs";
-import { caminhoDaVoz, caminhoDoMix, medirSom, medirSomDoEpisodio, mixar } from "../ferramentas/audio/mixar";
+import { caberEm, caminhoDaVoz, caminhoDoMix, medirSom, medirSomDoEpisodio, mixar } from "../ferramentas/audio/mixar";
 import { SONS, gerarSons } from "../ferramentas/audio/sons";
 import { escreverWav } from "../ferramentas/audio/wav";
 import { duracaoEmQuadros } from "../src/motor/linhaDoTempo";
@@ -107,4 +107,20 @@ describe("mixar (EP000, voz sintética)", () => {
       rmSync(vazio, { recursive: true, force: true });
     }
   }, 60_000);
+});
+
+describe("caberEm", () => {
+  it("comprime o som para caber, preservando o envelope (pico no meio)", () => {
+    const x = new Float32Array(1000).map((_, i) => Math.sin((Math.PI * i) / 1000));
+    const y = caberEm(x, 250);
+    expect(y.length).toBe(250);
+    const pico = y.indexOf(Math.max(...y));
+    expect(pico).toBeGreaterThan(100);
+    expect(pico).toBeLessThan(150);
+  });
+  it("não mexe quando já cabe ou sem limite", () => {
+    const x = new Float32Array(100);
+    expect(caberEm(x, 200)).toBe(x);
+    expect(caberEm(x)).toBe(x);
+  });
 });

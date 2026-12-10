@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { derivarEfeitos, mudancasNaTela } from "../src/motor/efeitos";
+import { TRANSICAO, derivarEfeitos, duracaoDaTransicao, mudancasNaTela } from "../src/motor/efeitos";
 import { resolverAcoes, resolverPlanos } from "../src/motor/linhaDoTempo";
 import { episodioMinimo } from "./fixtures/episodio-minimo";
 import type { Plano } from "../src/motor/tipos";
@@ -37,7 +37,9 @@ describe("derivarEfeitos", () => {
   it("corte, carimbo, tremor e efeitoExtra", () => {
     const { ep, r, acoes } = monta([base(), base({ em: { fala: "f2" }, cam: { alvo: "rosto:filho", z: 3 }, carimbo: "1", tremor: true, efeitoExtra: { som: "puf" } })]);
     const e = derivarEfeitos(r, acoes, ep.linha);
-    expect(e.some((x) => x.som === "whoosh" && x.volume === 0.5)).toBe(true);
+    const w = e.find((x) => x.som === "whoosh")!;
+    expect(w.volume).toBe(TRANSICAO.volume);
+    expect(w.duracao).toBe(duracaoDaTransicao(r[1].fim - r[1].de));
     expect(e.some((x) => x.som === "impacto" && x.volume === 0.7 && x.de === r[1].de + 2)).toBe(true);
     expect(e.some((x) => x.som === "impacto" && x.volume === 0.55 && x.de === r[1].de)).toBe(true);
     expect(e.some((x) => x.som === ("puf" as string) && x.volume === 0.5 && x.de === r[1].de)).toBe(true);
@@ -57,5 +59,17 @@ describe("mudancasNaTela", () => {
     const m = mudancasNaTela(r, [], ep.planos.objetos!, ep.linha, 360);
     expect(m).toContain(330);
     expect(m).toContain(120);
+  });
+});
+
+describe("som de transição", () => {
+  it("dura 25% da cena, entre 0,06 s e 0,28 s", () => {
+    expect(duracaoDaTransicao(60)).toBe(15); // cena de 1 s → 0,25 s
+    expect(duracaoDaTransicao(36)).toBe(9); // cena de 0,6 s → 0,15 s
+    expect(duracaoDaTransicao(12)).toBe(4); // cena de 0,2 s → piso de 0,06 s
+    expect(duracaoDaTransicao(600)).toBe(17); // cena longa → teto de 0,28 s
+  });
+  it("é mais baixo que antes", () => {
+    expect(TRANSICAO.volume).toBeLessThan(0.5);
   });
 });

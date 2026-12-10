@@ -2,7 +2,22 @@ import type { Linha, Objeto } from "./tipos";
 import { FPS, duracaoEmQuadros, quadroDaAncora, type AcaoResolvida, type PlanoResolvido } from "./linhaDoTempo";
 
 export type Som = "pop" | "whoosh" | "boing" | "impacto" | "splash" | "puf" | "passos" | "giro";
-export interface Efeito { de: number; som: Som; volume: number }
+/** duracao (quadros), quando presente, é o tempo máximo do som: a mixagem o comprime para caber. */
+export interface Efeito { de: number; som: Som; volume: number; duracao?: number }
+
+// Som de transição (corte/zoom de câmera): discreto e proporcional à duração da cena que entra.
+export const TRANSICAO = {
+  volume: 0.06, // sussurro (era 0,5; depois 0,2)
+  fracaoDaCena: 0.25, // o som dura no máximo 25% da cena que começa
+  minimoSeg: 0.06, // abaixo disso vira clique
+  maximoSeg: 0.28, // duração natural do whoosh
+};
+
+/** Duração (quadros) do som de transição para uma cena de `quadrosDaCena` quadros. */
+export function duracaoDaTransicao(quadrosDaCena: number, fps = FPS): number {
+  const seg = Math.min(TRANSICAO.maximoSeg, Math.max(TRANSICAO.minimoSeg, (quadrosDaCena / fps) * TRANSICAO.fracaoDaCena));
+  return Math.round(seg * fps);
+}
 
 const SOM_DA_ACAO: Partial<Record<AcaoResolvida["tipo"], [Som, number]>> = {
   pular: ["boing", 0.35], cair: ["splash", 0.6], transformar: ["puf", 0.6],
@@ -16,7 +31,7 @@ export function derivarEfeitos(
   planos.forEach((p, i) => {
     const ant = planos[i - 1];
     if (ant) {
-      if (p.cam.alvo !== ant.cam.alvo || Math.abs(p.cam.z - ant.cam.z) > 0.5) out.push({ de: p.de, som: "whoosh", volume: 0.5 });
+      if (p.cam.alvo !== ant.cam.alvo || Math.abs(p.cam.z - ant.cam.z) > 0.5) out.push({ de: p.de, som: "whoosh", volume: TRANSICAO.volume, duracao: duracaoDaTransicao(p.fim - p.de, fps) });
       const mudouExpr = Object.keys(p.elenco).some((q) => {
         const a = ant.elenco[q as keyof typeof ant.elenco];
         return a && a.expr !== p.elenco[q as keyof typeof p.elenco]!.expr;
