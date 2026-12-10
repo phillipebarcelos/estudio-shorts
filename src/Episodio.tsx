@@ -20,10 +20,14 @@ const QUADROS_LOOP = 30; // a premissa volta nos últimos 30 quadros: o fim emen
 const MOLA = { damping: 11, stiffness: 180 };
 
 // Ponto do mundo → tela, pela mesma transformação aplicada ao <g> do mundo.
-const naTela = (cam: Quadro, x: number, y: number) => ({
-  x: LARGURA / 2 + cam.sx + cam.z * (x - cam.x),
-  y: ALTURA / 2 + cam.sy + cam.z * (y - cam.y),
-});
+const naTela = (cam: Quadro, x: number, y: number) => {
+  const a = (cam.rot * Math.PI) / 180;
+  const dx = cam.z * (x - cam.x), dy = cam.z * (y - cam.y);
+  return {
+    x: LARGURA / 2 + cam.sx + dx * Math.cos(a) - dy * Math.sin(a),
+    y: ALTURA / 2 + cam.sy + dx * Math.sin(a) + dy * Math.cos(a),
+  };
+};
 
 // Onde está o rosto de quem fala na tela; undefined se ele não aparece no quadro.
 function rostoNaTela(quem: IdPersonagem, e: EstadoPersonagem | undefined, cam: Quadro) {
@@ -52,13 +56,12 @@ export const Episodio: React.FC<{ ep: DadosEpisodio }> = ({ ep }) => {
 
   const plano = planoNo(r.planos, quadro);
   const elenco = estadoDoElenco(plano, r.acoes, quadro);
-  const cam = camera(plano, elenco, quadro);
-  const objetos = objetosVisiveis(ep.planos, ep.linha, quadro);
-
-  // Relógio das animações contínuas (respirar, piscar, nuvens). No último plano ele é deslocado para
-  // valer 0 no último quadro, que assim fica igual ao primeiro; o salto cai no corte para esse plano.
+  // Relógio das animações contínuas (respirar, piscar, nuvens, câmera viva). No último plano ele é deslocado
+  // para valer 0 no último quadro, que assim fica igual ao primeiro; o salto cai no corte para esse plano.
   const ultimo = r.planos[r.planos.length - 1];
   const anim = r.planos.length > 1 && quadro >= ultimo.de ? quadro - (r.fim - 1) : quadro;
+  const cam = camera(plano, elenco, quadro, anim);
+  const objetos = objetosVisiveis(ep.planos, ep.linha, quadro);
 
   const loop = quadro >= r.fim - QUADROS_LOOP;
   const premissa = ep.linha.falas.find((f) => f.id === ep.roteiro.falas[0]?.id);
@@ -68,7 +71,6 @@ export const Episodio: React.FC<{ ep: DadosEpisodio }> = ({ ep }) => {
   const legenda = !loop && fala && fala.quem === "narrador" && fala.id !== premissa?.id ? fala : undefined;
   const popFala = fala ? spring({ frame: quadro - Math.round(fala.inicio * FPS), fps: FPS, config: MOLA }) : 0;
   const carimbo = !loop && plano.carimbo ? plano.carimbo : undefined;
-  const popCarimbo = carimbo ? spring({ frame: quadro - inicioDoCarimbo(r.planos, plano), fps: FPS, config: MOLA }) : 0;
   const rosto = balao ? rostoNaTela(balao.quem as IdPersonagem, elenco[balao.quem as IdPersonagem], cam) : undefined;
 
   // Os maiores (gigante) ficam atrás.
@@ -78,7 +80,7 @@ export const Episodio: React.FC<{ ep: DadosEpisodio }> = ({ ep }) => {
     <AbsoluteFill style={{ backgroundColor: "#000" }}>
       {temMix && <Audio src={staticFile(mix)} />}
       <svg width={LARGURA} height={ALTURA} viewBox={`0 0 ${LARGURA} ${ALTURA}`}>
-        <g transform={`translate(${LARGURA / 2 + cam.sx},${ALTURA / 2 + cam.sy}) scale(${cam.z}) translate(${-cam.x},${-cam.y})`}>
+        <g transform={`translate(${LARGURA / 2 + cam.sx},${ALTURA / 2 + cam.sy}) rotate(${cam.rot}) scale(${cam.z}) translate(${-cam.x},${-cam.y})`}>
           <Cenario nome={plano.cenario} quadro={anim} />
           {objetos.map((o) => (
             <ObjetoCena key={o.id} tipo={o.tipo} x={o.posicao.x} y={o.posicao.y} surgimento={o.surgimento} />
@@ -90,7 +92,7 @@ export const Episodio: React.FC<{ ep: DadosEpisodio }> = ({ ep }) => {
       </svg>
 
       {mostraPremissa && <Premissa texto={ep.roteiro.premissa} />}
-      {carimbo && <Carimbo texto={carimbo} pop={popCarimbo} />}
+      {carimbo && <Carimbo texto={carimbo} desde={quadro - inicioDoCarimbo(r.planos, plano)} />}
       {balao && (
         <Balao quem={balao.quem as IdPersonagem} texto={balao.texto} foraDeCena={!rosto} caudaX={rosto?.x} pop={popFala} />
       )}
