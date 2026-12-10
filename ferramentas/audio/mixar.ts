@@ -20,9 +20,12 @@ export const TETO_DBFS = -1;
 // Afinado para a voz de RASCUNHO (SAPI); reafinar com a voz real (ElevenLabs/voz própria).
 // EP000 com SAPI (50,1 s): queda 2,53 dB, -14,15 LUFS, pico -1,04 dBFS. A música foi baixada a pedido do dono
 // (era -16 dB e 0,3 sob a fala): agora fica 6 dB mais baixa nos intervalos e 12 dB mais baixa sob a fala.
-const NIVEL_TRILHA_DB = -22; // RMS da trilha (dBFS) antes da soma, ganho 1,0
+const NIVEL_TRILHA_DB = -20.5; // RMS da trilha (dBFS) antes da soma, ganho 1,0. Era -22; ver nota abaixo
 const MUSICA_LIVRE = 1.0; // ganho da música sem voz (intervalos e pausas)
-const MUSICA_SOB_FALA = 0.15; // ganho da música com voz ativa
+const MUSICA_SOB_FALA = 0.16; // ganho da música com voz ativa. Era 0,15
+// 10/12/2026: com os efeitos de transição mais baixos (spec 5.4), a queda entre falas do EP001 passou de 3,0 para
+// 3,2 dB; os trechos mais baixos ficam dentro das falas (pausas da voz SAPI com a música abaixada). Trilha +1,5 dB
+// e sob a fala +2 dB devolvem 2,9 dB. Reafinar com a voz real.
 const RAMPA = 0.08; // s, rampas de descida e subida da música
 const JANELA_ENV = 0.02; // s, RMS da envoltória da voz
 const ATAQUE_ENV = 0.01; // s

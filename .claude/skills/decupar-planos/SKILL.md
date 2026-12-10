@@ -21,7 +21,7 @@ description: Escreve o planos.json de um episódio (planos ancorados em palavras
 - `elenco`: `{ <quem>: { expr, pose, posicao, variante? } }` = quem está na tela **neste plano**. `posicao` = x no mundo (0–1080; o chão fica em y 1450). O estado não passa de um plano para o outro: depois de `andar` ou `transformar`, repita a nova `posicao`/`variante` no elenco dos planos seguintes.
 - `acoes`: `[{ quem, tipo, em?, duracao?, ate?, variante?, lado? }]`. Sem `em`, a ação começa com o plano; só vale dentro do plano onde foi escrita. `ate` = x final (`andar`, `pular`); `lado` = `esquerda`/`direita` (`entrar`, `sair`); `variante` é obrigatória em `transformar`; `duracao` em segundos.
 - `carimbo`: texto da etapa ("DIA 1"…). Repetir o mesmo carimbo em planos seguidos conta uma vez.
-- `tremor`, `semEmpurrao` (sem zoom lento), `efeitoExtra`: `{ som, volume? }` com `som` entre `pop`, `whoosh`, `boing`, `impacto`, `splash`, `puf`, `passos`, `giro`.
+- `tremor`, `semEmpurrao` (sem zoom lento), `efeitoExtra`: `{ som, volume? }` com `som` entre `pop`, `whoosh`, `boing`, `impacto`, `splash`, `puf`, `passos`, `giro`, `sopro`, `toque`, `bolha`, `deslize`, `brilho`. As transições entre planos (dissolver/deslizar) e o som delas são automáticos e baixos (spec 5.4): não use `efeitoExtra` para "som de corte".
 - `objetos` (no topo do arquivo): `[{ id, tipo, posicao: { x, y }, aparece: { fala, palavra? }, some? }]`.
 
 ## Vocabulário da biblioteca

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { TRANSICAO, derivarEfeitos, duracaoDaTransicao, mudancasNaTela } from "../src/motor/efeitos";
+import { RODIZIO_TRANSICAO, TRANSICAO, VOLUME, derivarEfeitos, duracaoDaTransicao, mudancasNaTela } from "../src/motor/efeitos";
 import { resolverAcoes, resolverPlanos } from "../src/motor/linhaDoTempo";
 import { episodioMinimo } from "./fixtures/episodio-minimo";
 import type { Plano } from "../src/motor/tipos";
@@ -15,10 +15,21 @@ function monta(planos: Plano[]) {
 }
 
 describe("derivarEfeitos", () => {
-  it("troca de expressão gera boing", () => {
+  it("troca de expressão gera um som de transição baixo (não mais boing)", () => {
     const { ep, r, acoes } = monta([base(), base({ em: { fala: "f2" }, elenco: { mae: { expr: "brava", pose: "solto", posicao: 300 } } })]);
-    const e = derivarEfeitos(r, acoes, ep.linha);
-    expect(e.some((x) => x.som === "boing" && x.de === r[1].de)).toBe(true);
+    const e = derivarEfeitos(r, acoes, ep.linha).filter((x) => x.de === r[1].de && x.som !== "pop");
+    expect(e).toHaveLength(1);
+    expect(RODIZIO_TRANSICAO).toContain(e[0].som);
+    expect(e[0].volume).toBe(TRANSICAO.volume);
+  });
+  it("rodízio: cortes seguidos usam sons diferentes; cenário novo usa sopro; um som só por plano", () => {
+    const ancoras = [{ fala: "f1" }, { fala: "f1", palavra: 1 }, { fala: "f1", palavra: 2 }, { fala: "f2" }, { fala: "f2", palavra: 1 }, { fala: "f3" }];
+    const { ep, r, acoes } = monta(ancoras.map((em, i) => base({ em, cam: { alvo: "rosto:mae", z: i % 2 ? 4 : 2 } })));
+    const t = derivarEfeitos(r, acoes, ep.linha).filter((x) => x.volume === TRANSICAO.volume);
+    expect(t).toHaveLength(5);
+    for (let k = 1; k < t.length; k++) expect(t[k].som).not.toBe(t[k - 1].som);
+    const c = monta([base(), base({ em: { fala: "f2" }, cenario: "rua" })]);
+    expect(derivarEfeitos(c.r, c.acoes, c.ep.linha).find((x) => x.de === c.r[1].de && x.som !== "pop")?.som).toBe("sopro");
   });
   it("transformar gera puf no de da ação; cair gera splash", () => {
     const { ep, r, acoes } = monta([base({ acoes: [
@@ -37,11 +48,11 @@ describe("derivarEfeitos", () => {
   it("corte, carimbo, tremor e efeitoExtra", () => {
     const { ep, r, acoes } = monta([base(), base({ em: { fala: "f2" }, cam: { alvo: "rosto:filho", z: 3 }, carimbo: "1", tremor: true, efeitoExtra: { som: "puf" } })]);
     const e = derivarEfeitos(r, acoes, ep.linha);
-    const w = e.find((x) => x.som === "whoosh")!;
-    expect(w.volume).toBe(TRANSICAO.volume);
+    const w = e.find((x) => x.volume === TRANSICAO.volume)!;
+    expect(RODIZIO_TRANSICAO).toContain(w.som);
     expect(w.duracao).toBe(duracaoDaTransicao(r[1].fim - r[1].de));
-    expect(e.some((x) => x.som === "impacto" && x.volume === 0.7 && x.de === r[1].de + 2)).toBe(true);
-    expect(e.some((x) => x.som === "impacto" && x.volume === 0.55 && x.de === r[1].de)).toBe(true);
+    expect(e.some((x) => x.som === "impacto" && x.volume === VOLUME.carimbo && x.de === r[1].de + 2)).toBe(true);
+    expect(e.some((x) => x.som === "impacto" && x.volume === VOLUME.tremor && x.de === r[1].de)).toBe(true);
     expect(e.some((x) => x.som === ("puf" as string) && x.volume === 0.5 && x.de === r[1].de)).toBe(true);
     expect([...e].sort((a, b) => a.de - b.de)).toEqual(e);
   });
@@ -69,7 +80,8 @@ describe("som de transição", () => {
     expect(duracaoDaTransicao(12)).toBe(4); // cena de 0,2 s → piso de 0,06 s
     expect(duracaoDaTransicao(600)).toBe(17); // cena longa → teto de 0,28 s
   });
-  it("é mais baixo que antes", () => {
-    expect(TRANSICAO.volume).toBeLessThan(0.5);
+  it("é bem baixo: no máximo 0,04, abaixo de todos os outros efeitos", () => {
+    expect(TRANSICAO.volume).toBeLessThanOrEqual(0.04);
+    for (const v of Object.values(VOLUME)) expect(TRANSICAO.volume).toBeLessThan(v);
   });
 });

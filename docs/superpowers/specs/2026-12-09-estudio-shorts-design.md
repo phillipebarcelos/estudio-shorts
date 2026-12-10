@@ -143,7 +143,7 @@ Os episódios são **dados**, para que as skills escrevam JSON validado e não c
   | `objeto` aparece / some | um objeto da biblioteca surge ou some com efeito | o celular, o controle, o bolo |
 
   As ações podem começar numa palavra (`em`), como os planos. Variantes e objetos vêm da biblioteca; se o roteiro pedir um que não existe, a skill `ampliar-biblioteca` cria o novo antes, e o episódio continua sendo só dados.
-- Os efeitos sonoros continuam **derivados automaticamente** dos planos **e das ações** (corte → whoosh, expressão → boing, carimbo → impacto, balão → pop, pulo → boing, queda → splash/impacto, transformação → "puf"), com `efeitoExtra` para casos especiais. Cada ação também conta como mudança na tela para o critério de ritmo do boletim.
+- Os efeitos sonoros continuam **derivados automaticamente** dos planos **e das ações** (troca de plano → som de transição do rodízio, ver 5.4; carimbo → impacto, balão → pop, pulo → boing, queda → splash, transformação → "puf", girar → giro, andar → passos), com `efeitoExtra` para casos especiais. Cada ação também conta como mudança na tela para o critério de ritmo do boletim.
 
 ### 5.4 Áudio [proposta]
 `mixar.mjs` gera um `mix.wav` único:
@@ -151,6 +151,24 @@ Os episódios são **dados**, para que as skills escrevam JSON validado e não c
 2. Falas no tempo da `linha.json`; efeitos nos quadros derivados dos planos.
 3. Normalização para **-14 LUFS integrado** (medição ITU-R BS.1770 implementada em Node) com limitador para o pico não passar de -1 dBFS.
 4. O Remotion usa só `<Audio src="mix.wav">`.
+
+#### Transições e som das transições [decidido: 10/12/2026, comparação com canais de referência]
+Transição é **suave e baixa**: o olho percebe a troca, o ouvido quase não. Regras fixas do motor (`src/motor/transicao.ts`, `src/motor/efeitos.ts`):
+
+- **Imagem.** Nada de corte seco. No mesmo cenário o plano anterior **dissolve** em 10 quadros (0,17 s); com cenário novo ele **desliza** para a esquerda esmaecendo enquanto o novo entra da direita, em 16 quadros. A transição nunca passa da metade do plano que entra. A câmera entra 4% mais perto e assenta suave (16 quadros). O 1º plano não tem transição (o loop emenda).
+- **Um som só por troca de plano** (câmera, expressão ou cenário), com volume **0,035**: sempre o mais baixo de todos os efeitos.
+- **Rodízio de sons suaves**, sem agudo áspero e com ataque macio, para não repetir o mesmo som seguido. Cenário novo usa sempre `sopro`, que acompanha o deslize.
+
+  | Som | Como soa |
+  |---|---|
+  | `toque` | batidinha de madeira (marimba) |
+  | `bolha` | bolhinha subindo |
+  | `sopro` | ar passando, filtrado |
+  | `deslize` | glissando macio de baixo para cima |
+  | `brilho` | duas notas de sininho |
+
+- **Volumes dos outros efeitos** (antes da normalização do mix): fala de personagem `pop` 0,22; carimbo `impacto` 0,45; tremor 0,35; pulo `boing` 0,25; queda `splash` 0,4; `puf` 0,45; `passos` 0,25; `giro` 0,22; pop do loop 0,2. O `whoosh` antigo e o `boing` na troca de expressão saíram das transições (ficam só para `efeitoExtra`).
+- Mudar essas regras é mudança do motor (commit próprio, testes em `test/efeitos.test.ts` e `test/transicao.test.ts`), nunca ajuste dentro de um episódio.
 
 ### 5.5 Boletim (critérios obrigatórios da v1)
 | Critério | Alvo | Origem |

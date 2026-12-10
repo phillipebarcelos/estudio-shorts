@@ -12,8 +12,8 @@ const MARGEM = 1.04;
 const EMPURRAO = 0.08;
 const PES_DO_GRUPO = 0.73; // no plano de grupo, os pés ficam a 73% da altura da tela (menos céu, câmera mais baixa)
 const TOPO_DO_GRUPO = 0.06; // ...sem cortar a cabeça de ninguém
-const SOCO = 0.07; // no corte, a câmera entra 7% mais perto e assenta em QUADROS_SOCO
-const QUADROS_SOCO = 10;
+const SOCO = 0.04; // no corte, a câmera entra 4% mais perto e assenta suave em QUADROS_SOCO
+const QUADROS_SOCO = 16;
 const QUADROS_TREMOR = 25;
 
 /**
@@ -75,7 +75,7 @@ export function camera(
   // Soco no corte (não no 1º plano: o 1º quadro tem de ser igual ao último).
   if (plano.indice > 0) {
     const d = Math.max(0, 1 - (quadro - plano.de) / QUADROS_SOCO);
-    z *= 1 + SOCO * d * d;
+    z *= 1 + SOCO * d * d * d;
   }
 
   let sx = 0, sy = 0, rot = 0;

@@ -1,5 +1,6 @@
 // Efeitos sonoros e trilha 8-bit gerados EM CÓDIGO (sem biblioteca, sem direito autoral).
-// Os 6 do spike (pop, whoosh, boing, impacto, splash, musica) + puf, passos, giro. Mono, 48 kHz, 16 bits.
+// Os 6 do spike (pop, whoosh, boing, impacto, splash, musica) + puf, passos, giro + os 5 suaves de transição
+// (sopro, toque, bolha, deslize, brilho: sem agudo áspero, ataque macio). Mono, 48 kHz, 16 bits.
 // Uso: npm run sons [-- <destino>]  (padrão: public/sons)
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
@@ -10,7 +11,7 @@ import { escreverWav } from "./wav";
 export const SR_SONS = 48000;
 export const DURACAO_TRILHA = 40; // s; a mixagem põe em loop
 export const RMS_TRILHA_DB = -16; // nível em que a trilha é gerada (como no spike); o nível na mixagem é ajustado em mixar.ts
-export const SONS = ["pop", "whoosh", "boing", "impacto", "splash", "musica", "puf", "passos", "giro"] as const;
+export const SONS = ["pop", "whoosh", "boing", "impacto", "splash", "musica", "puf", "passos", "giro", "sopro", "toque", "bolha", "deslize", "brilho"] as const;
 export type NomeSom = (typeof SONS)[number];
 
 // Ruído determinístico (mesmo resultado a cada execução).
@@ -103,6 +104,42 @@ export function sintetizar(nome: NomeSom, rmsTrilhaDb = RMS_TRILHA_DB): Float32A
         const env = Math.sin((Math.PI * t) / dur);
         return (((fase / (2 * Math.PI)) % 1) < 0.5 ? 1 : -1) * 0.18 * env + Math.sin(fase) * 0.15 * env;
       });
+    }
+    case "sopro": { // transição: ar passando, filtrado (sem chiado agudo)
+      let y = 0, z = 0;
+      const dur = 0.24;
+      return gerar(dur, (t) => {
+        const env = Math.sin((Math.PI * t) / dur) ** 3;
+        y += (0.02 + 0.06 * Math.sin((Math.PI * t) / dur)) * (ruido() - y);
+        z += 0.3 * (y - z);
+        return z * env * 2.2;
+      });
+    }
+    case "toque": { // transição: batidinha de madeira (marimba)
+      return gerar(0.16, (t) => {
+        const ataque = Math.min(1, t / 0.003);
+        return (Math.sin(2 * Math.PI * 784 * t) * 0.5 + Math.sin(2 * Math.PI * 1568 * t) * 0.12 * Math.exp(-t * 60)) * ataque * Math.exp(-t * 28);
+      });
+    }
+    case "bolha": { // transição: bolhinha subindo
+      let fase = 0;
+      const dur = 0.13;
+      return gerar(dur, (t) => {
+        fase += (2 * Math.PI * (320 + 900 * (t / dur) ** 2)) / SR;
+        return Math.sin(fase) * 0.5 * Math.sin((Math.PI * t) / dur);
+      });
+    }
+    case "deslize": { // transição: glissando macio de baixo para cima
+      let fase = 0;
+      const dur = 0.22;
+      return gerar(dur, (t) => {
+        fase += (2 * Math.PI * (420 * 2 ** ((t / dur) * 1.2))) / SR;
+        return (Math.sin(fase) * 0.4 + Math.sin(2 * fase) * 0.08) * Math.sin((Math.PI * t) / dur) ** 2;
+      });
+    }
+    case "brilho": { // transição: duas notas de sininho
+      const nota = (f: number, de: number, t: number) => (t < de ? 0 : Math.sin(2 * Math.PI * f * (t - de)) * Math.exp(-(t - de) * 14) * Math.min(1, (t - de) / 0.004));
+      return gerar(0.32, (t) => (nota(1319, 0, t) + nota(1760, 0.07, t)) * 0.3);
     }
     case "musica": return trilha(ruido, rmsTrilhaDb);
   }

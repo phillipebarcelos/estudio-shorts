@@ -66,7 +66,7 @@ describe("camera", () => {
     expect(Math.abs(m.sx) + Math.abs(m.sy)).toBeGreaterThan(5);
     expect(m.rot).not.toBe(0);
   });
-  it("soco no corte: plano seguinte entra 7% mais perto e assenta em 10 quadros", () => {
+  it("soco no corte: plano seguinte entra 4% mais perto e assenta em 16 quadros", () => {
     const ep = episodioMinimo();
     const planos = resolverPlanos({ planos: [
       { em: { fala: "f1" }, cenario: "casa", cam: { alvo: "rosto:mae", z: 2 }, elenco: mae, semEmpurrao: true },
@@ -74,8 +74,8 @@ describe("camera", () => {
     ] }, ep.linha);
     const q = planos[1];
     const el = estadoDoElenco(q, [], q.de);
-    expect(camera(q, el, q.de).z).toBeCloseTo(2 * 1.07, 5);
-    expect(camera(q, el, q.de + 10).z).toBeCloseTo(2, 5);
+    expect(camera(q, el, q.de).z).toBeCloseTo(2 * 1.04, 5);
+    expect(camera(q, el, q.de + 16).z).toBeCloseTo(2, 5);
     expect(camera(planos[0], el, 0).z).toBe(2);
   });
   it("grupo: pés a 73% da altura da tela, cabeças dentro", () => {

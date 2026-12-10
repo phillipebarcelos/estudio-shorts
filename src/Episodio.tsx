@@ -5,6 +5,7 @@ import type { Episodio as DadosEpisodio, Personagem as IdPersonagem } from "./mo
 import { FPS, duracaoEmQuadros, falaNo, planoNo, resolverAcoes, resolverPlanos, type PlanoResolvido } from "./motor/linhaDoTempo";
 import { estadoDoElenco, objetosVisiveis, type EstadoPersonagem } from "./motor/elenco";
 import { camera, type Quadro } from "./motor/camera";
+import { DESLOCAMENTO_DESLIZE, transicaoNo } from "./motor/transicao";
 import { BIBLIOTECA } from "./biblioteca/registro";
 import { Personagem } from "./personagens/Personagem";
 import { Cenario } from "./cenarios/Cenario";
@@ -56,6 +57,7 @@ export const Episodio: React.FC<{ ep: DadosEpisodio }> = ({ ep }) => {
 
   const plano = planoNo(r.planos, quadro);
   const elenco = estadoDoElenco(plano, r.acoes, quadro);
+  const trans = transicaoNo(r.planos, plano, quadro);
   // Relógio das animações contínuas (respirar, piscar, nuvens, câmera viva). No último plano ele é deslocado
   // para valer 0 no último quadro, que assim fica igual ao primeiro; o salto cai no corte para esse plano.
   const ultimo = r.planos[r.planos.length - 1];
@@ -73,22 +75,31 @@ export const Episodio: React.FC<{ ep: DadosEpisodio }> = ({ ep }) => {
   const carimbo = !loop && plano.carimbo ? plano.carimbo : undefined;
   const rosto = balao ? rostoNaTela(balao.quem as IdPersonagem, elenco[balao.quem as IdPersonagem], cam) : undefined;
 
-  // Os maiores (gigante) ficam atrás.
-  const atores = (Object.keys(elenco) as IdPersonagem[]).sort((a, b) => elenco[b]!.escala - elenco[a]!.escala);
+  // Um quadro do mundo (cenário, objetos e elenco) visto pela câmera de um plano. Os maiores (gigante) ficam atrás.
+  const mundo = (p: PlanoResolvido, dx: number, opacidade: number) => {
+    const el = p === plano ? elenco : estadoDoElenco(p, r.acoes, quadro);
+    const c = p === plano ? cam : camera(p, el, quadro, anim);
+    const atores = (Object.keys(el) as IdPersonagem[]).sort((a, b) => el[b]!.escala - el[a]!.escala);
+    return (
+      <g opacity={opacidade} transform={`translate(${LARGURA / 2 + c.sx + dx},${ALTURA / 2 + c.sy}) rotate(${c.rot}) scale(${c.z}) translate(${-c.x},${-c.y})`}>
+        <Cenario nome={p.cenario} quadro={anim} />
+        {objetos.map((o) => (
+          <ObjetoCena key={o.id} tipo={o.tipo} x={o.posicao.x} y={o.posicao.y} surgimento={o.surgimento} />
+        ))}
+        {atores.map((quem) => (
+          <Personagem key={quem} quem={quem} estado={el[quem]!} quadro={anim} />
+        ))}
+      </g>
+    );
+  };
+  const desliza = trans?.tipo === "deslizar";
 
   return (
     <AbsoluteFill style={{ backgroundColor: "#000" }}>
       {temMix && <Audio src={staticFile(mix)} />}
       <svg width={LARGURA} height={ALTURA} viewBox={`0 0 ${LARGURA} ${ALTURA}`}>
-        <g transform={`translate(${LARGURA / 2 + cam.sx},${ALTURA / 2 + cam.sy}) rotate(${cam.rot}) scale(${cam.z}) translate(${-cam.x},${-cam.y})`}>
-          <Cenario nome={plano.cenario} quadro={anim} />
-          {objetos.map((o) => (
-            <ObjetoCena key={o.id} tipo={o.tipo} x={o.posicao.x} y={o.posicao.y} surgimento={o.surgimento} />
-          ))}
-          {atores.map((quem) => (
-            <Personagem key={quem} quem={quem} estado={elenco[quem]!} quadro={anim} />
-          ))}
-        </g>
+        {mundo(plano, desliza ? DESLOCAMENTO_DESLIZE * (1 - trans!.p) : 0, 1)}
+        {trans && mundo(trans.anterior, desliza ? -DESLOCAMENTO_DESLIZE * trans.p : 0, 1 - trans.p)}
       </svg>
 
       {mostraPremissa && <Premissa texto={ep.roteiro.premissa} />}
