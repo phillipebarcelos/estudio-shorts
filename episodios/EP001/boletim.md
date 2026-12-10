@@ -14,6 +14,6 @@
 | Final pede comentário | "Comenta FOFOCA se na sua família tem alguém assim!" | "Comenta <PALAVRA>…" | OK |  |
 | Inscrição | Caio em 86% | no máximo 1, por personagem, no último quarto | OK |  |
 | Duração | 48.8 s | 45–55 s | OK |  |
-| Queda de volume entre falas | 3.0 dB | ≤ 3 dB | OK |  |
-| Volume integrado (LUFS) | -14.1 LUFS | -14 ± 1 | OK |  |
+| Queda de volume entre falas | 2.9 dB | ≤ 3 dB | OK |  |
+| Volume integrado (LUFS) | -14.2 LUFS | -14 ± 1 | OK |  |
 | Pico | -1.0 dBFS | ≤ -1 dBFS | OK |  |
