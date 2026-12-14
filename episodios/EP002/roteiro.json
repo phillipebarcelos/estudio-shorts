@@ -1,0 +1,122 @@
+{
+  "premissa": "Na minha cidade, quem diz \"tô chegando\" ainda em casa sai andando na hora.",
+  "etapas": [
+    "Dia 1: o pai, em casa com o celular, jura pro serviço que já tá chegando; a mãe denuncia que ele nem saiu de casa, e os pés dele levam ele porta afora, de braços pra cima",
+    "Dia 2: a mãe responde a vizinha com 'cinco minutinhos que eu tô chegando' e atravessa a rua inteira andando de lado, sem conseguir parar",
+    "Dia 3: a vó diz que tá chegando e os pés disparam: ela atravessa a praça aos pulos, mais rápida que qualquer um até agora",
+    "Dia 4: o pai e a mãe chamam o Leo de lados opostos da praça; ele responde 'tô chegando' ainda em casa e os pés puxam ele vai e volta entre os dois até ele cair sentado, tonto",
+    "Dia 5: o Caio chama da rua, os quatro respondem 'tô chegando' ao mesmo tempo e chegam correndo de todos os lados até trombar no meio da rua"
+  ],
+  "virada": "O pai acha que descobriu a vantagem (mentindo, nem precisa andar), mas o chefe liga de novo: ele vai ser levado pro serviço outra vez",
+  "final": "O Caio avisa que o chefe tá ligando (o loop volta para o pai dizendo que tá chegando no serviço); a mãe pede inscrição dizendo que o próximo já tá chegando; o pai pede o comentário",
+  "falas": [
+    {
+      "id": "n1",
+      "quem": "narrador",
+      "texto": "Na minha cidade, quem diz \"tô chegando\" ainda em casa sai andando na hora.",
+      "emocao": "misterioso"
+    },
+    {
+      "id": "p1",
+      "quem": "pai",
+      "texto": "Já tô chegando no serviço!",
+      "emocao": "preguiçoso"
+    },
+    {
+      "id": "m1",
+      "quem": "mae",
+      "texto": "Você nem saiu de casa ainda!",
+      "emocao": "indignada"
+    },
+    {
+      "id": "n2",
+      "quem": "narrador",
+      "texto": "Dia um: os pés levam o pai porta afora.",
+      "emocao": "divertido"
+    },
+    {
+      "id": "n3",
+      "quem": "narrador",
+      "texto": "Dia dois: é a mãe.",
+      "emocao": "divertido"
+    },
+    {
+      "id": "m2",
+      "quem": "mae",
+      "texto": "Cinco minutinhos que eu tô chegando!",
+      "emocao": "tranquila"
+    },
+    {
+      "id": "n4",
+      "quem": "narrador",
+      "texto": "E atravessa a rua andando de lado.",
+      "emocao": "divertido"
+    },
+    {
+      "id": "n5",
+      "quem": "narrador",
+      "texto": "Dia três: a vó diz que tá chegando e dispara.",
+      "emocao": "animado"
+    },
+    {
+      "id": "v1",
+      "quem": "vo",
+      "texto": "Nunca corri assim na vida!",
+      "emocao": "eufórica"
+    },
+    {
+      "id": "n6",
+      "quem": "narrador",
+      "texto": "Dia quatro: o pai e a mãe chamam o Leo juntos.",
+      "emocao": "animado"
+    },
+    {
+      "id": "l1",
+      "quem": "leo",
+      "texto": "Tô chegando!",
+      "emocao": "decidido"
+    },
+    {
+      "id": "n7",
+      "quem": "narrador",
+      "texto": "Dia cinco: o Caio chama e os quatro respondem tô chegando.",
+      "emocao": "empolgado"
+    },
+    {
+      "id": "n8",
+      "quem": "narrador",
+      "texto": "E trombam todos no meio da rua.",
+      "emocao": "empolgado"
+    },
+    {
+      "id": "f1",
+      "quem": "filho",
+      "texto": "Chegaram!",
+      "emocao": "feliz"
+    },
+    {
+      "id": "p3",
+      "quem": "pai",
+      "texto": "Mentindo eu nem preciso andar!",
+      "emocao": "esperto"
+    },
+    {
+      "id": "f2",
+      "quem": "filho",
+      "texto": "Pai, seu chefe tá ligando de novo!",
+      "emocao": "debochado"
+    },
+    {
+      "id": "m3",
+      "quem": "mae",
+      "texto": "O próximo já tá chegando pra quem se inscrever!",
+      "emocao": "animada"
+    },
+    {
+      "id": "p4",
+      "quem": "pai",
+      "texto": "Comenta CHEGANDO se você também já mandou essa!",
+      "emocao": "divertido"
+    }
+  ]
+}
