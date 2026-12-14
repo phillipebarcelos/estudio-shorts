@@ -4,7 +4,8 @@ export interface FalaRoteiro { id: string; quem: Quem; texto: string; emocao?: s
 export interface Roteiro { premissa: string; etapas: string[]; virada: string; final: string; falas: FalaRoteiro[] }
 export interface FalaLinha extends FalaRoteiro { arquivo: string; inicio: number; duracao: number; palavras: { texto: string; inicio: number }[] }
 export interface Linha { falas: FalaLinha[]; total: number } // segundos
-export interface Ancora { fala: string; palavra?: number }
+/** `depois`: segundos depois do início da palavra (ou da fala), para cortar dentro de um silêncio longo; fica dentro da fala. */
+export interface Ancora { fala: string; palavra?: number; depois?: number }
 export type AlvoCamera = `rosto:${Personagem}` | `corpo:${Personagem}` | "grupo" | "fixo";
 export interface Camera { alvo: AlvoCamera; z: number; x?: number; y?: number }
 export interface Atuacao { expr: string; pose: string; posicao: number; variante?: string } // posicao = x no mundo

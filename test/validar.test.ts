@@ -26,6 +26,16 @@ describe("validarEpisodio", () => {
     expect(erros[0]).toContain("plano 2");
   });
 
+  it("depois fora da fala ou não positivo é erro", () => {
+    const ep = episodioMinimo();
+    const p = ep.planos.planos[ep.planos.planos.length - 1];
+    const fala = ep.linha.falas.find((f) => f.id === p.em.fala)!;
+    p.em = { ...p.em, depois: fala.duracao + 1 };
+    expect(validarEpisodio(ep).some((e) => e.includes("depois"))).toBe(true);
+    p.em = { ...p.em, depois: 0 };
+    expect(validarEpisodio(ep).some((e) => e.includes("depois"))).toBe(true);
+  });
+
   it("fala inexistente na âncora", () => {
     const ep = episodioMinimo();
     ep.planos.planos[1].em = { fala: "zzz" };

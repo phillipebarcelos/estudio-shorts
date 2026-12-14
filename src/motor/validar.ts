@@ -24,6 +24,10 @@ export function validarEpisodio(ep: Episodio): string[] {
       erros.push(`${onde}: fala "${a.fala}" não existe na linha`);
       return false;
     }
+    if (a.depois !== undefined) {
+      const base = a.palavra !== undefined ? f.palavras[a.palavra]?.inicio ?? 0 : 0;
+      if (!(a.depois > 0) || base + a.depois >= f.duracao) erros.push(`${onde}: depois ${a.depois} s precisa ser > 0 e cair dentro da fala "${a.fala}" (${f.duracao} s)`);
+    }
     if (a.palavra !== undefined && (a.palavra < 0 || a.palavra >= f.palavras.length)) {
       erros.push(`${onde}: palavra ${a.palavra} fora do intervalo (a fala "${a.fala}" tem ${f.palavras.length} palavras)`);
       return false;

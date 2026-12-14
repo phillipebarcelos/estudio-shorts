@@ -25,7 +25,7 @@ const MUSICA_LIVRE = 1.0; // ganho da música sem voz (intervalos e pausas)
 const MUSICA_SOB_FALA = 0.15; // ganho da música com voz ativa
 // 14/12/2026: a queda entre falas oscilava perto de 3 dB porque as sílabas fracas e as micropausas da voz ficam
 // sobre a música abaixada. Em vez de subir a música (o dono a quer baixa), a voz passa por um compressor leve
-// (comprimirVoz): EP000 2,8 dB, EP001 2,7 dB. Reafinar com a voz real.
+// (comprimirVoz, limiar -26 dB desde o EP002): EP000 2,7 dB, EP001 2,5 dB, EP002 2,8 dB. Reafinar com a voz real.
 const RAMPA = 0.08; // s, rampas de descida e subida da música
 const JANELA_ENV = 0.02; // s, RMS da envoltória da voz
 const ATAQUE_ENV = 0.01; // s
@@ -157,7 +157,7 @@ function noNivel(x: Float32Array, db: number): Float32Array {
 // de novo (no máximo 3 vezes).
 // Compressor leve na voz: sílabas fortes descem, as fracas ficam; depois o masterizar devolve o volume.
 // Deixa a fala mais uniforme e diminui a queda entre falas sem subir a música sob a fala.
-export const COMPRESSOR = { limiarDb: -24, razao: 3, ataque: 0.005, soltura: 0.08, janela: 0.01 };
+export const COMPRESSOR = { limiarDb: -26, razao: 3, ataque: 0.005, soltura: 0.08, janela: 0.01 };
 export function comprimirVoz(x: Float32Array, sr: number, c = COMPRESSOR): Float32Array {
   const J = Math.max(1, Math.round(c.janela * sr));
   const aA = Math.exp(-1 / (c.ataque * sr)), aS = Math.exp(-1 / (c.soltura * sr));

@@ -17,6 +17,7 @@ description: Escreve o planos.json de um episódio (planos ancorados em palavras
 
 ## Contrato de um plano (`src/motor/tipos.ts`)
 - `em`: `{ fala, palavra? }`: o plano começa nessa palavra (`palavra` = índice 0-based em `linha.json`; sem `palavra` = início da fala). O 1º plano sempre começa em 0. As âncoras precisam vir em ordem crescente.
+- `em.depois` (opcional): segundos depois do início da palavra, para cortar dentro de um silêncio longo da voz (ex.: o fim de uma fala que a voz alonga). Precisa cair dentro da fala. Nunca use planos idênticos de 1 quadro para enganar o medidor de trecho parado: o corte tem que mudar algo na tela.
 - `cenario`: um dos cenários da lista.
 - `cam`: `{ alvo, z, x?, y? }`. `alvo` = `rosto:<quem>` (close), `corpo:<quem>`, `grupo` ou `fixo` (centro em `x`,`y` do mundo). Para `rosto`/`corpo`, o personagem precisa estar no `elenco` do plano.
 - `elenco`: `{ <quem>: { expr, pose, posicao, variante? } }` = quem está na tela **neste plano**. `posicao` = x no mundo (0–1080; o chão fica em y 1450). O estado não passa de um plano para o outro: depois de `andar` ou `transformar`, repita a nova `posicao`/`variante` no elenco dos planos seguintes.

@@ -19,6 +19,11 @@ describe("linha do tempo", () => {
     expect(quadroDaAncora({ fala: "f3", palavra: 1 }, linha)).toBe(Math.round(4.4 * 60));
   });
 
+  it("depois soma segundos ao início da palavra", () => {
+    const { linha } = episodioMinimo();
+    expect(quadroDaAncora({ fala: "f3", palavra: 1, depois: 0.5 }, linha)).toBe(Math.round(4.9 * 60));
+  });
+
   it("fala inexistente lança erro", () => {
     const { linha } = episodioMinimo();
     expect(() => quadroDaAncora({ fala: "zz" }, linha)).toThrow(/zz/);

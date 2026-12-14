@@ -23,6 +23,7 @@ export function quadroDaAncora(a: Ancora, linha: Linha, fps = FPS): number {
     if (!p) throw new Error(`Palavra ${a.palavra} não existe na fala ${a.fala}`);
     desloc = p.inicio;
   }
+  desloc += a.depois ?? 0;
   return Math.round((f.inicio + desloc) * fps);
 }
 
