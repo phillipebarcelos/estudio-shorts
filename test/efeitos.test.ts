@@ -58,6 +58,16 @@ describe("derivarEfeitos", () => {
   });
 });
 
+describe("som de ação contínua", () => {
+  it("giros emendados da mesma pessoa soam uma vez; outra pessoa ou depois de uma pausa soa de novo", () => {
+    const { ep, r } = monta([base()]);
+    const g = (quem: "mae" | "filho", de: number) => ({ quem, tipo: "girar" as const, de, quadros: 30 });
+    const acoes = [g("mae", 0), g("mae", 30), g("mae", 62), g("filho", 40), g("mae", 200)];
+    const giros = derivarEfeitos(r, acoes, ep.linha).filter((x) => x.som === "giro").map((x) => x.de);
+    expect(giros).toEqual([0, 40, 200]);
+  });
+});
+
 describe("mudancasNaTela", () => {
   it("agrupa plano e ação a 2 quadros", () => {
     const { ep, r } = monta([base(), base({ em: { fala: "f2" } })]);

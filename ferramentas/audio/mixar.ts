@@ -20,12 +20,12 @@ export const TETO_DBFS = -1;
 // Afinado para a voz de RASCUNHO (SAPI); reafinar com a voz real (ElevenLabs/voz própria).
 // EP000 com SAPI (50,1 s): queda 2,53 dB, -14,15 LUFS, pico -1,04 dBFS. A música foi baixada a pedido do dono
 // (era -16 dB e 0,3 sob a fala): agora fica 6 dB mais baixa nos intervalos e 12 dB mais baixa sob a fala.
-const NIVEL_TRILHA_DB = -20.5; // RMS da trilha (dBFS) antes da soma, ganho 1,0. Era -22; ver nota abaixo
+const NIVEL_TRILHA_DB = -22; // RMS da trilha (dBFS) antes da soma, ganho 1,0
 const MUSICA_LIVRE = 1.0; // ganho da música sem voz (intervalos e pausas)
-const MUSICA_SOB_FALA = 0.16; // ganho da música com voz ativa. Era 0,15
-// 10/12/2026: com os efeitos de transição mais baixos (spec 5.4), a queda entre falas do EP001 passou de 3,0 para
-// 3,2 dB; os trechos mais baixos ficam dentro das falas (pausas da voz SAPI com a música abaixada). Trilha +1,5 dB
-// e sob a fala +2 dB devolvem 2,9 dB. Reafinar com a voz real.
+const MUSICA_SOB_FALA = 0.15; // ganho da música com voz ativa
+// 14/12/2026: a queda entre falas oscilava perto de 3 dB porque as sílabas fracas e as micropausas da voz ficam
+// sobre a música abaixada. Em vez de subir a música (o dono a quer baixa), a voz passa por um compressor leve
+// (comprimirVoz): EP000 2,8 dB, EP001 2,7 dB. Reafinar com a voz real.
 const RAMPA = 0.08; // s, rampas de descida e subida da música
 const JANELA_ENV = 0.02; // s, RMS da envoltória da voz
 const ATAQUE_ENV = 0.01; // s
@@ -155,6 +155,26 @@ function noNivel(x: Float32Array, db: number): Float32Array {
 
 // Normaliza para -14 LUFS e limita; se o limitador mexer mais de 0,3 LU na loudness, corrige o ganho e limita
 // de novo (no máximo 3 vezes).
+// Compressor leve na voz: sílabas fortes descem, as fracas ficam; depois o masterizar devolve o volume.
+// Deixa a fala mais uniforme e diminui a queda entre falas sem subir a música sob a fala.
+export const COMPRESSOR = { limiarDb: -24, razao: 3, ataque: 0.005, soltura: 0.08, janela: 0.01 };
+export function comprimirVoz(x: Float32Array, sr: number, c = COMPRESSOR): Float32Array {
+  const J = Math.max(1, Math.round(c.janela * sr));
+  const aA = Math.exp(-1 / (c.ataque * sr)), aS = Math.exp(-1 / (c.soltura * sr));
+  const out = new Float32Array(x.length);
+  let soma = 0, env = 0;
+  for (let i = 0; i < x.length; i++) {
+    soma += x[i] * x[i];
+    if (i >= J) soma -= x[i - J] * x[i - J];
+    const rms = Math.sqrt(Math.max(0, soma) / Math.min(i + 1, J));
+    env = rms > env ? aA * env + (1 - aA) * rms : aS * env + (1 - aS) * rms;
+    const db = 20 * Math.log10(env + 1e-9);
+    const reducao = db > c.limiarDb ? (db - c.limiarDb) * (1 - 1 / c.razao) : 0;
+    out[i] = x[i] * 10 ** (-reducao / 20);
+  }
+  return out;
+}
+
 export function masterizar(x: Float32Array, sr: number): Float32Array {
   const l0 = lufsIntegrado(x, sr);
   if (!Number.isFinite(l0)) return limitar(x, sr);
@@ -202,7 +222,7 @@ export function mixar(ep: Episodio, opcoes: OpcoesMix = {}): Float32Array {
   }
   if (faltando.length) console.warn(`AVISO: ${ep.meta.numero}: sem wav de voz para ${faltando.join(", ")} (silêncio no lugar).`);
 
-  mix.set(voz);
+  mix.set(comprimirVoz(voz, sr));
 
   // Efeitos com o volume de derivarEfeitos; com duracao, o som é comprimido para caber nela.
   const planos = resolverPlanos(ep.planos, ep.linha);

@@ -16,6 +16,9 @@ export const TRANSICAO = {
 /** Sons do rodízio de transição; o cenário novo sempre usa "sopro" (acompanha o deslize da imagem). */
 export const RODIZIO_TRANSICAO: Som[] = ["toque", "bolha", "sopro", "deslize", "brilho"];
 
+/** Até quantos quadros depois do fim de uma ação a seguinte (mesma pessoa e tipo) conta como continuação. */
+export const EMENDA = 6;
+
 /** Volume de cada efeito derivado (0–1, antes da normalização do mix). */
 export const VOLUME = {
   fala: 0.22, // pop quando um personagem começa a falar
@@ -62,7 +65,14 @@ export function derivarEfeitos(
     if (f.quem !== "narrador") out.push({ de: Math.round(f.inicio * fps), som: "pop", volume: VOLUME.fala });
   }
   out.push({ de: fim - 30, som: "pop", volume: VOLUME.loop });
-  for (const a of acoes) {
+  // Ação que só continua a anterior (mesma pessoa, mesmo tipo, começando até EMENDA quadros depois do fim dela)
+  // não repete o som: um giro contínuo feito de várias ações soa uma vez só.
+  const fimDe = new Map<string, number>();
+  for (const a of [...acoes].sort((x, y) => x.de - y.de)) {
+    const chave = `${a.quem}:${a.tipo}`;
+    const fimAnterior = fimDe.get(chave);
+    fimDe.set(chave, Math.max(fimAnterior ?? -Infinity, a.de + a.quadros));
+    if (fimAnterior !== undefined && a.de <= fimAnterior + EMENDA) continue;
     const s = SOM_DA_ACAO[a.tipo];
     if (s) out.push({ de: a.de, som: s[0], volume: s[1] });
   }

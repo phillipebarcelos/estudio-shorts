@@ -94,9 +94,11 @@ describe("EP000 (episódio-exemplo)", () => {
     ep.linha.falas.forEach((f, i) => i > 0 && expect(f.inicio).toBeGreaterThan(ep.linha.falas[i - 1].inicio + ep.linha.falas[i - 1].duracao));
   });
 
-  test("usa todos os tipos de ação e volta ao plano de abertura", () => {
-    const tipos = new Set(ep.planos.planos.flatMap((p) => (p.acoes ?? []).map((a) => a.tipo)));
-    expect([...tipos].sort()).toEqual(["andar", "cair", "entrar", "girar", "pular", "sair", "transformar", "tremer"]);
+  test("usa pelo menos 4 tipos de ação; os episódios juntos usam todos; volta ao plano de abertura", () => {
+    const tiposDe = (e: typeof ep) => new Set(e.planos.planos.flatMap((p) => (p.acoes ?? []).map((a) => a.tipo)));
+    expect(tiposDe(ep).size).toBeGreaterThanOrEqual(4);
+    const todos = new Set(["EP000", "EP001"].flatMap((n) => [...tiposDe(carregarEpisodio(n, raiz))]));
+    expect([...todos].sort()).toEqual(["andar", "cair", "entrar", "girar", "pular", "sair", "transformar", "tremer"]);
     const { em: _a, ...primeiro } = ep.planos.planos[0];
     const { em: _b, ...ultimo } = ep.planos.planos[ep.planos.planos.length - 1];
     expect(ultimo).toEqual(primeiro);

@@ -168,6 +168,8 @@ Transição é **suave e baixa**: o olho percebe a troca, o ouvido quase não. R
   | `brilho` | duas notas de sininho |
 
 - **Volumes dos outros efeitos** (antes da normalização do mix): fala de personagem `pop` 0,22; carimbo `impacto` 0,45; tremor 0,35; pulo `boing` 0,25; queda `splash` 0,4; `puf` 0,45; `passos` 0,25; `giro` 0,22; pop do loop 0,2. O `whoosh` antigo e o `boing` na troca de expressão saíram das transições (ficam só para `efeitoExtra`).
+- **Ação contínua soa uma vez** [14/12/2026]: várias ações iguais da mesma pessoa emendadas (ex.: o giro que "não para", feito de muitos `girar`) tocam o som só na primeira.
+- **Compressor leve na voz** [14/12/2026] (limiar -24 dB, razão 3:1): deixa a fala uniforme e mantém a queda entre falas abaixo de 3 dB sem subir a música, que continua a -22 dB e 0,15 sob a fala.
 - Mudar essas regras é mudança do motor (commit próprio, testes em `test/efeitos.test.ts` e `test/transicao.test.ts`), nunca ajuste dentro de um episódio.
 
 ### 5.5 Boletim (critérios obrigatórios da v1)

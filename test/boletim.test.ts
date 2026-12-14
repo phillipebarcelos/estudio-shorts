@@ -13,12 +13,13 @@ const SOM_OK = { quedaDb: 2.5, lufs: -14.3, picoDbfs: -1.2 };
 
 // Reescreve uma fala sem mexer nos tempos (as âncoras dos planos dependem deles).
 // No EP000: n4 fala a ~37% do vídeo, f2 a ~77%, m4 a ~83%, f3 a ~88%.
-function pedido(ep: Episodio, id: string, quem: "narrador" | "filho", texto = "Se inscreve, por favor!") {
+function pedido(ep: Episodio, id: string, quem: "narrador" | "filho" | "pai", texto = "Se inscreve, por favor!") {
   const f = ep.linha.falas.find((x) => x.id === id)!;
   f.quem = quem;
   f.texto = texto;
 }
-const limpaF3 = (ep: Episodio) => pedido(ep, "f3", "filho", "Antes que a vó vire o chefão final!");
+// No EP000 o pedido de inscrição é a fala p2, do pai.
+const limpaP2 = (ep: Episodio) => pedido(ep, "p2", "pai", "Aperto o botão com o dedão!");
 
 describe("boletim", () => {
   it("EP000 válido: nenhum falhou sem som; som fica como não medido", () => {
@@ -52,14 +53,14 @@ describe("boletim", () => {
   it("Escalada: 4 carimbos ou fora de ordem falha", () => {
     const ep = ep0();
     const com = ep.planos.planos.filter((p) => p.carimbo);
-    const ultimo = com[com.length - 1];
-    const guardado = ultimo.carimbo;
-    delete ultimo.carimbo;
+    const guardado = com[com.length - 1].carimbo;
+    const ultimos = com.filter((p) => p.carimbo === guardado); // o carimbo pode se repetir em planos seguidos
+    for (const p of ultimos) delete p.carimbo;
     expect(item(gerarBoletim(ep), "Escalada").situacao).toBe("falhou");
-    ultimo.carimbo = guardado;
+    for (const p of ultimos) p.carimbo = guardado;
     expect(item(gerarBoletim(ep), "Escalada").situacao).toBe("ok");
-    const a = com[0], b = com[com.length - 1];
-    [a.carimbo, b.carimbo] = [b.carimbo, a.carimbo];
+    const primeiro = com[0].carimbo;
+    for (const p of com) p.carimbo = p.carimbo === primeiro ? guardado : p.carimbo === guardado ? primeiro : p.carimbo;
     expect(item(gerarBoletim(ep), "Escalada").situacao).toBe("falhou");
   });
 
@@ -82,31 +83,31 @@ describe("boletim", () => {
     expect(com(["DIA 1", "DIA 2", "DIA 3", "DIA 4", "DIA 4"])).toBe("falhou");
   });
 
-  it("Inscrição: narrador falha; Caio a 37% falha; Caio a 77% ok; dois pedidos falha", () => {
+  it("Inscrição: narrador falha; Caio a 41% falha; Caio a 80% ok; dois pedidos falha", () => {
     let ep = ep0();
     expect(item(gerarBoletim(ep), "Inscrição").situacao).toBe("ok");
-    expect(item(gerarBoletim(ep), "Inscrição").valor).toContain("Caio");
-    pedido(ep, "f3", "narrador");
+    expect(item(gerarBoletim(ep), "Inscrição").valor).toContain("Seu Kubo");
+    pedido(ep, "p2", "narrador");
     expect(item(gerarBoletim(ep), "Inscrição").situacao).toBe("falhou");
     ep = ep0();
-    limpaF3(ep);
+    limpaP2(ep);
     pedido(ep, "n4", "filho");
     expect(item(gerarBoletim(ep), "Inscrição").situacao).toBe("falhou");
     ep = ep0();
-    limpaF3(ep);
-    pedido(ep, "f2", "filho");
+    limpaP2(ep);
+    pedido(ep, "m4", "filho"); // 80% do vídeo
     expect(item(gerarBoletim(ep), "Inscrição").situacao).toBe("ok");
-    pedido(ep, "m4", "filho", "Mãe, você vai se inscrever também?");
+    pedido(ep, "f3", "filho", "Mãe, você vai se inscrever também?");
     expect(item(gerarBoletim(ep), "Inscrição").situacao).toBe("falhou");
   });
 
   it("detector ignora acento e caixa", () => {
     const ep = ep0();
-    pedido(ep, "f3", "filho", "INSCREVA-SE já");
-    expect(item(gerarBoletim(ep), "Inscrição").valor).toContain("Caio");
-    pedido(ep, "f3", "filho", "Já sou inscrito");
-    expect(item(gerarBoletim(ep), "Inscrição").valor).toContain("Caio");
-    pedido(ep, "f3", "filho", "Nada disso");
+    pedido(ep, "p2", "pai", "INSCREVA-SE já");
+    expect(item(gerarBoletim(ep), "Inscrição").valor).toContain("Seu Kubo");
+    pedido(ep, "p2", "pai", "Já sou inscrito");
+    expect(item(gerarBoletim(ep), "Inscrição").valor).toContain("Seu Kubo");
+    pedido(ep, "p2", "pai", "Nada disso");
     expect(item(gerarBoletim(ep), "Inscrição").valor).toBe("nenhum pedido");
   });
 
