@@ -8,8 +8,11 @@ import { SONS } from "../ferramentas/audio/sons";
 
 const RAIZ = process.cwd();
 const DIR = join(RAIZ, ".claude", "skills");
-const SKILLS = ["novo-episodio", "pesquisar-formato", "criar-regra", "roteirizar-episodio", "decupar-planos", "produzir-video", "pacote-publicacao", "ampliar-biblioteca"];
+const SKILLS = ["novo-episodio", "pesquisar-formato", "criar-regra", "roteirizar-episodio", "decupar-planos", "produzir-video", "pacote-publicacao", "ampliar-biblioteca", "storyboard-episodio"];
 const ler = (c: string) => readFileSync(c, "utf8");
+// Agentes do projeto (.claude/agents/<nome>.md): o nome pode ser citado nas skills.
+const DIR_AGENTES = join(RAIZ, ".claude", "agents");
+const AGENTES = existsSync(DIR_AGENTES) ? readdirSync(DIR_AGENTES).filter((f) => f.endsWith(".md")).map((f) => f.slice(0, -3)) : [];
 
 // Documentos das skills (SKILL.md e .md de apoio).
 const DOCS: { nome: string; texto: string }[] = SKILLS.flatMap((s) =>
@@ -38,7 +41,7 @@ const palavrasDoColetor = palavras([join(DIR, "pesquisar-formato", "coletor.js")
 // Ferramentas do navegador embutido (fora do repositório) que a pesquisar-formato usa.
 const NAVEGADOR = ["mcp__Claude_Browser__", "navigate", "javascript_tool", "get_page_text"];
 const conhecido = (p: string, comColetor: boolean) =>
-  camposDosTipos.has(p) || literaisDosTipos.has(p) || registro.has(p) || scripts.includes(p) || SKILLS.includes(p) ||
+  camposDosTipos.has(p) || literaisDosTipos.has(p) || registro.has(p) || scripts.includes(p) || SKILLS.includes(p) || AGENTES.includes(p) ||
   (COMANDOS as readonly string[]).includes(p) || (SONS as readonly string[]).includes(p) || palavrasDoEstudio.has(p) ||
   (comColetor && (NAVEGADOR.includes(p) || palavrasDoColetor.has(p)));
 const TRAILER = "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>";
@@ -75,9 +78,19 @@ describe("conjunto de skills", () => {
     });
   }
 
+  for (const ag of AGENTES) {
+    test(`agente ${ag}: frontmatter name = arquivo, description e tools`, () => {
+      const m = /^---\r?\nname: (.+)\r?\ndescription: (.+)\r?\ntools: (.+)\r?\n---\r?\n/.exec(ler(join(DIR_AGENTES, `${ag}.md`)));
+      expect(m, `${ag}: frontmatter`).not.toBeNull();
+      expect(m![1].trim()).toBe(ag);
+    });
+  }
+
   test("arquivos de apoio existem", () => {
     expect(existsSync(join(DIR, "roteirizar-episodio", "regras-de-escrita.md"))).toBe(true);
     expect(existsSync(join(DIR, "pesquisar-formato", "coletor.js"))).toBe(true);
+    expect(existsSync(join(DIR, "storyboard-episodio", "biblia-visual.md"))).toBe(true);
+    expect(AGENTES).toContain("diretor-de-arte");
   });
 });
 

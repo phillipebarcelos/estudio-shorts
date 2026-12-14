@@ -17,7 +17,7 @@ Esta skill não escreve nada sozinha: chama as skills de etapa e para nos pontos
 | # | Etapa | Skill / comando | `status` depois |
 |---|---|---|---|
 | 1 | Regra | `criar-regra` → ⏸ **dono escolhe a regra** | `regra` (com `regra` preenchida) |
-| 2 | Roteiro | `roteirizar-episodio` → ⏸ **dono aprova o roteiro** | `roteiro` → `roteiro-aprovado` |
+| 2 | Roteiro e storyboard | `roteirizar-episodio`, depois `storyboard-episodio` (agente `diretor-de-arte`) → ⏸ **dono aprova o roteiro** (vendo o storyboard junto) | `roteiro` → `roteiro-aprovado` |
 | 3 | Voz | `npm run episodio -- voz EPxxx` | (gera `public/episodios/EPxxx/linha.json`) |
 | 4 | Planos | `decupar-planos` (chama `ampliar-biblioteca` se faltar algo) | `planos` |
 | 5 | Vídeo | `produzir-video` → ⏸ **dono aprova o MP4** | `produzido` → `aprovado` |
@@ -33,7 +33,7 @@ Sempre comece com `npm run episodio -- status EPxxx` (ou, sem número, veja o ma
 | (episódio não existe) | etapa 1 (`criar-regra`; ela roda `npm run episodio -- novo`) |
 | `regra` com `regra` vazia | etapa 1 |
 | `regra` com `regra` preenchida | etapa 2 |
-| `roteiro` | ⏸ mostre o roteiro e peça a aprovação (etapa 2, passo de aprovação) |
+| `roteiro` | sem storyboard.md: rode `storyboard-episodio`; depois ⏸ mostre o roteiro com o storyboard e peça a aprovação (etapa 2, passo de aprovação) |
 | `roteiro-aprovado` | etapas 3 e 4 |
 | `planos` | etapa 5 |
 | `produzido` | ⏸ mostre o MP4 e o boletim e peça a aprovação (etapa 5, passo de aprovação) |

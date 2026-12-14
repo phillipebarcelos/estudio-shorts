@@ -22,7 +22,8 @@ description: Escreve o roteiro.json de um episódio do canal "Na minha cidade" a
    - leia `total` em `public/episodios/EPxxx/linha.json`. Precisa ficar entre 45 e 55 s (ideal ~50 s).
    - Fora da faixa: corte ou acrescente palavras e rode `voz` de novo. Repita até caber.
 4. Grave `status: "roteiro"` em `episodio.json`.
-5. ⏸ **Aprovação do dono.** Mostre no chat a premissa, as 5 etapas, a virada e as falas numa tabela (`id`, quem, texto), mais a contagem de palavras e o `total` medido. Pergunte se aprova. Só grave `status: "roteiro-aprovado"` quando o dono disser que aprova, com as palavras dele no chat. Pedido de mudança: reescreva, volte ao passo 2 e pergunte de novo.
+5. Rode a skill `storyboard-episodio` (agente `diretor-de-arte`). Se as notas do diretor de arte apontarem furo de história ou continuidade, corrija o roteiro e volte ao passo 2 antes de mostrar ao dono.
+6. ⏸ **Aprovação do dono.** Mostre no chat a premissa, as 5 etapas, a virada e as falas numa tabela (`id`, quem, texto), mais a contagem de palavras e o `total` medido. Pergunte se aprova. Só grave `status: "roteiro-aprovado"` quando o dono disser que aprova, com as palavras dele no chat. Pedido de mudança: reescreva, volte ao passo 2 e pergunte de novo.
 
 ## Boletim reprovou em Duração depois
 Se mais adiante `npm run episodio -- validar EPxxx` ou `produzir` reprovar em **Duração**: corte palavras no `roteiro.json` (ver ordem de corte em `regras-de-escrita.md`), rode `npm run episodio -- voz EPxxx`, confira `total` e rode `validar` de novo. Texto mudou: volte `status` para `"roteiro"` e peça a aprovação do dono outra vez, mostrando só o que foi cortado. Se ids ou palavras mudaram, os planos ancorados nelas precisam ser revistos (`decupar-planos`).

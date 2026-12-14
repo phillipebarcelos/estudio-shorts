@@ -8,6 +8,7 @@ description: Escreve o planos.json de um episódio (planos ancorados em palavras
 ## Entradas
 - `episodios/EPxxx/roteiro.json` aprovado (`status: "roteiro-aprovado"`).
 - `public/episodios/EPxxx/linha.json`, gerada por `npm run episodio -- voz EPxxx` (rode se não existir ou se o roteiro mudou). Os índices de palavra vêm do array `palavras` de cada fala **nesta linha**, contando de 0.
+- storyboard.md do episódio (skill `storyboard-episodio`), se existir: a linha **Câmera no estúdio** de cada cena é o ponto de partida dos planos daquele momento, e a tabela de continuidade diz quem está em cena e em que estado.
 - `src/biblioteca/registro.ts`: o que existe na biblioteca (a lista abaixo é cópia; o registro manda).
 - Exemplo canônico: `episodios/EP000/planos.json` (52 planos, 3 objetos).
 
