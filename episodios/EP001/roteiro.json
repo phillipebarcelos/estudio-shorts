@@ -1,14 +1,14 @@
 {
   "premissa": "Nessa cidade, quem espalha fofoca começa a girar e não para.",
   "etapas": [
-    "Dia 1: a vó conta uma novidade na cozinha e dá uma voltinha",
-    "Dia 2: a vó espalha a fofoca na praça inteira e gira sem parar",
-    "Dia 3: o pai repassa no grupo da família e sai girando pela rua",
-    "Dia 4: a família inteira gira, e o Leo adora",
-    "Dia 5: três da manhã, a vó ainda gira deitada na cama"
+    "Dia 1: a vó conta a novidade pra mãe na cozinha e sai rodando pela porta; a mãe, apontando o relógio de tão atrasada, só ouve e fica parada",
+    "Dia 2: o pai repassa no grupo da família com um áudio de seis minutos e sai girando em zigue-zague pela calçada, tremendo, sem largar o celular",
+    "Dia 3: a mãe jura segredo, liga pra irmã e começa a girar na praça com o celular na orelha",
+    "Dia 4: o Caio sobe no banco da praça, conta pra todo mundo e vira um pião que atravessa a praça inteira",
+    "Dia 5: o Leo grita a fofoca pra rua, e os Kubo, girando juntos, viram um redemoinho que faz a rua inteira tremer"
   ],
-  "virada": "A mãe pergunta qual era a fofoca, e era sobre os próprios Kubo, que viviam rodando por aí",
-  "final": "Caio pede inscrição antes que a fofoca chegue em quem assiste e pergunta se na família de quem assiste também tem alguém assim",
+  "virada": "A mãe pergunta qual era a fofoca: era que os Kubo viviam rodando por aí, e agora é verdade",
+  "final": "A vó recebe mensagem nova (o loop volta para ela contando outra) e pede inscrição prometendo contar a próxima; o Caio pergunta se na família de quem assiste tem alguém assim",
   "falas": [
     {
       "id": "n1",
@@ -25,89 +25,95 @@
     {
       "id": "m1",
       "quem": "mae",
-      "texto": "Conta logo que o feijão queima!",
+      "texto": "Conta logo que eu tô atrasada!",
       "emocao": "curiosa"
     },
     {
       "id": "n2",
       "quem": "narrador",
-      "texto": "Dia um: a vó conta e dá uma voltinha.",
+      "texto": "Dia um: a vó conta pra mãe e sai rodando.",
       "emocao": "animado"
     },
     {
       "id": "v2",
       "quem": "vo",
-      "texto": "Ué, a cozinha tá rodando?",
+      "texto": "Quem tá rodando é a cozinha?",
       "emocao": "confusa"
     },
     {
       "id": "n3",
       "quem": "narrador",
-      "texto": "Dia dois: ela conta na praça inteira.",
-      "emocao": "animado"
-    },
-    {
-      "id": "v3",
-      "quem": "vo",
-      "texto": "Girar faz bem pra coluna!",
-      "emocao": "eufórica"
-    },
-    {
-      "id": "n4",
-      "quem": "narrador",
-      "texto": "Dia três: o pai espalha no grupo.",
+      "texto": "Dia dois: o pai repassa no grupo da família.",
       "emocao": "irônico"
     },
     {
       "id": "p1",
       "quem": "pai",
-      "texto": "É notícia da boa!",
+      "texto": "Mandei um áudio de seis minutos!",
       "emocao": "convencido"
     },
     {
-      "id": "n6",
+      "id": "n4",
       "quem": "narrador",
-      "texto": "Dia quatro: a família inteira gira.",
-      "emocao": "impressionado"
-    },
-    {
-      "id": "l1",
-      "quem": "leo",
-      "texto": "De novo!",
-      "emocao": "feliz"
+      "texto": "Dia três: a mãe jura segredo e liga pra irmã.",
+      "emocao": "animado"
     },
     {
       "id": "m2",
       "quem": "mae",
-      "texto": "Pode girar, mas a louça hoje é sua!",
-      "emocao": "brava"
+      "texto": "Só contei pra ela, que não conta pra ninguém!",
+      "emocao": "culpada"
     },
     {
-      "id": "n7",
+      "id": "n5",
       "quem": "narrador",
-      "texto": "Dia cinco: três da manhã, a vó gira deitada.",
+      "texto": "Dia quatro: o Caio conta na praça e vira pião.",
+      "emocao": "impressionado"
+    },
+    {
+      "id": "f1",
+      "quem": "filho",
+      "texto": "Melhor que qualquer brinquedo!",
+      "emocao": "eufórico"
+    },
+    {
+      "id": "n6",
+      "quem": "narrador",
+      "texto": "Dia cinco: até o Leo espalha.",
       "emocao": "cansado"
+    },
+    {
+      "id": "l1",
+      "quem": "leo",
+      "texto": "Fofoca!",
+      "emocao": "feliz"
     },
     {
       "id": "m3",
       "quem": "mae",
-      "texto": "Mãe, qual era a fofoca afinal?",
-      "emocao": "curiosa"
+      "texto": "Qual era mesmo a fofoca?",
+      "emocao": "tonta"
     },
     {
-      "id": "v4",
+      "id": "v3",
       "quem": "vo",
       "texto": "Que os Kubo viviam rodando por aí!",
       "emocao": "assustada"
     },
     {
-      "id": "f1",
-      "quem": "filho",
-      "texto": "Se inscreve antes que a fofoca chegue em você!",
-      "emocao": "assustado"
+      "id": "v4",
+      "quem": "vo",
+      "texto": "Chegou mensagem nova!",
+      "emocao": "animada"
     },
     {
-      "id": "f2",
+      "id": "v5",
+      "quem": "vo",
+      "texto": "Quem se inscreve fica sabendo antes!",
+      "emocao": "marota"
+    },
+    {
+      "id": "f3",
       "quem": "filho",
       "texto": "Comenta FOFOCA se na sua família tem alguém assim!",
       "emocao": "animado"
