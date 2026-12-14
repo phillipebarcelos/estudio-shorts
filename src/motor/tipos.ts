@@ -14,5 +14,7 @@ export interface Objeto { id: string; tipo: string; posicao: { x: number; y: num
 export interface Plano { em: Ancora; cenario: string; cam: Camera; elenco: Partial<Record<Personagem, Atuacao>>; acoes?: Acao[]; carimbo?: string; tremor?: boolean; semEmpurrao?: boolean; efeitoExtra?: { som: string; volume?: number } }
 export interface PlanosArquivo { planos: Plano[]; objetos?: Objeto[] }
 export type Status = "regra" | "roteiro" | "roteiro-aprovado" | "planos" | "produzido" | "aprovado" | "publicado";
-export interface EpisodioMeta { numero: string; regra: string; status: Status; voz: "rascunho" | "elevenlabs"; titulo?: string; descricao?: string; hashtags?: string[]; textoInstagram?: string }
+export interface EpisodioMeta { numero: string; regra: string; status: Status; voz: "rascunho" | "elevenlabs"; titulo?: string; descricao?: string; hashtags?: string[]; textoInstagram?: string; publicacao?: Publicacao }
+/** Gravado quando o dono confirma a postagem: link, data e hora (ISO, horário local) e quando fazer a análise de 48 h. */
+export interface Publicacao { youtube?: string; instagram?: string; em: string; analiseEm: string }
 export interface Episodio { meta: EpisodioMeta; roteiro: Roteiro; linha: Linha; planos: PlanosArquivo }

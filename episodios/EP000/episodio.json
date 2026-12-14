@@ -1,7 +1,7 @@
 {
   "numero": "EP000",
   "regra": "Na minha cidade, quem joga videogame vira personagem do jogo",
-  "status": "aprovado",
+  "status": "publicado",
   "voz": "rascunho",
   "titulo": "Na minha cidade, quem joga videogame vira personagem do jogo.",
   "descricao": "O Caio ficou de castigo, e a Dona Kátia confiscou o controle. Só que em Bairro Bloco quem joga videogame vira personagem do jogo, e a família Kubo inteira resolveu jogar. Comenta CONTROLE se na sua casa também é assim! Episódio 0.",
@@ -12,5 +12,10 @@
     "#humor",
     "#familia"
   ],
-  "textoInstagram": "Na minha cidade, quem joga videogame vira personagem do jogo. 🎮 Comenta CONTROLE se na sua casa também é assim! #shorts #naminhacidade #videogame #humor #familia"
+  "textoInstagram": "Na minha cidade, quem joga videogame vira personagem do jogo. 🎮 Comenta CONTROLE se na sua casa também é assim! #shorts #naminhacidade #videogame #humor #familia",
+  "publicacao": {
+    "youtube": "https://youtube.com/shorts/4ph99DKB9Hk",
+    "em": "2026-12-14T11:09",
+    "analiseEm": "2026-12-16T11:09"
+  }
 }
