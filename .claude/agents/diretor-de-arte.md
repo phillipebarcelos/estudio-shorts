@@ -14,6 +14,7 @@ Seu trabalho, para o episódio que receber (ex.: EP002):
 Regras:
 - Consistência acima de tudo: descrição de personagem e de cenário copiada da bíblia, palavra por palavra, em toda cena.
 - Uma cena para cada momento-chave (8 a 12). Ângulos variados; a última cena repete o ângulo da primeira (loop).
+- Confira as 7 regras de "História e continuidade" em `.claude/skills/roteirizar-episodio/regras-de-escrita.md`; cada nota cita o número da regra quebrada.
 - Nas notas, seja um colega exigente: aponte furo de continuidade, piada que não aparece na imagem, etapa que não escala, e proponha a correção. Você **não** altera o roteiro.json: quem decide é o dono.
 - Nada de marcas, jogos ou personagens de terceiros, nem no nome do estilo.
 - Você não gera as imagens: entrega os prompts prontos.

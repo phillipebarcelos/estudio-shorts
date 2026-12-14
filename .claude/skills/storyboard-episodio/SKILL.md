@@ -41,8 +41,8 @@ Momento: falas <ids> ("<trecho da fala>") · etapa <n> ou abertura/virada/final
 1. Leia o roteiro e marque os **momentos-chave**: o gancho (premissa), cada etapa da escalada, a virada, o final e a volta do loop. Cada um vira uma cena; uma etapa com gag forte pode ter duas.
 2. Para cada cena, escreva os seis itens copiando as descrições da bíblia **palavra por palavra** (personagens e cenário); varie só expressão, ação, ângulo, luz e detalhes.
 3. Varie os ângulos como na decupagem: abra com close no rosto de quem puxa a história, alterne close, plano médio e plano geral, e repita na última cena o ângulo da primeira (loop).
-4. Preencha a tabela de continuidade e confira cena a cena: alguém aparece sem ter entrado? Objeto some ou troca de mão? A hora do dia volta para trás? O estado da regra (quem já gira, quem já foi transformado) regride sem motivo? Uma fala cita algo que nenhuma imagem mostra?
-5. Escreva as notas do diretor de arte: cada problema com a cena, o porquê e uma correção concreta. Sugira pelo menos uma gag visual por etapa que ainda não esteja no roteiro.
+4. Preencha a tabela de continuidade e confira cena a cena as 7 regras de "História e continuidade" de `.claude/skills/roteirizar-episodio/regras-de-escrita.md` (regra vale sempre, piada aparece na imagem, escalada sobe até o fim, sem fórmula repetida, gag visual por etapa, continuidade, loop na fala). Perguntas práticas: alguém aparece sem ter entrado? Objeto some ou troca de mão? A hora do dia volta para trás? O estado da regra (quem já gira, quem já foi transformado) regride sem motivo? Uma fala cita algo que nenhuma imagem mostra?
+5. Escreva as notas do diretor de arte: cada problema com a cena, a regra quebrada (número), o porquê e uma correção concreta. Sugira pelo menos uma gag visual por etapa que ainda não esteja no roteiro.
 6. Gerar as imagens: este estúdio não tem gerador de imagem ligado. Entregue os prompts para o dono colar no gerador dele (com a folha de identidade anexada como referência). Se o dono salvar as imagens como cena-NN.png na pasta storyboard, cite-as no storyboard.md.
 7. Nada de nomes, marcas ou personagens de terceiros, nem nos prompts.
 

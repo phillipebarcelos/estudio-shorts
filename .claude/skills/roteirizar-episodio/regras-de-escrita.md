@@ -10,6 +10,16 @@ Leia inteiro antes de escrever um `roteiro.json`. Exemplo canônico: `episodios/
 - **Final** (`final`): resume o fecho em uma frase (pedido de inscrição em forma de piada + pergunta do comentário).
 - **Última fala:** começa com `Comenta` seguido de **uma PALAVRA em maiúsculas** ligada à piada: "Comenta CONTROLE se na sua casa também é assim!". O boletim confere que a fala começa com "Comenta" e logo depois vem uma palavra toda em maiúsculas.
 
+## História e continuidade [decidido: 14/12/2026, a partir do storyboard do EP001]
+
+1. **A regra vale sempre, do mesmo jeito.** Toda consequência acontece porque alguém quebrou a regra, e a fala ou a imagem mostra esse momento. Ninguém sofre a consequência só por estar perto (no EP001, a família girava só por receber a mensagem: errado; cada um precisa repassar a fofoca). Escreva a regra como teste: "quem faz X → Y". Antes de entregar, confira etapa por etapa quem fez X.
+2. **Toda piada aparece na imagem.** Se a fala cita algo (cama, louça, chuva, a vizinhança), a cena precisa conseguir mostrar: cenário certo, objeto em cena, personagem na posição certa. Não dá para mostrar com a biblioteca? Reescreva a piada ou peça o objeto/cenário pela skill `ampliar-biblioteca` antes da decupagem. A bronca vai para quem está em cena e no lugar onde faz sentido.
+3. **A escalada sobe até o fim.** Cada etapa é maior que a anterior em gente, tamanho ou absurdo; a 5ª é a maior de todas (o bairro inteiro, a cidade, o céu). Nunca volte a uma escala menor no Dia 5.
+4. **Sem fórmula repetida.** Antes de escrever, leia os `roteiro.json` dos 3 episódios anteriores e liste os recursos usados (horário marcante, quem puxa cada dia, lugar, tipo de virada, objeto da piada). Um recurso só volta depois de 3 episódios sem ele, e quem puxa cada dia muda de um episódio para o outro.
+5. **Uma gag visual concreta por etapa**, que se entende sem som: uma ação com verbo ("tropeça no gato e sai girando pela janela"), não uma descrição vaga ("dá uma voltinha"). Ela conta como a graça para a criança da regra do humor em duas camadas.
+6. **Continuidade entre etapas.** Quem já foi atingido pela regra continua atingido (não para de girar, não volta ao normal) até a história explicar por quê; objeto não troca de mão nem aparece duplicado; a hora do dia só anda para a frente; quem fala está em cena ou é anunciado. O storyboard (skill `storyboard-episodio`) confere isso na tabela de continuidade.
+7. **Loop também na fala.** A última fala da história (antes da inscrição e do "Comenta") emenda na abertura: quando o vídeo recomeça, a premissa ou a primeira fala de personagem soa como continuação (ex.: termina com a vó pegando o celular de novo, e o vídeo abre com ela dizendo "Nem te conto o que eu ouvi!"). O pedido de inscrição continua sendo uma piada dentro da história, dita por um personagem.
+
 ## Elenco e falas
 
 - `quem`: `narrador`, `mae` (Dona Kátia), `filho` (Caio, 10 anos), `pai` (Seu Kubo), `vo` (Vó Dita), `leo` (o irmãozinho, de chupeta: fala pouco, uma ou duas palavras). A família é "Os Kubo". O narrador fala em 1ª pessoa ("Na minha cidade…") e fica fora da tela.

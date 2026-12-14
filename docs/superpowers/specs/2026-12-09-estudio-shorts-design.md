@@ -226,6 +226,7 @@ Ciclo 2 (v2, fora deste plano): `analisar-metricas`, que recebe um print ou os n
 - Pedido de inscrição só como piada dentro da história, falado por um personagem, no último quarto; o final continua pedindo **comentário de uma palavra** ligado à piada.
 - Linguagem e temas para a família inteira, sem mirar crianças pequenas (o canal não é marcado como infantil).
 - Sem marcas de terceiros em fala, título ou arte.
+- **História e continuidade** [decidido: 14/12/2026]: a regra vale sempre e do mesmo jeito (só quem quebra sofre); toda piada aparece na imagem; a escalada sobe até a 5ª etapa; nenhum recurso volta antes de 3 episódios; uma gag visual concreta por etapa; continuidade de estado, objetos e hora do dia; loop também na fala. Texto completo em `.claude/skills/roteirizar-episodio/regras-de-escrita.md`; o diretor de arte confere no storyboard.
 
 ---
 
