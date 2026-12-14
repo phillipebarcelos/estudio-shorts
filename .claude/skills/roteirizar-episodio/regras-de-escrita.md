@@ -10,6 +10,15 @@ Leia inteiro antes de escrever um `roteiro.json`. Exemplo canônico: `episodios/
 - **Final** (`final`): resume o fecho em uma frase (pedido de inscrição em forma de piada + pergunta do comentário).
 - **Última fala:** começa com `Comenta` seguido de **uma PALAVRA em maiúsculas** ligada à piada: "Comenta CONTROLE se na sua casa também é assim!". O boletim confere que a fala começa com "Comenta" e logo depois vem uma palavra toda em maiúsculas.
 
+## Gancho dos primeiros segundos [em teste desde o EP002, 14/12/2026]
+
+Motivo: no EP000, 2 h depois de publicado, só 51,6% continuaram assistindo no feed (meta > 80%) e a duração média foi 0:26 de 0:53. A abertura lenta (premissa longa sobre um rosto parado) perdia metade do público antes da primeira piada.
+
+- **Premissa com até 11 palavras** (~3,5 s de voz). Ela aparece em letra grande no alto da tela desde o primeiro quadro.
+- **Abrir com a imagem mais absurda do episódio:** o 1º plano (e o último, por causa do loop) é o caos do Dia 5 em close no rosto de quem mais sofre, com tremor; o 2º plano abre para o grupo; só então a história começa do Dia 1. Fica registrado na decupagem, não muda o texto.
+- **O "Comenta" também pede para mandar o vídeo para alguém:** "Comenta <PALAVRA> e manda pra quem…". Marcar alguém conta como compartilhamento.
+- Rever estas regras na análise de 48 h de cada episódio (continuaram assistindo, duração média, compartilhamentos), comparando EP000/EP001 com o EP002.
+
 ## História e continuidade [decidido: 14/12/2026, a partir do storyboard do EP001]
 
 1. **A regra vale sempre, do mesmo jeito.** Toda consequência acontece porque alguém quebrou a regra, e a fala ou a imagem mostra esse momento. Ninguém sofre a consequência só por estar perto (no EP001, a família girava só por receber a mensagem: errado; cada um precisa repassar a fofoca). Escreva a regra como teste: "quem faz X → Y". Antes de entregar, confira etapa por etapa quem fez X.

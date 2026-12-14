@@ -1,5 +1,5 @@
 {
-  "premissa": "Na minha cidade, quem diz \"tô chegando\" ainda em casa sai andando na hora.",
+  "premissa": "Na minha cidade, quem diz \"tô chegando\" sai andando na hora.",
   "etapas": [
     "Dia 1: o pai, em casa com o celular, jura pro serviço que já tá chegando; a mãe denuncia que ele nem saiu de casa, e os pés dele levam ele porta afora, de braços pra cima",
     "Dia 2: a mãe responde a vizinha com 'cinco minutinhos que eu tô chegando' e atravessa a rua inteira andando de lado, sem conseguir parar",
@@ -8,12 +8,12 @@
     "Dia 5: o Caio chama da rua, os quatro respondem 'tô chegando' ao mesmo tempo e chegam correndo de todos os lados até trombar no meio da rua"
   ],
   "virada": "O pai acha que descobriu a vantagem (mentindo, nem precisa andar), mas o chefe liga de novo: ele vai ser levado pro serviço outra vez",
-  "final": "O Caio avisa que o chefe tá ligando (o loop volta para o pai dizendo que tá chegando no serviço); a mãe pede inscrição dizendo que o próximo já tá chegando; o pai pede o comentário",
+  "final": "O Caio avisa que o chefe tá ligando (o loop volta para o pai dizendo que tá chegando no serviço); a mãe pede inscrição dizendo que o próximo já tá chegando; o pai pede o comentário e que mandem o vídeo pra quem sempre diz que tá chegando",
   "falas": [
     {
       "id": "n1",
       "quem": "narrador",
-      "texto": "Na minha cidade, quem diz \"tô chegando\" ainda em casa sai andando na hora.",
+      "texto": "Na minha cidade, quem diz \"tô chegando\" sai andando na hora.",
       "emocao": "misterioso"
     },
     {
@@ -115,7 +115,7 @@
     {
       "id": "p4",
       "quem": "pai",
-      "texto": "Comenta CHEGANDO se você também já mandou essa!",
+      "texto": "Comenta CHEGANDO e manda pra quem sempre diz isso!",
       "emocao": "divertido"
     }
   ]

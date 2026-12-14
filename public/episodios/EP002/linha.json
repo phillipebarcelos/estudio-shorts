@@ -3,66 +3,54 @@
                   {
                       "id":  "n1",
                       "quem":  "narrador",
-                      "texto":  "Na minha cidade, quem diz \"tô chegando\" ainda em casa sai andando na hora.",
+                      "texto":  "Na minha cidade, quem diz \"tô chegando\" sai andando na hora.",
                       "arquivo":  "voz/n1.wav",
                       "inicio":  0.15,
-                      "duracao":  4.034,
+                      "duracao":  3.365,
                       "palavras":  [
                                        {
                                            "texto":  "Na",
-                                           "inicio":  0.075
+                                           "inicio":  0.079
                                        },
                                        {
                                            "texto":  "minha",
-                                           "inicio":  0.181
+                                           "inicio":  0.189
                                        },
                                        {
                                            "texto":  "cidade",
-                                           "inicio":  0.412
+                                           "inicio":  0.43
                                        },
                                        {
                                            "texto":  "quem",
-                                           "inicio":  1.189
+                                           "inicio":  1.24
                                        },
                                        {
                                            "texto":  "diz",
-                                           "inicio":  1.429
+                                           "inicio":  1.49
                                        },
                                        {
                                            "texto":  "tô",
-                                           "inicio":  1.703
+                                           "inicio":  1.776
                                        },
                                        {
                                            "texto":  "chegando",
-                                           "inicio":  1.844
-                                       },
-                                       {
-                                           "texto":  "ainda",
-                                           "inicio":  2.315
-                                       },
-                                       {
-                                           "texto":  "em",
-                                           "inicio":  2.647
-                                       },
-                                       {
-                                           "texto":  "casa",
-                                           "inicio":  2.765
+                                           "inicio":  1.919
                                        },
                                        {
                                            "texto":  "sai",
-                                           "inicio":  3.133
+                                           "inicio":  2.415
                                        },
                                        {
                                            "texto":  "andando",
-                                           "inicio":  3.38
+                                           "inicio":  2.678
                                        },
                                        {
                                            "texto":  "na",
-                                           "inicio":  3.748
+                                           "inicio":  3.068
                                        },
                                        {
                                            "texto":  "hora",
-                                           "inicio":  3.884
+                                           "inicio":  3.215
                                        }
                                    ]
                   },
@@ -71,7 +59,7 @@
                       "quem":  "pai",
                       "texto":  "Já tô chegando no serviço!",
                       "arquivo":  "voz/p1.wav",
-                      "inicio":  4.304,
+                      "inicio":  3.635,
                       "duracao":  2.991,
                       "palavras":  [
                                        {
@@ -101,7 +89,7 @@
                       "quem":  "mae",
                       "texto":  "Você nem saiu de casa ainda!",
                       "arquivo":  "voz/m1.wav",
-                      "inicio":  7.416,
+                      "inicio":  6.746,
                       "duracao":  2.083,
                       "palavras":  [
                                        {
@@ -135,7 +123,7 @@
                       "quem":  "narrador",
                       "texto":  "Dia um: os pés levam o pai porta afora.",
                       "arquivo":  "voz/n2.wav",
-                      "inicio":  9.619,
+                      "inicio":  8.949,
                       "duracao":  2.872,
                       "palavras":  [
                                        {
@@ -181,7 +169,7 @@
                       "quem":  "narrador",
                       "texto":  "Dia dois: é a mãe.",
                       "arquivo":  "voz/n3.wav",
-                      "inicio":  12.61,
+                      "inicio":  11.94,
                       "duracao":  1.737,
                       "palavras":  [
                                        {
@@ -211,7 +199,7 @@
                       "quem":  "mae",
                       "texto":  "Cinco minutinhos que eu tô chegando!",
                       "arquivo":  "voz/m2.wav",
-                      "inicio":  14.467,
+                      "inicio":  13.797,
                       "duracao":  2.295,
                       "palavras":  [
                                        {
@@ -245,7 +233,7 @@
                       "quem":  "narrador",
                       "texto":  "E atravessa a rua andando de lado.",
                       "arquivo":  "voz/n4.wav",
-                      "inicio":  16.882,
+                      "inicio":  16.212,
                       "duracao":  2.196,
                       "palavras":  [
                                        {
@@ -283,7 +271,7 @@
                       "quem":  "narrador",
                       "texto":  "Dia três: a vó diz que tá chegando e dispara.",
                       "arquivo":  "voz/n5.wav",
-                      "inicio":  19.198,
+                      "inicio":  18.528,
                       "duracao":  2.996,
                       "palavras":  [
                                        {
@@ -333,7 +321,7 @@
                       "quem":  "vo",
                       "texto":  "Nunca corri assim na vida!",
                       "arquivo":  "voz/v1.wav",
-                      "inicio":  22.313,
+                      "inicio":  21.644,
                       "duracao":  2.858,
                       "palavras":  [
                                        {
@@ -363,7 +351,7 @@
                       "quem":  "narrador",
                       "texto":  "Dia quatro: o pai e a mãe chamam o Leo juntos.",
                       "arquivo":  "voz/n6.wav",
-                      "inicio":  25.292,
+                      "inicio":  24.622,
                       "duracao":  3.056,
                       "palavras":  [
                                        {
@@ -417,7 +405,7 @@
                       "quem":  "leo",
                       "texto":  "Tô chegando!",
                       "arquivo":  "voz/l1.wav",
-                      "inicio":  28.467,
+                      "inicio":  27.797,
                       "duracao":  1.272,
                       "palavras":  [
                                        {
@@ -435,7 +423,7 @@
                       "quem":  "narrador",
                       "texto":  "Dia cinco: o Caio chama e os quatro respondem tô chegando.",
                       "arquivo":  "voz/n7.wav",
-                      "inicio":  29.859,
+                      "inicio":  29.19,
                       "duracao":  3.794,
                       "palavras":  [
                                        {
@@ -489,7 +477,7 @@
                       "quem":  "narrador",
                       "texto":  "E trombam todos no meio da rua.",
                       "arquivo":  "voz/n8.wav",
-                      "inicio":  33.774,
+                      "inicio":  33.104,
                       "duracao":  2.072,
                       "palavras":  [
                                        {
@@ -527,7 +515,7 @@
                       "quem":  "filho",
                       "texto":  "Chegaram!",
                       "arquivo":  "voz/f1.wav",
-                      "inicio":  35.965,
+                      "inicio":  35.295,
                       "duracao":  1.104,
                       "palavras":  [
                                        {
@@ -541,7 +529,7 @@
                       "quem":  "pai",
                       "texto":  "Mentindo eu nem preciso andar!",
                       "arquivo":  "voz/p3.wav",
-                      "inicio":  37.189,
+                      "inicio":  36.52,
                       "duracao":  3.289,
                       "palavras":  [
                                        {
@@ -571,7 +559,7 @@
                       "quem":  "filho",
                       "texto":  "Pai, seu chefe tá ligando de novo!",
                       "arquivo":  "voz/f2.wav",
-                      "inicio":  40.598,
+                      "inicio":  39.929,
                       "duracao":  2.548,
                       "palavras":  [
                                        {
@@ -609,7 +597,7 @@
                       "quem":  "mae",
                       "texto":  "O próximo já tá chegando pra quem se inscrever!",
                       "arquivo":  "voz/m3.wav",
-                      "inicio":  43.266,
+                      "inicio":  42.596,
                       "duracao":  2.895,
                       "palavras":  [
                                        {
@@ -653,45 +641,49 @@
                   {
                       "id":  "p4",
                       "quem":  "pai",
-                      "texto":  "Comenta CHEGANDO se você também já mandou essa!",
+                      "texto":  "Comenta CHEGANDO e manda pra quem sempre diz isso!",
                       "arquivo":  "voz/p4.wav",
-                      "inicio":  46.281,
-                      "duracao":  4.31,
+                      "inicio":  45.611,
+                      "duracao":  4.707,
                       "palavras":  [
                                        {
                                            "texto":  "Comenta",
-                                           "inicio":  0.134
+                                           "inicio":  0.13
                                        },
                                        {
                                            "texto":  "CHEGANDO",
-                                           "inicio":  0.987
+                                           "inicio":  0.95
                                        },
                                        {
-                                           "texto":  "se",
-                                           "inicio":  1.802
+                                           "texto":  "e",
+                                           "inicio":  1.903
                                        },
                                        {
-                                           "texto":  "você",
-                                           "inicio":  2.063
+                                           "texto":  "manda",
+                                           "inicio":  2.039
                                        },
                                        {
-                                           "texto":  "também",
-                                           "inicio":  2.547
+                                           "texto":  "pra",
+                                           "inicio":  2.652
                                        },
                                        {
-                                           "texto":  "já",
-                                           "inicio":  3.245
+                                           "texto":  "quem",
+                                           "inicio":  3.002
                                        },
                                        {
-                                           "texto":  "mandou",
-                                           "inicio":  3.49
+                                           "texto":  "sempre",
+                                           "inicio":  3.374
                                        },
                                        {
-                                           "texto":  "essa",
-                                           "inicio":  4.106
+                                           "texto":  "diz",
+                                           "inicio":  4.098
+                                       },
+                                       {
+                                           "texto":  "isso",
+                                           "inicio":  4.557
                                        }
                                    ]
                   }
               ],
-    "total":  51.191
+    "total":  50.918
 }

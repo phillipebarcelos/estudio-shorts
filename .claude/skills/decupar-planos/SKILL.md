@@ -42,6 +42,7 @@ description: Escreve o planos.json de um episódio (planos ancorados em palavras
 - **Maior trecho parado ≤ 1,2 s**: quebre pausas longas com um plano numa palavra do meio.
 - **Close 35–60% do tempo** (`cam.alvo` `rosto:*`).
 - **Rosto no 1º quadro ≥ 40% da altura**: 1º plano em `rosto:<quem>` com zoom alto (`z` 4 para filho, pai ou vó; 3,4 para a mãe) e `semEmpurrao: true`.
+- **Abertura** [em teste desde o EP002]: o 1º plano mostra o caos do Dia 5 em close no rosto de quem mais sofre (`tremor`, elenco espalhado com esse personagem por último no `elenco`, para ficar na frente); o 2º plano, numa palavra do meio da premissa, abre para o grupo; depois a história começa no Dia 1.
 - **Loop**: o último plano tem `cam` e `elenco` **idênticos** ao primeiro.
 - **Escalada**: exatamente 5 carimbos de etapa, em ordem ("DIA 1"…"DIA 5" ou "1ª VEZ"…"5ª VEZ"), cada um no plano da fala do narrador que anuncia a etapa.
 - Use pelo menos 4 tipos de ação diferentes por episódio, com `transformar` na consequência da regra.

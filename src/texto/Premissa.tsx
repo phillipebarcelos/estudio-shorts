@@ -9,9 +9,9 @@ export const Premissa: React.FC<{ texto: string }> = ({ texto }) => (
       top: 150,
       left: 60,
       right: 60,
-      fontSize: 80,
+      fontSize: texto.length <= 64 ? 100 : 80, // premissa curta (≤ 10 palavras) ganha letra maior
       color: "#fff",
-      WebkitTextStroke: `14px ${TINTA}`,
+      WebkitTextStroke: `16px ${TINTA}`,
       paintOrder: "stroke fill",
     }}
   >
